@@ -1315,7 +1315,7 @@
   "metin": "Telefonuna mesaj düştü: Lvbel C5 ortak parça için stüdyoda seni bekliyor.",
   "kosul": {
    "min": {
-    "dinleyici": 500000,
+    "dinleyici": 3000000,
     "respect": 30
    }
   },

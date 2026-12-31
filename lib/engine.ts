@@ -13,7 +13,7 @@ export const OLAYLAR = [...olaylar, ...tehlike] as unknown as Olay[];
 export const husumetEkle = (k: Karakter, v = 0) => Math.max(0, Math.min(100, (k.husumet ?? 0) + v));
 
 export const donem = (k: Karakter): Donem =>
-  k.metrikler.dinleyici >= 500_000 ? "zirve" : k.metrikler.dinleyici >= 25_000 ? "yukselis" : "yeralti";
+  k.metrikler.dinleyici >= 3_000_000 ? "zirve" : k.metrikler.dinleyici >= 100_000 ? "yukselis" : "yeralti";
 
 export function uygunOlay(k: Karakter): Olay | undefined {
   if ((k.husumet ?? 0) >= SINIR && k.olayHafta !== k.hafta) return OLAYLAR.find((o) => o.id === tehlike[k.hafta % tehlike.length].id);
@@ -38,7 +38,8 @@ export function uygunOlay(k: Karakter): Olay | undefined {
 export function uygula(m: Metrikler, etki: Partial<Metrikler>, tur?: MuzikTuru): Metrikler {
   const yeni = { ...m };
   for (const [key, v] of Object.entries(etki) as [Metrik, number][]) {
-    const kat = v > 0 ? tur?.carpan[key] ?? 1 : 1;
+    const yavas = key === "dinleyici" ? 0.4 : key === "para" ? 0.5 : 1; // tempo ayarı
+    const kat = v > 0 ? (tur?.carpan[key] ?? 1) * yavas : 1;
     yeni[key] = Math.round(yeni[key] + v * kat);
   }
   yeni.dinleyici = Math.max(0, yeni.dinleyici);

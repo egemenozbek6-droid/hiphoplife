@@ -64,13 +64,13 @@ export default function Sayfa() {
           </label>
           {sonSonuc && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
 
-          {sekme === "Hikâye" && (olay ? (
-            <section className="kart space-y-4">
+          {olay ? (
+            <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 flex items-center overflow-y-auto bg-black/80 p-4"><section className="kart m-auto w-full max-w-md space-y-4">
               <h2 className="spray text-2xl">{olay.baslik}</h2>
               <p>{olay.metin}</p>
               {olay.secenekler.map((s) => <button key={s.metin} className="btn block w-full" onClick={() => karar(olay.id, s)}>{s.metin}</button>)}
-            </section>
-          ) : <p className="kart">Bu haftalık olay yok. Hamleler sekmesinde çalış, sonra haftayı bitir.</p>)}
+            </section></div>
+          ) : sekme === "Hikâye" && <p className="kart">Bu haftalık olay yok. Hamleler sekmesinde çalış, sonra haftayı bitir.</p>}
 
           {sekme === "Hamleler" && <Hamleler />}
 

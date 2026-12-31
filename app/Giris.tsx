@@ -7,7 +7,7 @@ import type { Gorunum, TurId } from "@/lib/types";
 
 const TEN = ["#f1c7a3", "#d69c72", "#a86b45", "#6e422b"];
 const UST = ["#1c1c24", "#d7263d", "#5b3fd1", "#1f8a5b", "#eeeeee"];
-const BAS = { kapson: "Kapüşon", bere: "Bere", sapka: "Şapka", sac: "Saç" };
+const BAS = { bere: "Bere", sapka: "Şapka", sac: "Saç" };
 const TARZ: Record<TurId, string> = {
   trap: "Sert 808'ler, hızlı yükseliş.", drill: "Sokak işi, respect yüksek.", boombap: "Söz kral, saygı ağır basar.",
   arabesk: "Kalpten vurur, kitle büyük.", poprap: "Listeler ve para, sokak mesafeli.", melodik: "Akılda kalan nakaratlar.",
@@ -19,7 +19,7 @@ export default function Giris() {
   const basla = useOyun((s) => s.basla);
   const [adim, setAdim] = useState(0);
   const [f, setF] = useState({ ad: "", semt: "", sehir: "istanbul", tur: "trap" as TurId,
-    gorunum: { ten: TEN[1], ust: UST[1], bas: "kapson", gozluk: true, zincir: true } as Gorunum });
+    gorunum: { ten: TEN[1], ust: UST[1], bas: "bere", gozluk: true, zincir: true } as Gorunum });
   const g = f.gorunum;
   const giy = (p: Partial<Gorunum>) => setF({ ...f, gorunum: { ...g, ...p } });
   useEffect(() => { document.documentElement.style.setProperty("--neon", SEHIRLER.find((s) => s.id === f.sehir)!.renk); }, [f.sehir]);
@@ -68,13 +68,13 @@ export default function Giris() {
       )}
       {adim === 3 && (
         <>
-          {([["Ten", TEN, "ten"], ["Üst", UST, "ust"]] as const).map(([ad, renkler, alan]) => (
-            <div key={alan} className="flex items-center gap-2"><span className="w-9">{ad}</span>
+          {([["Ten", TEN, "ten"], ["Üst", UST, "ust"], ["Bere", UST, "basRenk"]] as const).map(([ad, renkler, alan]) => (
+            <div key={alan} className="flex items-center gap-2"><span className="w-11">{alan === "basRenk" ? "Başlık" : ad}</span>
               {renkler.map((r, i) => <button key={r} aria-label={`${ad} ${i + 1}`} aria-pressed={g[alan] === r} onClick={() => giy({ [alan]: r })} style={{ background: r }} className="h-10 w-10 rounded-full border-2 border-black aria-pressed:ring-4 aria-pressed:ring-neon" />)}
             </div>
           ))}
-          <div className="grid grid-cols-4 gap-2">
-            {(Object.keys(BAS) as Gorunum["bas"][]).map((b) => <button key={b} aria-pressed={g.bas === b} className={`btn !px-1 !text-center text-sm ${secili}`} onClick={() => giy({ bas: b })}>{BAS[b]}</button>)}
+          <div className="grid grid-cols-3 gap-2">
+            {(Object.keys(BAS) as (keyof typeof BAS)[]).map((b) => <button key={b} aria-pressed={g.bas === b} className={`btn !px-1 !text-center text-sm ${secili}`} onClick={() => giy({ bas: b })}>{BAS[b]}</button>)}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <button aria-pressed={g.gozluk} className={`btn ${secili}`} onClick={() => giy({ gozluk: !g.gozluk })}>Gözlük</button>
