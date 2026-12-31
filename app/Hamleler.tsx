@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import sahne from "@/data/sahne.json";
-import { UYUM, useOyun } from "@/lib/store";
+import { RAPCILER, UYUM, useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
 
 const BEATCI = [
@@ -45,10 +45,12 @@ export default function Hamleler() {
   const [konu, setKonu] = useState("Sokak");
   const [mod, setMod] = useState("Normal");
   const [pr, setPr] = useState(0);
-  const [hedef, setHedef] = useState("MC Kezzap");
+  const [hedef, setHedef] = useState("");
   const [b, setB] = useState(0);
   if (!k) return null;
   const m = k.metrikler;
+  const kp = k.kapisma;
+  const kime = hedef || kp?.isim || "MC Kezzap";
   const tanidik = PRODUKTORLER.filter((p) => k.bayraklar.includes(`prod:${p.ad}`));
   const secenekler = [...BEATCI, ...tanidik.map((p) => ({ ad: p.ad, ucret: p.ucret, kalite: 4, net: 0 }))];
   const secili = secenekler[b] ?? BEATCI[0];
@@ -59,6 +61,10 @@ export default function Hamleler() {
       <p>Kalan enerji: {"⚡".repeat(k.enerji) || "yok, haftayı bitir"}</p>
       <div className="kart space-y-3">
         <h2 className="spray text-2xl">Stüdyo</h2>
+        {kp && <div className="space-y-2">
+          <p className="font-black">{kp.isim} kapışması, {kp.raunt ?? 1}. raunt: {kp.son}. haftaya kadar {kp.skor}+ skorlu diss gerek.</p>
+          <button className="btn w-full" onClick={() => { setMod("Diss"); setHedef(kp.isim); }}>Diss ile cevap ver</button>
+        </div>}
         <input className="input" placeholder="Parçanın adı" value={ad} onChange={(e) => setAd(e.target.value)} />
         <select className="input" aria-label="Konu" value={konu} onChange={(e) => setKonu(e.target.value)}>
           {["Sokak", "Aşk", "Para", "Protest"].map((x) => <option key={x}>{x}</option>)}
@@ -69,14 +75,14 @@ export default function Hamleler() {
         <select className="input" aria-label="Mod" value={mod} onChange={(e) => setMod(e.target.value)}>
           {["Normal", "Kulüp hiti", "Duygusal", "Diss"].map((x) => <option key={x}>{x}</option>)}
         </select>
-        {mod === "Diss" && <select className="input" aria-label="Kime" value={hedef} onChange={(e) => setHedef(e.target.value)}>
-          {["MC Kezzap", "Kara Liste", "Genç Sultan"].map((x) => <option key={x}>{x}</option>)}
+        {mod === "Diss" && <select className="input" aria-label="Kime" value={kime} onChange={(e) => setHedef(e.target.value)}>
+          {["MC Kezzap", "Kara Liste", "Genç Sultan", ...RAPCILER].map((x) => <option key={x}>{x}</option>)}
         </select>}
         <select className="input" aria-label="PR" value={pr} onChange={(e) => setPr(Number(e.target.value))}>
           <option value={0}>PR yok</option><option value={20000}>Sosyal medya PR (20.000 ₺)</option><option value={100000}>Klip + billboard (100.000 ₺)</option>
         </select>
         <p className="text-sm">Haftada 1 parça. Tarzına en uygun konu: {UYUM[k.tur]}</p>
-        <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret + pr || k.parcalar?.[0]?.hafta === k.hafta} onClick={() => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite, mod, pr, hedef }); setAd(""); }}>Parçayı yayınla</button>
+        <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret + pr || k.parcalar?.[0]?.hafta === k.hafta} onClick={() => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite, mod, pr, hedef: kime }); setAd(""); }}>Parçayı yayınla</button>
       </div>
       <div className="space-y-3">
         <h2 className="spray text-2xl">Prodüktör ağı</h2>
