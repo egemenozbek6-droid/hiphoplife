@@ -24,7 +24,7 @@ export function uygunOlay(k: Karakter): Olay | undefined {
       && Object.entries(c.min ?? {}).every(([m, v]) => k.metrikler[m as Metrik] >= v!);
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
-  return havuz[(k.gecmis.length * 7) % (havuz.length || 1)];
+  return k.olayHafta === k.hafta ? undefined : havuz[(k.gecmis.length * 7) % (havuz.length || 1)];
 }
 
 export function uygula(m: Metrikler, etki: Partial<Metrikler>, tur?: MuzikTuru): Metrikler {
@@ -49,6 +49,6 @@ export function sec(k: Karakter, olayId: string, s: Secenek): Karakter {
     ekip: s.ekipKatil ?? k.ekip,
     rutbe: k.rutbe + (s.rutbeArtisi ?? 0),
     bayraklar: s.bayrakEkle ? [...k.bayraklar, s.bayrakEkle] : k.bayraklar,
-    gecmis: [...k.gecmis, olayId],
+    gecmis: [...k.gecmis, olayId], olayHafta: k.hafta,
   };
 }

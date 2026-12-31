@@ -1,6 +1,7 @@
 export type Metrik = "dinleyici" | "respect" | "para" | "network";
 export type Metrikler = Record<Metrik, number>;
-export type TurId = "trap" | "boombap" | "arabesk" | "deneysel";
+export type TurId = "trap" | "boombap" | "arabesk" | "deneysel" | "drill" | "poprap" | "melodik" | "conscious";
+export interface Gorunum { ten: string; ust: string; bas: "kapson" | "bere" | "sapka" | "sac"; gozluk: boolean; zincir: boolean; }
 export type Donem = "yeralti" | "yukselis" | "zirve";
 
 export interface Sehir { id: string; ad: string; renk: string; aciklama: string; bonus: Partial<Metrikler>; }
@@ -12,7 +13,8 @@ export interface Karakter {
   ad: string; sehir: string; semt?: string; tur: TurId;
   ekip?: string; rutbe: number; metrikler: Metrikler;
   bayraklar: string[];      // "ihanet", "label_imzali" gibi kalıcı izler
-  gecmis: string[];         // yaşanan olay id'leri
+  gecmis: string[];
+  gorunum: Gorunum; hafta: number; enerji: number; olayHafta: number;
 }
 
 export interface Kosul {
