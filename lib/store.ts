@@ -39,7 +39,7 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     const yandi = !!k.meydan && k.hafta >= k.meydan.son;
     const acik = izler.reduce((t, i) => t + (i.etki.para ?? 0), k.metrikler.para + gelir) < 0;
     const pasif = izler.reduce((m, i) => uygula(m, i.etki), uygula(k.metrikler, { para: gelir, dinleyici }));
-    return { karakter: { ...k, hafta: k.hafta + 1, enerji: 5, yapilan: [], meydan: yandi ? null : k.meydan, husumet: husumetEkle(k, -3), metrikler: uygula(pasif, { respect: (acik ? -8 : 0) + (yandi ? -5 : 0) }) },
+    return { karakter: { ...k, hafta: k.hafta + 1, enerji: 5, yapilan: [], sevgili: k.sevgili && k.sevgili.bag > 10 ? { ...k.sevgili, bag: k.sevgili.bag - 8 } : null, meydan: yandi ? null : k.meydan, husumet: husumetEkle(k, -3), metrikler: uygula(pasif, { respect: (acik ? -8 : 0) + (yandi ? -5 : 0) }) },
       sonSonuc: `Hafta bitti. Dinlemelerden ${gelir.toLocaleString("tr-TR")} ₺ yattı.${acik ? " Maaşları ödeyemedin, adın çıktı." : ""}` };
   }),
   parcaCikar: (p) => set((st) => {

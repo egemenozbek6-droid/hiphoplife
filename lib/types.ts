@@ -17,6 +17,7 @@ export interface Karakter {
   gorunum: Gorunum; hafta: number; enerji: number; olayHafta: number;
   husumet?: number; son?: "olum" | "feat" | null; yapilan?: string[];
   meydan?: { isim: string; skor: number; son: number; odul: number } | null;
+  sevgili?: { ad: string; bag: number } | null;
   parcalar?: { ad: string; skor: number; hafta: number; konu?: string }[];
 }
 

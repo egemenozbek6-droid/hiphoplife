@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Ask from "./Ask";
 import Avatar from "./Avatar";
 import Giris from "./Giris";
 import Hamleler from "./Hamleler";
@@ -40,6 +41,8 @@ export default function Sayfa() {
       <div className="sahne kart !p-0">
         <div className="duman" />
         <div className="absolute bottom-0 left-1/2 h-44 w-40 -translate-x-1/2"><Avatar g={k.gorunum} /></div>
+        {k.sevgili && <div className="absolute bottom-0 right-1 h-32 w-28"><Avatar g={{ ten: "#d9a074", ust: "#e0457b", bas: "sac", gozluk: false, zincir: false }} /><p className="absolute -top-4 w-full text-center text-sm font-bold">{k.sevgili.ad}</p></div>}
+        <p className="absolute right-3 top-3 text-3xl" aria-label="Sahip olduklarım">{[["al:villa", "🏰"], ["al:ev", "🏠"], ["al:spor", "🏎️"], ["al:araba", "🚘"]].filter(([b]) => k.bayraklar.includes(b)).map(([, e]) => e).join(" ")}</p>
         <p className="absolute left-3 top-3 font-black drop-shadow">{k.ad}<br /><span className="text-sm font-normal">{k.semt || sehir.ad}, hafta {k.hafta}</span></p>
       </div>
       )}
@@ -74,6 +77,8 @@ export default function Sayfa() {
 
           {sekme === "Hamleler" && <Hamleler />}
 
+          {sekme === "Aşk" && <Ask />}
+
           {sekme === "Kariyer" && <Kariyer />}
 
           {sekme === "Sahne" && (
@@ -88,7 +93,7 @@ export default function Sayfa() {
 
           <button className="btn fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-1/2 z-10 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 !bg-neon !text-center text-black" onClick={() => { haftaBitir(); setSekme("Hikâye"); }}>Haftayı bitir</button>
           <nav className="fixed inset-x-0 bottom-0 flex border-t-2 border-black bg-[#211834] pb-[env(safe-area-inset-bottom)]">
-            {["Hikâye", "Hamleler", "Kariyer", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
+            {["Hikâye", "Hamleler", "Aşk", "Kariyer", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
           </nav>
         </>
       )}

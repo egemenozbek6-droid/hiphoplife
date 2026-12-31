@@ -2,6 +2,7 @@ import sehirler from "@/data/sehirler.json";
 import turler from "@/data/turler.json";
 import ekipler from "@/data/ekipler.json";
 import olaylar from "@/data/olaylar.json";
+import mafya from "@/data/mafya.json";
 import tehlike from "@/data/tehlike.json";
 import { HUSUMET, SINIR } from "./tehlike";
 import type { Donem, Ekip, Karakter, Metrik, Metrikler, MuzikTuru, Olay, Secenek, Sehir } from "./types";
@@ -9,7 +10,7 @@ import type { Donem, Ekip, Karakter, Metrik, Metrikler, MuzikTuru, Olay, Secenek
 export const SEHIRLER = sehirler as Sehir[];
 export const TURLER = turler as MuzikTuru[];
 export const EKIPLER = ekipler as Ekip[];
-export const OLAYLAR = [...olaylar, ...tehlike] as unknown as Olay[];
+export const OLAYLAR = [...olaylar, ...tehlike, ...mafya] as unknown as Olay[];
 export const husumetEkle = (k: Karakter, v = 0) => Math.max(0, Math.min(100, (k.husumet ?? 0) + v));
 
 export const donem = (k: Karakter): Donem =>
@@ -17,9 +18,13 @@ export const donem = (k: Karakter): Donem =>
 
 export function uygunOlay(k: Karakter): Olay | undefined {
   if ((k.husumet ?? 0) >= SINIR && k.olayHafta !== k.hafta) return OLAYLAR.find((o) => o.id === tehlike[k.hafta % tehlike.length].id);
+  if (k.metrikler.dinleyici >= 500_000 && k.hafta % 5 === 0 && k.olayHafta !== k.hafta) {
+    const baski = OLAYLAR.find((o) => o.id.startsWith("mf_") && !k.gecmis.includes(o.id));
+    if (baski) return baski;
+  }
   const havuz = OLAYLAR.filter((o) => {
     const c = o.kosul ?? {};
-    return !o.id.startsWith("th_") && !k.gecmis.includes(o.id)
+    return !o.id.startsWith("th_") && !o.id.startsWith("mf_") && !k.gecmis.includes(o.id)
       && (!c.donem || c.donem.includes(donem(k)))
       && (!c.sehir || c.sehir.includes(k.sehir))
       && (!c.tur || c.tur.includes(k.tur))

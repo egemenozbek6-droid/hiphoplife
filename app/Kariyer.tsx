@@ -6,9 +6,10 @@ import type { Metrikler } from "@/lib/types";
 
 const DUKKAN = [
   ["al:ev", "Kendi evin", 750000], ["al:studyo", "Ev stüdyosu", 200000], ["al:araba", "Lüks araba", 1500000],
+  ["al:spor", "Spor araba", 6000000], ["al:villa", "Boğaz villası", 15000000],
 ] as const;
 const KIYAFET = [["Altın sarısı hoodie", "#d4a017", 25000], ["Neon mor mont", "#9b30ff", 60000]] as const;
-const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Menajer", 80000]] as const;
+const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Menajer İbrahim Tilaver (albüm +5)", 80000]] as const;
 const n = (x: number) => x.toLocaleString("tr-TR");
 
 export default function Kariyer() {
@@ -16,6 +17,9 @@ export default function Kariyer() {
   const sifirla = useOyun((s) => s.sifirla);
   const [ad, setAd] = useState("");
   const [crewIsim, setCrewIsim] = useState("");
+  const [yeni, setYeni] = useState(6);
+  const [eski, setEski] = useState(0);
+  const [kalite, setKalite] = useState(2);
   const [bitti, setBitti] = useState(false);
   if (!k) return null;
   const m = k.metrikler;
@@ -23,16 +27,23 @@ export default function Kariyer() {
     useOyun.setState({ sonSonuc: sonuc, karakter: { ...k, bayraklar: [...k.bayraklar, bayrak],
       gorunum: ust ? { ...k.gorunum, ust } : k.gorunum, metrikler: uygula(m, { ...etki, para: (etki.para ?? 0) - ucret }) } });
 
-  const albumler = k.bayraklar.filter((b) => b.startsWith("album|")).map((b) => { const [, isim, skor] = b.split("|"); return { isim, skor: Number(skor) }; });
-  const gereken = (albumler.length + 1) * 5;
+  const albumler = k.bayraklar.filter((b) => b.startsWith("album|")).map((b) => { const [, isim, skor, hafta] = b.split("|"); return { isim, skor: Number(skor), hafta: Number(hafta) || 0 }; });
   const parcalar = k.parcalar ?? [];
+  const son = albumler.at(-1);
+  const bekle = son ? Math.max(0, son.hafta + 12 - k.hafta) : 0;
+  const eskiSayi = Math.min(eski, parcalar.length);
+  const maliyet = yeni * [0, 3000, 20000, 75000][kalite];
   const cikar = () => {
-    const skor = Math.round(parcalar.slice(0, 5).reduce((t, p) => t + p.skor, 0) / 5);
-    const sira = skor >= 85 ? 1 : skor >= 75 ? 3 : skor >= 60 ? 10 : skor >= 45 ? 40 : 100;
-    al(0, `album|${ad.trim().replaceAll("|", " ")}|${skor}`, `"${ad.trim()}" albüm listesine ${sira}. sıradan girdi.`,
-      { dinleyici: skor * skor * 12, para: skor * 1500, respect: skor >= 60 ? 8 : -3 });
+    const yeniSkor = kalite * 18 + Math.min(20, parcalar.length) + Math.round(Math.random() * 30) - (yeni > 8 ? 8 : 0);
+    const eskiler = [...parcalar].sort((a, b) => b.skor - a.skor).slice(0, eskiSayi);
+    const ham = (yeniSkor * yeni + eskiler.reduce((t, p) => t + p.skor, 0)) / (yeni + eskiSayi);
+    const skor = Math.max(5, Math.min(100, Math.round(ham) + (k.bayraklar.includes("uye:menajer") ? 5 : 0)));
+    useOyun.setState({ sonSonuc: `"${ad.trim()}" çıktı. Albüm skoru ${skor}/100 (${yeni} yeni, ${eskiSayi} eski parça).`,
+      karakter: { ...k, enerji: k.enerji - 3, bayraklar: [...k.bayraklar, `album|${ad.trim().replaceAll("|", " ")}|${skor}|${k.hafta}`],
+        metrikler: uygula(m, { para: skor * yeni * 300 - maliyet, dinleyici: skor * skor * (yeni + eskiSayi) * 3, respect: skor >= 60 ? 8 : -5 }) } });
     setAd("");
   };
+  const lansman = son && son.hafta === k.hafta && !k.bayraklar.includes(`lansman:${k.hafta}`);
   const crewAdi = k.bayraklar.find((b) => b.startsWith("crew|"))?.split("|")[1];
   const yil = Math.floor(k.hafta / 52);
   const odul = m.dinleyici >= 500000 ? "Yılın Sanatçısı" : m.respect >= 50 ? "Sokağın Sesi" : m.dinleyici >= 50000 ? "Yılın Çıkışı" : null;
@@ -51,9 +62,15 @@ export default function Kariyer() {
     <section className="space-y-3">
       <div className="kart space-y-2">
         <h2 className="spray text-2xl">Albüm</h2>
-        <p className="text-sm">Parça: {Math.min(parcalar.length, gereken)}/{gereken}. Skor son 5 parçanın ortalaması.</p>
+        <p className="text-sm">5 single sonrası açılır, 3 enerji ister, iki albüm arası 12 hafta.</p>
         <input className="input" placeholder="Albüm adı" value={ad} onChange={(e) => setAd(e.target.value)} />
-        <button className="btn w-full" disabled={!ad.trim() || parcalar.length < gereken} onClick={cikar}>Albümü yayınla</button>
+        <label className="block">Yeni şarkı: {yeni}<input type="range" className="w-full" min={4} max={12} value={yeni} onChange={(e) => setYeni(Number(e.target.value))} /></label>
+        <label className="block">Eklenecek en iyi eski parça: {eskiSayi}<input type="range" className="w-full" min={0} max={Math.min(4, parcalar.length)} value={eskiSayi} onChange={(e) => setEski(Number(e.target.value))} /></label>
+        <select className="input" aria-label="Albüm prodüksiyonu" value={kalite} onChange={(e) => setKalite(Number(e.target.value))}><option value={1}>Ev kaydı</option><option value={2}>Stüdyo</option><option value={3}>Büyük prodüksiyon</option></select>
+        <button className="btn w-full" disabled={!ad.trim() || parcalar.length < 5 || k.enerji < 3 || bekle > 0 || m.para < maliyet} onClick={cikar}>{bekle ? `${bekle} hafta bekle` : `Albümü yayınla (${n(maliyet)} ₺)`}</button>
+        {lansman && ([["Sahne arkadaşlarını çağır", 50000, 20000], ["Ünlülerle dolu gece: BLOK3, Motive, UZI davetli", 500000, 200000]] as const).map(([isim, u, d]) => (
+          <button key={isim} className="btn block w-full" disabled={m.para < u} onClick={() => al(u, `lansman:${k.hafta}`, "Lansman olay oldu, albümün her yerde.", { dinleyici: d * (son.skor / 50), network: 10 })}>Lansman: {isim} ({n(u)} ₺)</button>
+        ))}
         {albumler.map((a, i) => <p key={i}>{a.isim}: {a.skor}/100</p>)}
       </div>
       <h2 className="spray text-2xl">Alışveriş</h2>

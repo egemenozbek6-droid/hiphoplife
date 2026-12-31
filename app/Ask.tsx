@@ -1,0 +1,35 @@
+"use client";
+import { uygula } from "@/lib/engine";
+import { useOyun } from "@/lib/store";
+
+const KISILER = [
+  { ad: "Defne", is: "fotoğrafçı", sart: 1000, hediye: 1000 },
+  { ad: "Mira", is: "dansçı", sart: 50000, hediye: 8000 },
+  { ad: "Lara", is: "oyuncu", sart: 750000, hediye: 60000 },
+];
+
+export default function Ask() {
+  const k = useOyun((s) => s.karakter);
+  if (!k) return null;
+  const s = k.sevgili;
+  const kisi = KISILER.find((x) => x.ad === s?.ad);
+  const yap = (sonSonuc: string, sevgili: typeof s, para = 0) => useOyun.setState({ sonSonuc,
+    karakter: { ...k, sevgili, enerji: k.enerji - 1, metrikler: uygula(k.metrikler, { para }) } });
+  return (
+    <section className="space-y-3">
+      <h2 className="spray text-2xl">Aşk</h2>
+      {s && kisi ? (
+        <div className="kart space-y-2">
+          <p>{s.ad} ile berabersin. Bağ: {s.bag}/100. İlgilenmezsen her hafta azalır.</p>
+          <progress className="h-2 w-full" max={100} value={s.bag} />
+          <button className="btn w-full" disabled={!k.enerji || k.metrikler.para < kisi.hediye} onClick={() => yap(`${s.ad} ile güzel bir akşam.`, { ...s, bag: Math.min(100, s.bag + 25) }, -kisi.hediye)}>Buluş ({kisi.hediye.toLocaleString("tr-TR")} ₺)</button>
+          <button className="underline" onClick={() => useOyun.setState({ sonSonuc: "Yollar ayrıldı.", karakter: { ...k, sevgili: null } })}>Ayrıl</button>
+        </div>
+      ) : KISILER.map((x) => (
+        <button key={x.ad} className="btn block w-full" disabled={!k.enerji || k.metrikler.dinleyici < x.sart} onClick={() => yap(`${x.ad} ile tanıştın, artık yanında.`, { ad: x.ad, bag: 50 })}>
+          {x.ad}, {x.is}<span className="block text-sm font-normal">{x.sart.toLocaleString("tr-TR")} dinleyici gerekiyor</span>
+        </button>
+      ))}
+    </section>
+  );
+}
