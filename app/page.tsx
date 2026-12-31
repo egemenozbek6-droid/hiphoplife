@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
+import Hamleler from "./Hamleler";
+import IZLER from "@/data/izler.json";
 import sahne from "@/data/sahne.json";
 import { EKIPLER, SEHIRLER, TURLER, donem, uygunOlay } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
@@ -9,17 +11,14 @@ import type { Gorunum, Metrikler, TurId } from "@/lib/types";
 const DONEM = { yeralti: "Yeraltı", yukselis: "Yükseliş", zirve: "Zirve" };
 const TEN = ["#f1c7a3", "#d69c72", "#a86b45", "#6e422b"];
 const UST = ["#1c1c24", "#d7263d", "#5b3fd1", "#1f8a5b", "#eeeeee"];
-const HAMLELER: { ad: string; not: string; etki: Partial<Metrikler>; sonuc: string }[] = [
-  { ad: "Parça kaydet", not: "1.000 ₺", etki: { para: -1000, dinleyici: 1500, respect: 2 }, sonuc: "Yeni parça yayında, kanka." },
-  { ad: "Klip çek", not: "8.000 ₺", etki: { para: -8000, dinleyici: 9000, network: 3 }, sonuc: "Klip döndü, yorumlar kaynıyor." },
-  { ad: "TikTok / Instagram push", not: "500 ₺", etki: { para: -500, dinleyici: 900 }, sonuc: "Algoritma bu hafta senden yana." },
-  { ad: "Freestyle battle", not: "bedava", etki: { respect: 4, dinleyici: 250 }, sonuc: "Cypher'dan alnının akıyla çıktın." },
-  { ad: "Küçük mekânda konser", not: "para kazandırır", etki: { para: 2500, dinleyici: 300, respect: 1 }, sonuc: "Kırk kişi vardı, kırkı da bağırdı." },
-  { ad: "Stüdyoda takıl", not: "network", etki: { network: 4 }, sonuc: "Yeni bir prodüktörle numaralaştınız." },
-];
+function Fark({ v, eski }: { v: number; eski?: number }) {
+  const d = eski === undefined ? 0 : v - eski;
+  return d ? <dd className={`text-sm font-bold ${d > 0 ? "text-green-400" : "text-red-400"}`}>{d > 0 ? "▲ +" : "▼ "}{d.toLocaleString("tr-TR")}</dd> : null;
+}
 
 export default function Sayfa() {
-  const { karakter: k, sonSonuc, basla, karar, hamle, haftaBitir, sifirla } = useOyun();
+  const [onceki, setOnceki] = useState<Metrikler | null>(null);
+  const { karakter: k, sonSonuc, basla, karar, haftaBitir, sifirla } = useOyun();
   const [hazir, setHazir] = useState(false);
   const [sekme, setSekme] = useState("Hikâye");
   const [f, setF] = useState({ ad: "", semt: "", sehir: "istanbul", tur: "trap" as TurId,
@@ -27,6 +26,9 @@ export default function Sayfa() {
   useEffect(() => setHazir(true), []);
   const sehir = SEHIRLER.find((s) => s.id === (k?.sehir ?? f.sehir))!;
   useEffect(() => { document.documentElement.style.setProperty("--neon", sehir.renk); }, [sehir]);
+  useEffect(() => useOyun.subscribe((yeni, eski) => {
+    if (yeni.karakter !== eski.karakter) setOnceki(eski.karakter?.metrikler ?? null);
+  }), []);
   if (!hazir) return null;
   const olay = k && uygunOlay(k);
   const g = k?.gorunum ?? f.gorunum;
@@ -68,8 +70,8 @@ export default function Sayfa() {
       ) : (
         <>
           <dl className="grid grid-cols-2 gap-3">
-            {([["🎧 Aylık dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para (₺)", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v]) => (
-              <div key={ad} className="kart !p-3"><dt className="text-sm">{ad}</dt><dd className="text-2xl font-black text-neon">{v.toLocaleString("tr-TR")}</dd></div>
+            {([["🎧 Aylık dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para (₺)", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v], i) => (
+              <div key={ad} className="kart !p-3"><dt className="text-sm">{ad}</dt><dd className="text-2xl font-black text-neon">{v.toLocaleString("tr-TR")}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
             ))}
           </dl>
           {sonSonuc && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
@@ -82,15 +84,12 @@ export default function Sayfa() {
             </section>
           ) : <p className="kart">Bu haftalık olay yok. Hamleler sekmesinde çalış, sonra haftayı bitir.</p>)}
 
-          {sekme === "Hamleler" && (
-            <section className="space-y-3">
-              <p>Kalan enerji: {"⚡".repeat(k.enerji) || "yok"}</p>
-              {HAMLELER.map((h) => <button key={h.ad} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || k.metrikler.para < -(h.etki.para ?? 0)} onClick={() => hamle(h)}><span>{h.ad}</span><span className="font-normal">{h.not}</span></button>)}
-            </section>
-          )}
+          {sekme === "Hamleler" && <Hamleler />}
 
           {sekme === "Sahne" && (
             <section className="space-y-3">
+              <h2 className="font-black">İzlerin (her hafta etkiler)</h2>
+              {IZLER.filter((i) => k.bayraklar.includes(i.bayrak)).map((i) => <p key={i.bayrak} className="kart !p-3">{i.ad}</p>)}
               <p>Ekibin: {EKIPLER.find((e) => e.id === k.ekip)?.ad ?? "yok"}. Dönem: {DONEM[donem(k)]}.</p>
               {sahne.map(([ad, tarz, not]) => <div key={ad} className="kart !p-3"><b>{ad}</b><p className="text-sm">{tarz}. {not}</p></div>)}
               <button className="underline" onClick={sifirla}>Kariyeri sıfırla</button>

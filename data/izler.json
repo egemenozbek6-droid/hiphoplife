@@ -1,0 +1,7 @@
+[{"bayrak":"ihanet","ad":"Hain damgası: her hafta respect -3","etki":{"respect":-3}},
+{"bayrak":"label_imzali","ad":"Label desteği: her hafta +5.000 dinleyici","etki":{"dinleyici":5000}},
+{"bayrak":"ekip_teklifi:0","ad":"Bodrum Kat: her hafta network +2","etki":{"network":2}},
+{"bayrak":"ekip_teklifi:1","ad":"Solo duruş: her hafta respect +1","etki":{"respect":1}},
+{"bayrak":"reklam:0","ad":"Marka yüzü: her hafta +8.000 ₺, respect -2","etki":{"para":8000,"respect":-2}},
+{"bayrak":"anne:0","ad":"Part-time iş: her hafta +1.500 ₺","etki":{"para":1500}},
+{"bayrak":"crew:0","ad":"Kendi label'ın: her hafta +20.000 ₺","etki":{"para":20000}}]

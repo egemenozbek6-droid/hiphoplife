@@ -466,5 +466,137 @@
     }
    }
   ]
+ },
+ {
+  "id": "t_kurye",
+  "baslik": "Vardiya çakıştı",
+  "metin": "Part-time işin tam konser gecesine vardiya yazdı.",
+  "kosul": {
+   "bayrak": "anne:0"
+  },
+  "secenekler": [
+   {
+    "metin": "İşi bırak",
+    "sonuc": "Gemileri yaktın.",
+    "etki": {
+     "respect": 8,
+     "para": -2000
+    }
+   },
+   {
+    "metin": "Vardiyaya git",
+    "sonuc": "Para geldi, sahneyi başkası kaptı.",
+    "etki": {
+     "para": 4000,
+     "dinleyici": -800,
+     "respect": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_ev",
+  "baslik": "Kira günü",
+  "metin": "Her şeyi müziğe yatırmıştın. Kira kapıda.",
+  "kosul": {
+   "bayrak": "anne:1"
+  },
+  "secenekler": [
+   {
+    "metin": "Ekipmanı sat",
+    "sonuc": "Ev rahatladı, sound zayıfladı.",
+    "etki": {
+     "para": 5000,
+     "respect": -4
+    }
+   },
+   {
+    "metin": "Düğünde sahne al",
+    "sonuc": "Utandın ama ödedin.",
+    "etki": {
+     "para": 7000,
+     "respect": -8,
+     "network": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_diss",
+  "baslik": "Cevap geldi",
+  "metin": "Diss attığın MC üç dakikalık cevapla döndü.",
+  "kosul": {
+   "bayrak": "laf_atma:0"
+  },
+  "secenekler": [
+   {
+    "metin": "İkinci raundu aç",
+    "sonuc": "Bu sefer noktayı sen koydun.",
+    "etki": {
+     "respect": 18,
+     "dinleyici": 9000,
+     "network": -6
+    }
+   },
+   {
+    "metin": "Bırak havlasın",
+    "sonuc": "Gündem onda kaldı.",
+    "etki": {
+     "respect": -12
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_reklam",
+  "baslik": "\"Satıldın\" yorumları",
+  "metin": "Reklamdan sonra eski dinleyiciler ayaklandı.",
+  "kosul": {
+   "bayrak": "reklam:0"
+  },
+  "secenekler": [
+   {
+    "metin": "Sert bir underground parça bırak",
+    "sonuc": "Bir kısmını geri aldın.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 4000
+    }
+   },
+   {
+    "metin": "Yorumları kapat",
+    "sonuc": "Sessizlik de bir cevap, kötü bir cevap.",
+    "etki": {
+     "respect": -10,
+     "dinleyici": -6000
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_label",
+  "baslik": "Sözleşmenin küçük yazısı",
+  "metin": "Label yeni parçanı \"fazla sert\" buldu.",
+  "kosul": {
+   "bayrak": "label_imzali"
+  },
+  "secenekler": [
+   {
+    "metin": "Yumuşat",
+    "sonuc": "Radyo sevdi, sokak sevmedi.",
+    "etki": {
+     "dinleyici": 40000,
+     "respect": -12
+    }
+   },
+   {
+    "metin": "Restini çek",
+    "sonuc": "Parça çıktı, label küstü.",
+    "etki": {
+     "respect": 15,
+     "network": -12
+    }
+   }
+  ]
  }
 ]

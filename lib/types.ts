@@ -15,6 +15,7 @@ export interface Karakter {
   bayraklar: string[];      // "ihanet", "label_imzali" gibi kalıcı izler
   gecmis: string[];
   gorunum: Gorunum; hafta: number; enerji: number; olayHafta: number;
+  parcalar?: { ad: string; skor: number; hafta: number }[];
 }
 
 export interface Kosul {
