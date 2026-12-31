@@ -13,7 +13,7 @@ const KIYAFET = [["Altın sarısı hoodie", "#d4a017", 25000], ["Neon mor mont",
 const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Menajer İbrahim Tilaver (albüm +5)", 80000]] as const;
 const n = (x: number) => x.toLocaleString("tr-TR");
 
-export default function Kariyer() {
+export default function Kariyer({ yer }: { yer: "Stüdyo" | "Çarşı" | "Ekip" | "Ödüller" }) {
   const k = useOyun((s) => s.karakter);
   const sifirla = useOyun((s) => s.sifirla);
   const [ad, setAd] = useState("");
@@ -61,7 +61,7 @@ export default function Kariyer() {
 
   return (
     <section className="space-y-3">
-      <div className="kart space-y-2">
+      {yer === "Stüdyo" && <div className="kart space-y-2">
         <h2 className="spray text-2xl">Albüm</h2>
         <p className="text-sm">5 single sonrası açılır, 3 enerji ister, iki albüm arası 12 hafta.</p>
         <input className="input" placeholder="Albüm adı" value={ad} onChange={(e) => setAd(e.target.value)} />
@@ -73,12 +73,15 @@ export default function Kariyer() {
           <button key={isim} className="btn block w-full" disabled={m.para < u} onClick={() => al(u, `lansman:${k.hafta}`, "Lansman olay oldu, albümün her yerde.", { dinleyici: d * (son.skor / 50), network: 10 })}>Lansman: {isim} ({n(u)} ₺)</button>
         ))}
         {albumler.map((a, i) => <p key={i}>{a.isim}: {a.skor}/100</p>)}
-      </div>
+      </div>}
+      {yer === "Çarşı" && <>
       <h2 className="spray text-2xl">Alışveriş</h2>
       {DUKKAN.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} artık senin.`)}>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</button>)}
       {KIYAFET.map(([isim, renk, u]) => <button key={isim} className="btn block w-full" disabled={k.gorunum.ust === renk || m.para < u} onClick={() => al(u, `giysi:${renk}`, `${isim} üstünde.`, { respect: 2 }, renk)}>{isim}: {n(u)} ₺</button>)}
       <h2 className="spray text-2xl">Galeri</h2>
       {ARABALAR.map(([b, isim, u, renk]) => <button key={b} className="btn flex w-full items-center gap-3" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} garajında.`, { respect: 2 })}><span className="w-24"><Araba renk={renk} /></span><span>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</span></button>)}
+      </>}
+      {yer === "Ekip" && <>
       <h2 className="spray text-2xl">{crewAdi ?? "Crew"}</h2>
       {!crewAdi ? (
         <div className="kart space-y-2">
@@ -87,9 +90,12 @@ export default function Kariyer() {
           <button className="btn w-full" disabled={!crewIsim.trim() || m.dinleyici < 50000 || m.para < 100000} onClick={() => { al(100000, `crew|${crewIsim.trim().replaceAll("|", " ")}`, "Crew kuruldu.", { respect: 10 }); setCrewIsim(""); }}>Crew'u kur</button>
         </div>
       ) : CREW.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} ekibe katıldı.`)}>{isim}: {k.bayraklar.includes(b) ? "ekipte" : `${n(u)} ₺`}</button>)}
+      </>}
+      {yer === "Ödüller" && <>
       <h2 className="spray text-2xl">Ödül gecesi</h2>
       <button className="btn w-full" disabled={!yil || k.bayraklar.includes(`odul:${yil}`)} onClick={() => al(0, `odul:${yil}`, odul ? `Ödül senin: ${odul}!` : "Bu yıl eli boş döndün.", odul ? { respect: 10, network: 10, para: 100000 } : {})}>{yil ? `${yil}. yıl törenine katıl` : "İlk tören 52. haftada"}</button>
       <button className="btn w-full" disabled={k.hafta < 104} onClick={() => setBitti(true)}>{k.hafta < 104 ? "Kariyer finali 104. haftada açılır" : "Kariyeri noktala"}</button>
+      </>}
     </section>
   );
 }
