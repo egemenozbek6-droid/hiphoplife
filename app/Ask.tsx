@@ -25,6 +25,7 @@ export default function Ask() {
           <button className="btn w-full" disabled={!k.enerji || k.metrikler.para < kisi.hediye} onClick={() => yap(`${s.ad} ile güzel bir akşam.`, { ...s, bag: Math.min(100, s.bag + 25) }, -kisi.hediye)}>Buluş ({kisi.hediye.toLocaleString("tr-TR")} ₺)</button>
           <p>İlişki durumu: {s.bag >= 90 ? "Nişanlı" : s.bag >= 65 ? "İlişki" : "Flört"}</p>
           {([["Çiçek", 1500, 8], ["Saat", 75000, 18], ["Tatil", 400000, 40]] as const).map(([h, u, b]) => <button key={h} className="btn block w-full" disabled={k.metrikler.para < u || k.yapilan?.includes(h)} onClick={() => useOyun.setState({ sonSonuc: `${h} hediyen çok sevildi.`, karakter: { ...k, yapilan: [...(k.yapilan ?? []), h], sevgili: { ...s, bag: Math.min(100, s.bag + b) }, metrikler: uygula(k.metrikler, { para: -u }) } })}>Hediye: {h} ({u.toLocaleString("tr-TR")} ₺)</button>)}
+          {s.bag >= 90 && !k.bayraklar.includes("evli") && <button className="btn w-full" disabled={k.metrikler.para < 750000} onClick={() => useOyun.setState({ sonSonuc: `${s.ad} ile evlendin!`, karakter: { ...k, bayraklar: [...k.bayraklar, "evli"], sevgili: { ...s, bag: 100 }, metrikler: uygula(k.metrikler, { para: -750000, dinleyici: Math.round(k.metrikler.dinleyici * 0.1) }) } })}>Düğün yap (750.000 ₺)</button>}
           <button className="underline" onClick={() => useOyun.setState({ sonSonuc: "Yollar ayrıldı.", karakter: { ...k, sevgili: null } })}>Ayrıl</button>
         </div>
       ) : KISILER.map((x) => (

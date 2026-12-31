@@ -2,7 +2,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --neon: #b6ff3b; color-scheme: dark; }
+:root { --neon: #b6ff3b; --pembe: #ff4fa3; --mavi: #43d9ff; color-scheme: dark; }
 html, body { overflow-x: hidden; }
 select, input { min-width: 0; max-width: 100%; }
 body { font-family: Rubik, system-ui, sans-serif; background: #130d1f; color: #f3eefc; min-height: 100dvh; }
@@ -16,3 +16,16 @@ body { font-family: Rubik, system-ui, sans-serif; background: #130d1f; color: #f
 .duman { position: absolute; width: 14rem; height: 6rem; bottom: -2rem; border-radius: 50%; background: #fff3; filter: blur(28px); animation: duman 9s ease-in-out infinite alternate; }
 @keyframes duman { to { transform: translateX(12rem); } }
 @media (prefers-reduced-motion: reduce) { .duman { animation: none; } }
+
+body { background: radial-gradient(90% 40% at 0 0, #4a1f7a88, transparent), radial-gradient(80% 40% at 100% 30%, #a3205f55, transparent), #0e0a18; background-attachment: fixed; }
+.kart { border: 1px solid #ffffff1f; border-radius: 1.25rem; background: linear-gradient(160deg, #2a1f45, #181128); box-shadow: 0 10px 24px #0008, inset 0 1px 0 #ffffff14; }
+.btn { border: 0; border-radius: 1rem; background: linear-gradient(135deg, #6a3df0, #b42f93); box-shadow: 0 4px 0 #2b145c, 0 8px 18px #0007; transition: transform .1s, filter .15s; }
+.btn:hover:not(:disabled) { filter: brightness(1.15); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #2b145c; }
+.btn:disabled { background: #2b2440; box-shadow: none; }
+.input { border: 1px solid #ffffff30; border-radius: 1rem; }
+.sahne { height: 15rem; }
+.sekme[aria-current="true"] { background: linear-gradient(135deg, var(--neon), var(--mavi)); color: #0e0a18; border-radius: .9rem; font-weight: 900; }
+progress { appearance: none; border-radius: 9px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #0008; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--pembe), var(--neon)); }

@@ -29,7 +29,7 @@ export interface Kosul {
   ekipVar?: boolean; min?: Partial<Metrikler>; bayrak?: string;
 }
 export interface Secenek {
-  yuzde?: boolean; sonra?: [number, string, number, number, number];
+  yuzde?: boolean; bag?: number; sonra?: [number, string, number, number, number];
   metin: string; sonuc: string; etki: Partial<Metrikler>;
   turEtkisi?: Partial<Record<TurId, Partial<Metrikler>>>; // aynı karar, türe göre farklı sonuç
   ekipKatil?: string; rutbeArtisi?: number; bayrakEkle?: string;

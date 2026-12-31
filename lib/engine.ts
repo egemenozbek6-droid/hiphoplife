@@ -36,8 +36,10 @@ export function uygunOlay(k: Karakter): Olay | undefined {
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
   const oncelik = (o: Olay) => (o.kosul?.bayrak ? 2 : o.id.startsWith("r_") ? 1 : 0);
   if (k.olayHafta !== k.hafta && (k.hafta % 2 === 0 || !havuz.length)) {
-    const sayi = k.gecmis.filter((x) => x.startsWith("ik_")).length;
-    return OLAYLAR.find((o) => o.id === `ik_${sayi % ikilem.length}`);
+    const kac = (id: string) => k.gecmis.filter((x) => x === id).length;
+    const d = k.metrikler.dinleyici;
+    const uygun = ikilem.filter((o: { min?: number; max?: number; ask?: boolean }) => d >= (o.min ?? 0) && d < (o.max ?? Infinity) && (!o.ask || !!k.sevgili)).sort((a, b) => kac(a.id) - kac(b.id));
+    return OLAYLAR.find((o) => o.id === uygun[0]?.id);
   }
   havuz.sort((a, b) => oncelik(b) - oncelik(a));
   if (havuz[0] && oncelik(havuz[0]) && k.olayHafta !== k.hafta) return havuz[0];
@@ -70,6 +72,7 @@ export function sec(k: Karakter, olayId: string, s: Secenek): Karakter {
   const oldu = Math.random() < (s.olum ?? 0);
   return {
     ...k, metrikler,
+    sevgili: s.bag && k.sevgili ? (k.sevgili.bag + s.bag <= 0 ? null : { ...k.sevgili, bag: Math.min(100, k.sevgili.bag + s.bag) }) : k.sevgili,
     bekleyen: s.sonra ? [...(k.bekleyen ?? []), [k.hafta + s.sonra[0], s.sonra[1], s.sonra[2], s.sonra[3], s.sonra[4]]] : k.bekleyen,
     husumet: husumetEkle(k, (HUSUMET[anahtar] ?? 0) + (s.husumet ?? 0)),
     son: oldu ? "olum" : s.bitis ?? k.son,
