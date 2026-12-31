@@ -6,6 +6,8 @@ import Ask from "./Ask";
 import Avatar from "./Avatar";
 import Giris from "./Giris";
 import Hamleler from "./Hamleler";
+import Harita from "./Harita";
+import Mesajlar from "./Mesajlar";
 import IZLER from "@/data/izler.json";
 import Kariyer from "./Kariyer";
 import Liste from "./Liste";
@@ -26,7 +28,7 @@ export default function Sayfa() {
   const [onceki, setOnceki] = useState<Metrikler | null>(null);
   const { karakter: k, sonSonuc, karar, haftaBitir, sifirla } = useOyun();
   const [hazir, setHazir] = useState(false);
-  const [sekme, setSekme] = useState("Hikâye");
+  const [sekme, setSekme] = useState("Ev");
   useEffect(() => setHazir(true), []);
   const sehir = SEHIRLER.find((s) => s.id === (k?.sehir ?? "istanbul"))!;
   useEffect(() => { document.documentElement.style.setProperty("--neon", sehir.renk); }, [sehir]);
@@ -37,9 +39,9 @@ export default function Sayfa() {
   const olay = k && uygunOlay(k);
 
   return (
-    <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-40 pt-3 md:max-w-xl">
+    <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-28 pt-3 md:max-w-xl">
       <h1 className="spray text-3xl">Yeraltından Zirveye</h1>
-      {k && (
+      {k && (k.son || sekme === "Ev") && (
       <div className="sahne kart !p-0">
         <div className="duman" />
         <div className="absolute bottom-1 left-1 flex w-1/3 flex-col-reverse">{ARABALAR.filter(([b]) => k.bayraklar.includes(b)).slice(-3).map(([b, , , renk]) => <Araba key={b} renk={renk} />)}</div>
@@ -56,19 +58,17 @@ export default function Sayfa() {
           <p>{sonSonuc}</p>
           <p>{k.ad}: {k.hafta} hafta, {k.parcalar?.length ?? 0} parça, {kisa(k.metrikler.dinleyici)} dinleyici, respect {k.metrikler.respect}.</p>
           {k.son === "feat" && <button className="btn w-full" onClick={() => useOyun.setState({ karakter: { ...k, son: null } })}>Kariyere devam et</button>}
-          <button className="btn w-full" onClick={() => { sifirla(); setSekme("Hikâye"); }}>Yeni kariyer</button>
+          <button className="btn w-full" onClick={() => { sifirla(); setSekme("Ev"); }}>Yeni kariyer</button>
         </section>
       ) : (
         <>
-          <dl className="sticky top-0 z-10 grid grid-cols-4 gap-1.5 bg-[#130d1f] py-2">
+          <dl className="sticky top-0 z-10 grid grid-cols-4 gap-1.5 bg-[#141518] py-2">
             {([["🎧 Dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v], i) => (
-              <div key={ad} className="min-w-0 rounded-lg border-2 border-black bg-[#211834] p-1.5 text-center"><dt className="truncate text-[11px]">{ad}</dt><dd className="text-lg font-black text-neon">{kisa(v)}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
+              <div key={ad} className="min-w-0 rounded-lg border-2 border-black bg-[#202227] p-1.5 text-center"><dt className="truncate text-[11px]">{ad}</dt><dd className="text-lg font-black text-neon">{kisa(v)}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
             ))}
           </dl>
-          <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "☠️ Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
-            <progress className="block h-2 w-full accent-red-500" max={100} value={k.husumet ?? 0} />
-          </label>
-          {sonSonuc && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
+          {sekme !== "Ev" && <button className="btn" onClick={() => setSekme("Ev")}>‹ Ana ekran: {sekme}</button>}
+          {sonSonuc && sekme !== "Mesajlar" && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
 
           {olay ? (
             <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 flex items-center overflow-y-auto bg-black/80 p-4"><section className="kart m-auto w-full max-w-md space-y-4">
@@ -76,15 +76,25 @@ export default function Sayfa() {
               <p>{olay.metin}</p>
               {olay.secenekler.map((s) => <button key={s.metin} className="btn block w-full" onClick={() => karar(olay.id, s)}>{s.metin}</button>)}
             </section></div>
-          ) : sekme === "Hikâye" && <p className="kart">Bu haftalık olay yok. Hamleler sekmesinde çalış, sonra haftayı bitir.</p>}
+          ) : null}
 
-          {sekme === "Hamleler" && <Hamleler />}
+          {sekme === "Ev" && <>
+            <div className="telefon">
+              {([["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"]] as const).map(([ad, i]) => <button key={ad} onClick={() => setSekme(ad)}><span aria-hidden="true">{i}</span>{ad}</button>)}
+            </div>
+            <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
+              <progress className="block h-2 w-full" max={100} value={k.husumet ?? 0} />
+            </label>
+          </>}
+          {sekme === "Harita" && <Harita sehir={sehir.ad} git={setSekme} />}
+          {sekme === "Mesajlar" && <Mesajlar />}
+          {(sekme === "Stüdyo" || sekme === "Sokak") && <Hamleler key={sekme} yer={sekme} />}
 
-          {sekme === "Aşk" && <Ask />}
+          {sekme === "Buluşma" && <Ask />}
 
-          {sekme === "Kariyer" && <Kariyer />}
+          {sekme === "Çarşı" && <Kariyer />}
 
-          {sekme === "Sahne" && (
+          {sekme === "Arena" && (
             <section className="space-y-3">
               <h2 className="font-black">İzlerin (her hafta etkiler)</h2>
               {IZLER.filter((i) => k.bayraklar.includes(i.bayrak)).map((i) => <p key={i.bayrak} className="kart !p-3">{i.ad}</p>)}
@@ -97,10 +107,7 @@ export default function Sayfa() {
             </section>
           )}
 
-          <button className="btn fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-1/2 z-10 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 !bg-neon !text-center text-black" onClick={() => { haftaBitir(); setSekme("Hikâye"); }}>Haftayı bitir</button>
-          <nav className="fixed inset-x-0 bottom-0 flex border-t-2 border-black bg-[#211834] pb-[env(safe-area-inset-bottom)]">
-            {["Hikâye", "Hamleler", "Aşk", "Kariyer", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="sekme flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
-          </nav>
+          <div className="alt"><span aria-label={`Enerji ${k.enerji}`}>⚡ {k.enerji}</span><button className="btn ana flex-1" onClick={() => { haftaBitir(); setSekme("Ev"); }}>Haftayı bitir</button></div>
         </>
       )}
     </main>

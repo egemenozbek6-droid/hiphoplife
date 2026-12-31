@@ -14,7 +14,7 @@ export default function Dunya() {
     const eski = y[isim] ?? 0, yeni = Math.min(100, eski + 20);
     const feat = eski < 60 && yeni >= 60;
     useOyun.setState({ sonSonuc: feat ? `${isim} ile ortak parça çıktı!` : `${isim} ile stüdyoda vakit geçirdin.`,
-      karakter: { ...k, enerji: k.enerji - 1, yakinlik: { ...y, [isim]: yeni }, metrikler: uygula(k.metrikler, { network: 3, dinleyici: feat ? Math.round(k.metrikler.dinleyici * 0.3) : 0 }) } });
+      karakter: { ...k, enerji: k.enerji - 1, yakinlik: { ...y, [isim]: yeni }, metrikler: uygula(k.metrikler, { network: 3, dinleyici: feat ? Math.round(k.metrikler.dinleyici * 0.08) : 0 }) } });
   };
   const al = (bayrak: string, ucret: number) => useOyun.setState({ karakter: { ...k, bayraklar: [...k.bayraklar, bayrak], metrikler: uygula(k.metrikler, { para: -ucret }) } });
   return (

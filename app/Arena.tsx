@@ -23,7 +23,7 @@ export default function Arena({ isim, guc, kapat }: { isim: string; guc: number;
     const s = useOyun.getState().karakter!;
     useOyun.setState({ sonSonuc: g === 2 ? `${isim} kapışmasını aldın!` : `${isim} bu sefer üstün geldi.`,
       karakter: { ...s, bayraklar: g === 2 ? [...s.bayraklar, `feat:${isim}`] : s.bayraklar,
-        metrikler: uygula(s.metrikler, { respect: g === 2 ? 8 : -5, dinleyici: Math.round(s.metrikler.dinleyici * (g === 2 ? 0.12 : -0.06)) }) } });
+        metrikler: uygula(s.metrikler, { respect: g === 2 ? 4 : -4, dinleyici: Math.round(s.metrikler.dinleyici * (g === 2 ? 0.03 : -0.02)) }) } });
   };
   const basla = (h: number) => {
     if (!tur.length) useOyun.setState({ karakter: { ...k, enerji: k.enerji - 1, yapilan: [...(k.yapilan ?? []), `vs:${isim}`] } });

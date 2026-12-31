@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import Ritim from "./Ritim";
+import Studyo from "./Studyo";
 import sahne from "@/data/sahne.json";
 import { RAPCILER, UYUM, useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
@@ -39,7 +41,8 @@ const GRUPLAR: Record<string, H[]> = {
   ],
 };
 
-export default function Hamleler() {
+export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
+  const [kayit, setKayit] = useState(false);
   const { karakter: k, hamle, parcaCikar } = useOyun();
   const [ad, setAd] = useState("");
   const [konu, setKonu] = useState("Sokak");
@@ -59,8 +62,11 @@ export default function Hamleler() {
   return (
     <section className="space-y-4">
       <p>Kalan enerji: {"⚡".repeat(k.enerji) || "yok, haftayı bitir"}</p>
+      {yer === "Stüdyo" && <>
+      <Studyo />
+      {kayit && <Ritim bitti={(ritim) => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite, mod, pr, hedef: kime, ritim }); setAd(""); setKayit(false); }} />}
       <div className="kart space-y-3">
-        <h2 className="spray text-2xl">Stüdyo</h2>
+        <h2 className="spray text-2xl">Yeni parça</h2>
         {kp && <div className="space-y-2">
           <p className="font-black">{kp.isim} kapışması, {kp.raunt ?? 1}. raunt: {kp.son}. haftaya kadar {kp.skor}+ skorlu diss gerek.</p>
           <button className="btn w-full" onClick={() => { setMod("Diss"); setHedef(kp.isim); }}>Diss ile cevap ver</button>
@@ -82,7 +88,7 @@ export default function Hamleler() {
           <option value={0}>PR yok</option><option value={20000}>Sosyal medya PR (20.000 ₺)</option><option value={100000}>Klip + billboard (100.000 ₺)</option>
         </select>
         <p className="text-sm">Haftada 1 parça. Tarzına en uygun konu: {UYUM[k.tur]}</p>
-        <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret + pr || k.parcalar?.[0]?.hafta === k.hafta} onClick={() => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite, mod, pr, hedef: kime }); setAd(""); }}>Parçayı yayınla</button>
+        <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret + pr || k.parcalar?.[0]?.hafta === k.hafta} onClick={() => setKayit(true)}>Kayda gir</button>
       </div>
       <div className="space-y-3">
         <h2 className="spray text-2xl">Prodüktör ağı</h2>
@@ -95,7 +101,8 @@ export default function Hamleler() {
           );
         })}
       </div>
-      {Object.entries(GRUPLAR).map(([grup, liste]) => (
+      </>}
+      {yer === "Sokak" && Object.entries(GRUPLAR).map(([grup, liste]) => (
         <div key={grup} className="space-y-3">
           <h2 className="spray text-2xl">{grup}</h2>
           {liste.map(([isim, ucret, etki, sonuc, sart = 0]) => (
@@ -109,7 +116,7 @@ export default function Hamleler() {
           ))}
         </div>
       ))}
-      {!!k.parcalar?.length && <div className="kart"><h2 className="font-black">Diskografin</h2>{k.parcalar.map((p, i) => <p key={i}>{p.ad}: {p.skor}/100</p>)}</div>}
+      {yer === "Stüdyo" && !!k.parcalar?.length && <div className="kart"><h2 className="font-black">Diskografin</h2>{k.parcalar.map((p, i) => <p key={i}>{p.ad}: {p.skor}/100</p>)}</div>}
     </section>
   );
 }

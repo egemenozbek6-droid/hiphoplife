@@ -13,11 +13,14 @@ const havuz = (dinleyici: number) => (sahne as [string, string[]][])
   .filter(([g]) => (dinleyici < 150000 ? ["Yeni nesil"] : dinleyici < 1000000 ? ["Orta kuşak", "Kadın rapçiler"] : ["Eski okul", "Ana akım"]).includes(g))
   .flatMap(([, x]) => x);
 
+export const STUDYOLAR: [string, number][] = [["Yatak odası", 0], ["Kiralık oda", 25000], ["Kendi stüdyon", 300000], ["Label stüdyosu", 2500000]];
+export const studyoSeviye = (b: string[]) => [3, 2, 1].find((i) => b.includes(`st:${i}`)) ?? 0;
+
 export const UYUM: Record<TurId, string> = { trap: "Para", drill: "Sokak", boombap: "Sokak", arabesk: "Aşk", poprap: "Aşk", melodik: "Aşk", deneysel: "Protest", conscious: "Protest" };
 
 interface Oyun {
   karakter: Karakter | null; sonSonuc: string;
-  parcaCikar: (p: { ad: string; kalite: number; ucret: number; konu: string; mod: string; pr: number; hedef: string }) => void;
+  parcaCikar: (p: { ad: string; kalite: number; ucret: number; konu: string; mod: string; pr: number; hedef: string; ritim: number }) => void;
   basla: (g: { ad: string; sehir: string; semt: string; tur: TurId; gorunum: Gorunum }) => void;
   hamle: (h: { ad: string; etki: Partial<Metrikler>; sonuc: string }) => void;
   haftaBitir: () => void;
@@ -81,8 +84,9 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     const uyum = UYUM[k.tur] === p.konu;
     const tekrar = gecmisP.slice(0, 2).filter((x) => x.konu === p.konu).length * 6;
     const deneyim = Math.min(25, Math.round(gecmisP.length * 1.2));
-    const ilham = Math.round(Math.random() * 25);
-    const skor = Math.max(5, Math.min(100, p.kalite * 10 + (uyum ? 10 : 0) + deneyim + ilham - tekrar));
+    const ilham = p.ritim;
+    const oda = studyoSeviye(k.bayraklar) * 5;
+    const skor = Math.max(5, Math.min(100, p.kalite * 10 + (uyum ? 10 : 0) + deneyim + ilham + oda - tekrar));
     const tuttu = skor >= 60;
     const kanca = p.mod === "Kulüp hiti" ? 1.4 : diss ? 1.6 : p.mod === "Duygusal" ? 1.2 : 1;
     const reklam = p.pr >= 100000 ? 2.2 : p.pr ? 1.5 : 1;
@@ -103,7 +107,7 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     return {
       karakter: { ...k, metrikler, kapisma: yendi ? sonraki : kp, enerji: k.enerji - 1, meydan: kazandi ? null : m, husumet: husumetEkle(k, diss ? 25 : 0),
         parcalar: [{ ad: p.ad, skor, hafta: k.hafta, konu: p.konu }, ...gecmisP] },
-      sonSonuc: `"${p.ad}" yayında: ${skor}/100 (prodüksiyon ${p.kalite * 10}, konu ${uyum ? 10 : 0}, deneyim ${deneyim}, ilham ${ilham}${tekrar ? `, tekrar -${tekrar}` : ""}).${diss ? ` ${p.hedef} hedefte, ortalık ${tuttu ? "senden yana" : "seninle dalga geçiyor"}.` : ""}${kazandi ? ` Meydan okuma tamam: ${m!.isim} ile feat geldi!` : ""}${yendi ? (devam ? ` ${raunt}. raunt senin. ${kp!.isim} kapışması sürüyor: sıradaki hedef ${sonraki!.skor}+.` : ` ${kp!.isim} kapışmasını aldın!`) : ""}`,
+      sonSonuc: `"${p.ad}" yayında: ${skor}/100 (prodüksiyon ${p.kalite * 10}, konu ${uyum ? 10 : 0}, deneyim ${deneyim}, ritim ${ilham}, stüdyo ${oda}${tekrar ? `, tekrar -${tekrar}` : ""}).${diss ? ` ${p.hedef} hedefte, ortalık ${tuttu ? "senden yana" : "seninle dalga geçiyor"}.` : ""}${kazandi ? ` Meydan okuma tamam: ${m!.isim} ile feat geldi!` : ""}${yendi ? (devam ? ` ${raunt}. raunt senin. ${kp!.isim} kapışması sürüyor: sıradaki hedef ${sonraki!.skor}+.` : ` ${kp!.isim} kapışmasını aldın!`) : ""}`,
     };
   }),
   karar: (id, s) => set((st) => st.karakter ? (() => { const karakter = sec(st.karakter, id, s); return { karakter, sonSonuc: karakter.son === "olum" ? s.olumSonuc! : s.sonuc }; })() : st),
