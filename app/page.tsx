@@ -49,13 +49,16 @@ export default function Sayfa() {
     <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-28 pt-3 md:max-w-xl">
       <h1 className="spray text-3xl">Yeraltından Zirveye</h1>
       {k && (k.son || sekme === "Ev") && (
-      <div className="sahne kart !p-0">
-        <div className="duman" />
-        <div className="absolute bottom-1 left-1 flex w-1/3 flex-col-reverse">{ARABALAR.filter(([b]) => k.bayraklar.includes(b)).slice(-3).map(([b, , , renk]) => <Araba key={b} renk={renk} />)}</div>
-        <div className="absolute bottom-0 left-1/2 h-44 w-40 -translate-x-1/2"><Avatar g={k.gorunum} seviye={k.metrikler.dinleyici >= 500000 ? 3 : k.metrikler.dinleyici >= 20000 ? 2 : 1} /></div>
-        {k.sevgili && <div className="absolute bottom-0 right-1 h-32 w-28"><Avatar g={{ ten: "#d9a074", ust: "#e0457b", bas: "sac", gozluk: false, zincir: false }} /><p className="absolute -top-4 w-full text-center text-sm font-bold">{k.sevgili.ad} ❤ {k.sevgili.bag >= 90 ? "nişanlı" : k.sevgili.bag >= 65 ? "ilişki" : "flört"}</p></div>}
-        <p className="absolute right-3 top-3 text-3xl" aria-label="Sahip olduklarım">{[["al:villa", "🏰"], ["al:ev", "🏠"]].filter(([b]) => k.bayraklar.includes(b)).map(([, e]) => e).join(" ")}</p>
-        <p className="absolute left-3 top-3 font-black drop-shadow">{k.ad}<br /><span className="text-sm font-normal">{k.semt || sehir.ad}, hafta {k.hafta}</span></p>
+      <div className="sahne foto kart !p-0" style={{ backgroundImage: `url(/bg/bg-${k.bayraklar.includes("al:villa") || k.metrikler.dinleyici >= 500000 ? 4 : k.metrikler.dinleyici >= 150000 ? 3 : k.metrikler.dinleyici >= 20000 ? 2 : 1}.webp)` }}>
+        <div className="absolute bottom-1 left-1 flex w-[38%] flex-col-reverse [&>img:not(:first-child)]:-mb-5">{ARABALAR.filter(([b]) => k.bayraklar.includes(b)).slice(-3).map(([b, , , renk]) => <Araba key={b} renk={renk} />)}</div>
+        <div className="absolute bottom-1 left-1/2 h-48 w-32 -translate-x-1/2"><Avatar seviye={k.metrikler.dinleyici >= 500000 ? 3 : k.metrikler.dinleyici >= 20000 ? 2 : 1} /></div>
+        {k.sevgili && <div className="absolute bottom-1 right-1 flex w-28 flex-col items-center">
+          <div className="h-40 w-full"><Avatar kim={k.sevgili.ad} /></div>
+          <p className="rounded bg-black/70 px-2 text-xs font-bold">{k.sevgili.ad} ❤ {k.sevgili.bag >= 90 ? "nişanlı" : k.sevgili.bag >= 65 ? "ilişki" : "flört"}</p>
+        </div>}
+        <div className="absolute left-3 top-3 font-black [text-shadow:0_2px_4px_#000]">{k.ad}<br /><span className="text-sm font-normal">{k.semt || sehir.ad}, hafta {k.hafta}</span>
+          <p className="text-2xl" aria-label="Sahip olduklarım">{[["al:villa", "🏰"], ["al:ev", "🏠"]].filter(([b]) => k.bayraklar.includes(b)).map(([, e]) => e).join(" ")}</p>
+        </div>
       </div>
       )}
 

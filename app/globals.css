@@ -36,3 +36,6 @@ progress::-webkit-progress-value { background: var(--neon); }
 .kalabalik i { width: 14px; border-radius: 7px 7px 2px 2px; background: #6b6478; animation: zipla infinite alternate ease-in-out; }
 @keyframes zipla { to { transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) { .isik, .kalabalik i { animation: none; } }
+.sahne.foto { height: 16rem; background-size: cover; background-position: center; }
+.sahne.foto::before { content: ""; inset: 0; height: auto; background: #0004; clip-path: none; }
+.sahne.foto > * { z-index: 1; }

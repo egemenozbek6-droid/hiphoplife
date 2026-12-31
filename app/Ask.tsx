@@ -1,4 +1,5 @@
 "use client";
+import Avatar from "./Avatar";
 import { uygula } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
 
@@ -20,6 +21,7 @@ export default function Ask() {
       <h2 className="spray text-2xl">Aşk</h2>
       {s && kisi ? (
         <div className="kart space-y-2">
+          <div className="h-72"><Avatar kim={s.ad} /></div>
           <p>{s.ad} ile berabersin. Bağ: {s.bag}/100. İlgilenmezsen her hafta azalır.</p>
           <progress className="h-2 w-full" max={100} value={s.bag} />
           <button className="btn w-full" disabled={!k.enerji || k.metrikler.para < kisi.hediye} onClick={() => yap(`${s.ad} ile güzel bir akşam.`, { ...s, bag: Math.min(100, s.bag + 25) }, -kisi.hediye)}>Buluş ({kisi.hediye.toLocaleString("tr-TR")} ₺)</button>
@@ -29,8 +31,9 @@ export default function Ask() {
           <button className="underline" onClick={() => useOyun.setState({ sonSonuc: "Yollar ayrıldı.", karakter: { ...k, sevgili: null } })}>Ayrıl</button>
         </div>
       ) : KISILER.map((x) => (
-        <button key={x.ad} className="btn block w-full" disabled={!k.enerji || k.metrikler.dinleyici < x.sart} onClick={() => yap(`${x.ad} ile tanıştın, artık yanında.`, { ad: x.ad, bag: 50 })}>
-          {x.ad}, {x.is}<span className="block text-sm font-normal">{x.sart.toLocaleString("tr-TR")} dinleyici gerekiyor</span>
+        <button key={x.ad} className="btn flex w-full items-center gap-3" disabled={!k.enerji || k.metrikler.dinleyici < x.sart} onClick={() => yap(`${x.ad} ile tanıştın, artık yanında.`, { ad: x.ad, bag: 50 })}>
+          <span className="h-28 w-16 shrink-0"><Avatar kim={x.ad} /></span>
+          <span>{x.ad}, {x.is}<span className="block text-sm font-normal">{x.sart.toLocaleString("tr-TR")} dinleyici gerekiyor</span></span>
         </button>
       ))}
     </section>
