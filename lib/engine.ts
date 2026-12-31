@@ -24,7 +24,9 @@ export function uygunOlay(k: Karakter): Olay | undefined {
       && Object.entries(c.min ?? {}).every(([m, v]) => k.metrikler[m as Metrik] >= v!);
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
-  havuz.sort((a, b) => Number(!!b.kosul?.bayrak) - Number(!!a.kosul?.bayrak));
+  const oncelik = (o: Olay) => (o.kosul?.bayrak ? 2 : o.id.startsWith("r_") ? 1 : 0);
+  havuz.sort((a, b) => oncelik(b) - oncelik(a));
+  if (havuz[0] && oncelik(havuz[0]) && k.olayHafta !== k.hafta) return havuz[0];
   if (havuz[0]?.kosul?.bayrak && k.olayHafta !== k.hafta) return havuz[0];
   return k.olayHafta === k.hafta ? undefined : havuz[(k.gecmis.length * 7) % (havuz.length || 1)];
 }
