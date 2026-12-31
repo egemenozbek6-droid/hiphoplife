@@ -1,0 +1,19 @@
+[{"id":"ilk_kayit","baslik":"İlk kayıt","metin":"Cebinde demo, aklında tek soru: bu parça nerede kaydedilecek?","kosul":{"donem":["yeralti"]},"secenekler":[
+ {"metin":"Stüdyoya para bas (1.500 ₺)","sonuc":"Mix tertemiz, kanka. İnsanlar tekrar tekrar açıyor.","etki":{"para":-1500,"dinleyici":2500,"network":8}},
+ {"metin":"Evde yorganın altında kaydet","sonuc":"Cızırtılı ama gerçek. Sokak bunu sevdi.","etki":{"dinleyici":600,"respect":8}}]},
+{"id":"ekip_teklifi","baslik":"Ekip teklifi","metin":"Bodrum Kat seni masaya çağırdı. Katılırsan Çatı Katı seni de düşman yazacak.","kosul":{"ekipVar":false,"sehir":["istanbul"]},"secenekler":[
+ {"metin":"Ekibe katıl","sonuc":"Artık yalnız değilsin. Düşmanın da hazır.","etki":{"network":15,"respect":5},"ekipKatil":"bodrum_kat"},
+ {"metin":"Solo takıl","sonuc":"Kimseye borcun yok. Saygı.","etki":{"respect":6}}]},
+{"id":"laf_atma","baslik":"Story'de laf","metin":"Mahalleden bir MC seni story'sinde tiye aldı.","secenekler":[
+ {"metin":"Diss parçası patlat","sonuc":"Ortalık yandı. Herkes iki parçayı konuşuyor.","etki":{"dinleyici":4000,"respect":5},"turEtkisi":{"trap":{"respect":10},"arabesk":{"respect":-8}}},
+ {"metin":"Görmezden gel","sonuc":"Kimisi olgunluk dedi, kimisi tırstı dedi.","etki":{"respect":-4,"network":4}},
+ {"metin":"Freestyle battle'a çağır","sonuc":"Cypher'da herkesin önünde ezdin geçtin.","etki":{"respect":14,"dinleyici":1500}}]},
+{"id":"leak","baslik":"Telefonundaki dosya","metin":"Rakip ekip, sizinkilerin çıkmamış parçasına iyi para teklif ediyor.","kosul":{"ekipVar":true},"secenekler":[
+ {"metin":"Sat","sonuc":"Cebin doldu ama fısıltılar başladı.","etki":{"para":8000,"respect":-25},"bayrakEkle":"ihanet"},
+ {"metin":"Ekibe haber ver","sonuc":"Sadakatin not edildi. Rütben yükseldi.","etki":{"respect":10,"network":6},"rutbeArtisi":1}]},
+{"id":"ihanet_patladi","baslik":"Fatura geldi","metin":"Leak'in senden çıktığı konuşuluyor.","kosul":{"bayrak":"ihanet"},"secenekler":[
+ {"metin":"İtiraf edip özür dile","sonuc":"Zor oldu ama yüzüne tükürmeyen kaldı.","etki":{"respect":8,"para":-3000}},
+ {"metin":"Her şeyi inkâr et","sonuc":"İnanan az. Kapılar bir bir kapanıyor.","etki":{"network":-15,"respect":-10}}]},
+{"id":"label","baslik":"Label masada","metin":"Bir şirket avans veriyor ama üç albümlük imza istiyor.","kosul":{"donem":["yukselis"]},"secenekler":[
+ {"metin":"İmzala","sonuc":"Avans yattı, özgürlük biraz kısıldı.","etki":{"para":50000,"dinleyici":60000,"network":20,"respect":-6},"bayrakEkle":"label_imzali"},
+ {"metin":"Bağımsız kal","sonuc":"Yol uzun ama tapu sende.","etki":{"respect":18,"dinleyici":8000}}]}]

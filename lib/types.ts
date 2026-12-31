@@ -1,0 +1,27 @@
+export type Metrik = "dinleyici" | "respect" | "para" | "network";
+export type Metrikler = Record<Metrik, number>;
+export type TurId = "trap" | "boombap" | "arabesk" | "deneysel";
+export type Donem = "yeralti" | "yukselis" | "zirve";
+
+export interface Sehir { id: string; ad: string; renk: string; aciklama: string; bonus: Partial<Metrikler>; }
+/** carpan: kazançlar bu katsayıyla çarpılır (kayıplar aynen uygulanır) */
+export interface MuzikTuru { id: TurId; ad: string; carpan: Partial<Metrikler>; }
+export interface Ekip { id: string; ad: string; sehir: string; dusman: string; }
+
+export interface Karakter {
+  ad: string; sehir: string; semt?: string; tur: TurId;
+  ekip?: string; rutbe: number; metrikler: Metrikler;
+  bayraklar: string[];      // "ihanet", "label_imzali" gibi kalıcı izler
+  gecmis: string[];         // yaşanan olay id'leri
+}
+
+export interface Kosul {
+  donem?: Donem[]; sehir?: string[]; tur?: TurId[];
+  ekipVar?: boolean; min?: Partial<Metrikler>; bayrak?: string;
+}
+export interface Secenek {
+  metin: string; sonuc: string; etki: Partial<Metrikler>;
+  turEtkisi?: Partial<Record<TurId, Partial<Metrikler>>>; // aynı karar, türe göre farklı sonuç
+  ekipKatil?: string; rutbeArtisi?: number; bayrakEkle?: string;
+}
+export interface Olay { id: string; baslik: string; metin: string; kosul?: Kosul; secenekler: Secenek[]; }

@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --neon: #b6ff3b; color-scheme: dark; }
+body { background: radial-gradient(ellipse at top, #2a1c3d, #100c17 65%) fixed; color: #eee9f5; min-height: 100vh; }
+.btn { @apply border-2 border-neon px-4 py-3 text-left font-bold hover:bg-neon hover:text-black focus-visible:outline focus-visible:outline-2; }
+.input { @apply w-full bg-black/40 border border-white/30 p-3; }

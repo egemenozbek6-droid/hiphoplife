@@ -1,0 +1,54 @@
+import sehirler from "@/data/sehirler.json";
+import turler from "@/data/turler.json";
+import ekipler from "@/data/ekipler.json";
+import olaylar from "@/data/olaylar.json";
+import type { Donem, Ekip, Karakter, Metrik, Metrikler, MuzikTuru, Olay, Secenek, Sehir } from "./types";
+
+export const SEHIRLER = sehirler as Sehir[];
+export const TURLER = turler as MuzikTuru[];
+export const EKIPLER = ekipler as Ekip[];
+export const OLAYLAR = olaylar as unknown as Olay[];
+
+export const donem = (k: Karakter): Donem =>
+  k.metrikler.dinleyici >= 500_000 ? "zirve" : k.metrikler.dinleyici >= 25_000 ? "yukselis" : "yeralti";
+
+export function uygunOlay(k: Karakter): Olay | undefined {
+  const havuz = OLAYLAR.filter((o) => {
+    const c = o.kosul ?? {};
+    return !k.gecmis.includes(o.id)
+      && (!c.donem || c.donem.includes(donem(k)))
+      && (!c.sehir || c.sehir.includes(k.sehir))
+      && (!c.tur || c.tur.includes(k.tur))
+      && (c.ekipVar === undefined || c.ekipVar === !!k.ekip)
+      && (!c.bayrak || k.bayraklar.includes(c.bayrak))
+      && Object.entries(c.min ?? {}).every(([m, v]) => k.metrikler[m as Metrik] >= v!);
+  });
+  // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
+  return havuz[(k.gecmis.length * 7) % (havuz.length || 1)];
+}
+
+export function uygula(m: Metrikler, etki: Partial<Metrikler>, tur?: MuzikTuru): Metrikler {
+  const yeni = { ...m };
+  for (const [key, v] of Object.entries(etki) as [Metrik, number][]) {
+    const kat = v > 0 ? tur?.carpan[key] ?? 1 : 1;
+    yeni[key] = Math.round(yeni[key] + v * kat);
+  }
+  yeni.dinleyici = Math.max(0, yeni.dinleyici);
+  yeni.para = Math.max(0, yeni.para);
+  yeni.respect = Math.max(-100, Math.min(100, yeni.respect));
+  yeni.network = Math.max(0, Math.min(100, yeni.network));
+  return yeni;
+}
+
+export function sec(k: Karakter, olayId: string, s: Secenek): Karakter {
+  const tur = TURLER.find((t) => t.id === k.tur);
+  let metrikler = uygula(k.metrikler, s.etki, tur);
+  metrikler = uygula(metrikler, s.turEtkisi?.[k.tur] ?? {});
+  return {
+    ...k, metrikler,
+    ekip: s.ekipKatil ?? k.ekip,
+    rutbe: k.rutbe + (s.rutbeArtisi ?? 0),
+    bayraklar: s.bayrakEkle ? [...k.bayraklar, s.bayrakEkle] : k.bayraklar,
+    gecmis: [...k.gecmis, olayId],
+  };
+}

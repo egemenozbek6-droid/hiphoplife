@@ -1,0 +1,6 @@
+[{"id":"istanbul","ad":"İstanbul","renk":"#b6ff3b","aciklama":"Sektörün kalbi. Kapı çok, rakip daha çok.","bonus":{"network":10}},
+{"id":"ankara","ad":"Ankara","renk":"#c79bff","aciklama":"Gri sokaklar, ağır sözler.","bonus":{"respect":10}},
+{"id":"izmir","ad":"İzmir","renk":"#4de8ff","aciklama":"Rahat flow, sadık sahne.","bonus":{"dinleyici":300}},
+{"id":"adana","ad":"Adana","renk":"#ff5a4f","aciklama":"Sıcak kafa, sert sokak.","bonus":{"respect":8,"dinleyici":100}},
+{"id":"bursa","ad":"Bursa","renk":"#5dffa8","aciklama":"Sessiz ama derinden.","bonus":{"para":1500}},
+{"id":"gaziantep","ad":"Gaziantep","renk":"#ffb13b","aciklama":"Esnaf disiplini, aç bir sahne.","bonus":{"para":800,"respect":4}}]
