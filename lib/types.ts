@@ -19,7 +19,7 @@ export interface Karakter {
   meydan?: { isim: string; skor: number; son: number; raunt?: number; odul: number } | null;
   bekleyen?: [number, string, number, number, number][];
   yakinlik?: Record<string, number>; kapisma?: { isim: string; skor: number; son: number; raunt?: number } | null;
-  hedef?: number;
+  hedef?: number; sehirFan?: Record<string, number>;
   sevgili?: { ad: string; bag: number } | null;
   parcalar?: { ad: string; skor: number; hafta: number; konu?: string }[];
 }

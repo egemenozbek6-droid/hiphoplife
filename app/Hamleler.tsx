@@ -22,12 +22,6 @@ const PRODUKTORLER = [
   { ad: "Astral", yol: "Stüdyo kampına davet et", alan: "para", sart: 1000000, ucret: 500000, hafta: 54 },
 ] as const;
 const GRUPLAR: Record<string, H[]> = {
-  Konser: [
-    ["Semt barı", 0, { para: 2500, dinleyici: 300 }, "Kırk kişi, kırkı da bağırdı."],
-    ["Kulüp gecesi", 3000, { para: 14000, dinleyici: 2500, network: 2 }, "Kulüp tıklım tıklımdı.", 10000],
-    ["Festival sahnesi", 10000, { para: 60000, dinleyici: 15000, respect: 4 }, "Festival seni ezberledi.", 80000],
-    ["Arena", 200000, { para: 900000, dinleyici: 90000, respect: 8 }, "Arena yıkıldı.", 500000],
-  ],
   "Sosyal medya": [
     ["TikTok akımı başlat", 1000, { dinleyici: 2500, respect: -2 }, "Akım tuttu, yaşlı kurtlar söylendi."],
     ["X'te laf sok", 0, { dinleyici: 600, respect: 3, network: -4 }, "Ortalık gerildi."],

@@ -35,6 +35,8 @@ export function uygunOlay(k: Karakter): Olay | undefined {
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
   const oncelik = (o: Olay) => (o.kosul?.bayrak ? 2 : o.id.startsWith("r_") ? 1 : 0);
+  const devam = havuz.find((o) => o.kosul?.bayrak);
+  if (devam && k.olayHafta !== k.hafta) return devam;
   if (k.olayHafta !== k.hafta && (k.hafta % 2 === 0 || !havuz.length)) {
     const kac = (id: string) => k.gecmis.filter((x) => x === id).length;
     const d = k.metrikler.dinleyici;

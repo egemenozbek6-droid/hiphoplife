@@ -6,12 +6,13 @@ import Ask from "./Ask";
 import Avatar from "./Avatar";
 import Giris from "./Giris";
 import Hamleler from "./Hamleler";
+import Konser from "./Konser";
 import Harita from "./Harita";
 import Mesajlar from "./Mesajlar";
 import IZLER from "@/data/izler.json";
 import Kariyer from "./Kariyer";
 import Liste from "./Liste";
-import { EKIPLER, SEHIRLER, donem, uygunOlay } from "@/lib/engine";
+import { OLAYLAR, EKIPLER, SEHIRLER, donem, uygunOlay } from "@/lib/engine";
 import { SINIR } from "@/lib/tehlike";
 import { useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
@@ -37,6 +38,12 @@ export default function Sayfa() {
   }), []);
   if (!hazir) return null;
   const olay = k && uygunOlay(k);
+  const [eskiId, eskiNo] = olay?.kosul?.bayrak?.split(":") ?? [];
+  const neden = OLAYLAR.find((o) => o.id === eskiId)?.secenekler[Number(eskiNo)]?.metin;
+  const d = k?.metrikler.dinleyici ?? 0;
+  const kilit: Record<string, string> = { Arena: d < 5000 ? "5 B dinleyici" : "", Ekip: d < 20000 ? "20 B dinleyici" : "", "Çarşı": d < 5000 ? "5 B dinleyici" : "", "Buluşma": d < 1000 ? "1 B dinleyici" : "", "Ödüller": (k?.hafta ?? 0) < 40 ? "40. hafta" : "" };
+  const sayi = k?.parcalar?.length ?? 0;
+  const [gorev, nereye] = sayi < 2 ? [`İlk 2 parçanı çıkar (${sayi}/2). Haftada 1 parça.`, "Stüdyo"] : d < 5000 ? ["Konser ver, 5.000 dinleyiciye ulaş.", "Konser"] : d < 50000 ? ["50.000 dinleyici: turne kapısı açılsın.", "Konser"] : d < 1000000 ? ["Turneye çık, 1 milyona yürü.", "Konser"] : ["Stadyumu doldur.", "Konser"];
 
   return (
     <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-28 pt-3 md:max-w-xl">
@@ -73,39 +80,42 @@ export default function Sayfa() {
           {olay ? (
             <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 flex items-center overflow-y-auto bg-black/80 p-4"><section className="kart m-auto w-full max-w-md space-y-4">
               <h2 className="spray text-2xl">{olay.baslik}</h2>
+              {neden && <p className="text-sm text-neon">Eski seçimin geri döndü: “{neden}”</p>}
               <p>{olay.metin}</p>
               {olay.secenekler.map((s) => <button key={s.metin} className="btn block w-full" onClick={() => karar(olay.id, s)}>{s.metin}</button>)}
             </section></div>
           ) : null}
 
           {sekme === "Ev" && <>
+            <button className="btn ana w-full !text-left" onClick={() => setSekme(nereye)}><small className="block">Sıradaki hedefin</small>{gorev}</button>
             <div className="telefon">
-              {([["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"]] as const).map(([ad, i]) => <button key={ad} onClick={() => setSekme(ad)}><span aria-hidden="true">{i}</span>{ad}</button>)}
+              {([["Konser", "🎤"], ["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"], ["Ekip", "👥"], ["Ödüller", "🥇"]] as const).map(([ad, i]) => <button key={ad} disabled={!!kilit[ad]} className="disabled:opacity-35" onClick={() => setSekme(ad)}><span aria-hidden="true">{kilit[ad] ? "🔒" : i}</span>{ad}<small>{kilit[ad]}</small></button>)}
             </div>
             <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
               <progress className="block h-2 w-full" max={100} value={k.husumet ?? 0} />
             </label>
           </>}
-          {sekme === "Harita" && <Harita sehir={sehir.ad} git={setSekme} />}
+          {sekme === "Konser" && <Konser />}
+          {sekme === "Harita" && <Harita sehir={sehir.ad} git={(y) => !kilit[y] && setSekme(y)} />}
           {sekme === "Mesajlar" && <Mesajlar />}
           {(sekme === "Stüdyo" || sekme === "Sokak") && <Hamleler key={sekme} yer={sekme} />}
+          {(sekme === "Stüdyo" || sekme === "Çarşı" || sekme === "Ekip" || sekme === "Ödüller") && <Kariyer key={"k" + sekme} yer={sekme} />}
 
           {sekme === "Buluşma" && <Ask />}
 
-          {sekme === "Çarşı" && <Kariyer />}
+          
 
-          {sekme === "Arena" && (
-            <section className="space-y-3">
-              <h2 className="font-black">İzlerin (her hafta etkiler)</h2>
-              {IZLER.filter((i) => k.bayraklar.includes(i.bayrak)).map((i) => <p key={i.bayrak} className="kart !p-3">{i.ad}</p>)}
-              <p>Ekibin: {EKIPLER.find((e) => e.id === k.ekip)?.ad ?? "yok"}. Dönem: {DONEM[donem(k)]}.</p>
-              {k.hedef && <p className="kart">Sezon hedefi: {kisa(k.hedef)} dinleyici.</p>}
-              {k.kapisma && <p className="kart">Kapışma: {k.kapisma.isim}, {k.kapisma.skor}+ skor, son hafta {k.kapisma.son}.</p>}
-              <Dunya />
+          {sekme === "Arena" && <section className="space-y-3">
+              {k.kapisma && <p className="kart">Kapışma: {k.kapisma.isim}, {k.kapisma.skor}+ skor, son hafta {k.kapisma.son}. Cevabını Stüdyo’da kaydet.</p>}
               <Liste />
+            </section>}
+
+          {sekme === "Ekip" && <section className="space-y-3">
+              <p>Ekibin: {EKIPLER.find((e) => e.id === k.ekip)?.ad ?? "yok"}. Dönem: {DONEM[donem(k)]}.</p>
+              {IZLER.filter((i) => k.bayraklar.includes(i.bayrak)).map((i) => <p key={i.bayrak} className="kart !p-3">{i.ad}</p>)}
+              <Dunya />
               <button className="underline" onClick={sifirla}>Kariyeri sıfırla</button>
-            </section>
-          )}
+            </section>}
 
           <div className="alt"><span aria-label={`Enerji ${k.enerji}`}>⚡ {k.enerji}</span><button className="btn ana flex-1" onClick={() => { haftaBitir(); setSekme("Ev"); }}>Haftayı bitir</button></div>
         </>
