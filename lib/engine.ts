@@ -2,20 +2,24 @@ import sehirler from "@/data/sehirler.json";
 import turler from "@/data/turler.json";
 import ekipler from "@/data/ekipler.json";
 import olaylar from "@/data/olaylar.json";
+import tehlike from "@/data/tehlike.json";
+import { HUSUMET, SINIR } from "./tehlike";
 import type { Donem, Ekip, Karakter, Metrik, Metrikler, MuzikTuru, Olay, Secenek, Sehir } from "./types";
 
 export const SEHIRLER = sehirler as Sehir[];
 export const TURLER = turler as MuzikTuru[];
 export const EKIPLER = ekipler as Ekip[];
-export const OLAYLAR = olaylar as unknown as Olay[];
+export const OLAYLAR = [...olaylar, ...tehlike] as unknown as Olay[];
+export const husumetEkle = (k: Karakter, v = 0) => Math.max(0, Math.min(100, (k.husumet ?? 0) + v));
 
 export const donem = (k: Karakter): Donem =>
   k.metrikler.dinleyici >= 500_000 ? "zirve" : k.metrikler.dinleyici >= 25_000 ? "yukselis" : "yeralti";
 
 export function uygunOlay(k: Karakter): Olay | undefined {
+  if ((k.husumet ?? 0) >= SINIR && k.olayHafta !== k.hafta) return OLAYLAR.find((o) => o.id === tehlike[k.hafta % tehlike.length].id);
   const havuz = OLAYLAR.filter((o) => {
     const c = o.kosul ?? {};
-    return !k.gecmis.includes(o.id)
+    return !o.id.startsWith("th_") && !k.gecmis.includes(o.id)
       && (!c.donem || c.donem.includes(donem(k)))
       && (!c.sehir || c.sehir.includes(k.sehir))
       && (!c.tur || c.tur.includes(k.tur))
@@ -48,11 +52,15 @@ export function sec(k: Karakter, olayId: string, s: Secenek): Karakter {
   const tur = TURLER.find((t) => t.id === k.tur);
   let metrikler = uygula(k.metrikler, s.etki, tur);
   metrikler = uygula(metrikler, s.turEtkisi?.[k.tur] ?? {});
+  const anahtar = `${olayId}:${OLAYLAR.find((o) => o.id === olayId)?.secenekler.findIndex((x) => x.metin === s.metin)}`;
+  const oldu = Math.random() < (s.olum ?? 0);
   return {
     ...k, metrikler,
+    husumet: husumetEkle(k, (HUSUMET[anahtar] ?? 0) + (s.husumet ?? 0)),
+    son: oldu ? "olum" : s.bitis ?? k.son,
     ekip: s.ekipKatil ?? k.ekip,
     rutbe: k.rutbe + (s.rutbeArtisi ?? 0),
-    bayraklar: [...k.bayraklar, `${olayId}:${OLAYLAR.find((o) => o.id === olayId)?.secenekler.findIndex((x) => x.metin === s.metin)}`, ...(s.bayrakEkle ? [s.bayrakEkle] : [])],
+    bayraklar: [...k.bayraklar, anahtar, ...(s.bayrakEkle ? [s.bayrakEkle] : [])],
     gecmis: [...k.gecmis, olayId], olayHafta: k.hafta,
   };
 }

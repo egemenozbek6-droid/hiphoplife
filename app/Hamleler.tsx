@@ -35,6 +35,7 @@ const GRUPLAR: Record<string, H[]> = {
     ["Freestyle battle", 0, { respect: 6, dinleyici: 250 }, "Cypher'dan alnının akıyla çıktın."],
     ["Mahallede ücretsiz konser", 1500, { respect: 9, dinleyici: 500 }, "Mahalle arkanda."],
     ["After party'de tanış", 2000, { network: 8 }, "Telefon rehberin kabardı."],
+    ["Araya büyük sokup barış", 10000, {}, "Büyükler konuştu, ortalık yumuşadı."],
   ],
 };
 
@@ -80,12 +81,12 @@ export default function Hamleler() {
         <div key={grup} className="space-y-3">
           <h2 className="spray text-2xl">{grup}</h2>
           {liste.map(([isim, ucret, etki, sonuc, sart = 0]) => (
-            <button key={isim} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || m.para < ucret || m.dinleyici < sart} onClick={() => {
+            <button key={isim} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || k.yapilan?.includes(isim) || m.para < ucret || m.dinleyici < sart} onClick={() => {
               const isimler = (sahne as [string, string[]][])[0][1];
               const afis = sart >= 80000 ? ` Aynı gece afişte ${isimler[k.hafta % isimler.length]} de vardı.` : "";
-              hamle({ etki: { ...etki, para: (etki.para ?? 0) - ucret }, sonuc: sonuc + afis });
+              hamle({ ad: isim, etki: { ...etki, para: (etki.para ?? 0) - ucret }, sonuc: sonuc + afis });
             }}>
-              <span>{isim}</span><span className="text-sm font-normal">{m.dinleyici < sart ? `${sart.toLocaleString("tr-TR")} dinleyici` : ucret ? `${ucret.toLocaleString("tr-TR")} ₺` : "bedava"}</span>
+              <span>{isim}</span><span className="text-sm font-normal">{k.yapilan?.includes(isim) ? "bu hafta yapıldı" : m.dinleyici < sart ? `${sart.toLocaleString("tr-TR")} dinleyici` : ucret ? `${ucret.toLocaleString("tr-TR")} ₺` : "bedava"}</span>
             </button>
           ))}
         </div>

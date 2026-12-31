@@ -33,10 +33,7 @@
   "baslik": "Ekip teklifi",
   "metin": "Bodrum Kat seni masaya çağırdı. Katılırsan Çatı Katı seni de düşman yazacak.",
   "kosul": {
-   "ekipVar": false,
-   "sehir": [
-    "istanbul"
-   ]
+   "ekipVar": false
   },
   "secenekler": [
    {
@@ -1309,6 +1306,36 @@
      "dinleyici": 150000
     },
     "bayrakEkle": "zirve_h3"
+   }
+  ]
+ },
+ {
+  "id": "r_feat",
+  "baslik": "Lvbel C5 ile feat",
+  "metin": "Telefonuna mesaj düştü: Lvbel C5 ortak parça için stüdyoda seni bekliyor.",
+  "kosul": {
+   "min": {
+    "dinleyici": 500000,
+    "respect": 30
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Stüdyoya gir",
+    "sonuc": "Parça bir gecede ülkeyi sardı.",
+    "etki": {
+     "dinleyici": 750000,
+     "para": 500000,
+     "respect": 10
+    },
+    "bitis": "feat"
+   },
+   {
+    "metin": "Kendi yolumdan giderim",
+    "sonuc": "Teklifi kibarca geri çevirdin.",
+    "etki": {
+     "respect": 25
+    }
    }
   ]
  }

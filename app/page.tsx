@@ -7,6 +7,7 @@ import IZLER from "@/data/izler.json";
 import Kariyer from "./Kariyer";
 import Liste from "./Liste";
 import { EKIPLER, SEHIRLER, donem, uygunOlay } from "@/lib/engine";
+import { SINIR } from "@/lib/tehlike";
 import { useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
 
@@ -43,13 +44,24 @@ export default function Sayfa() {
       </div>
       )}
 
-      {!k ? <Giris /> : (
+      {!k ? <Giris /> : k.son ? (
+        <section className={`kart space-y-3 ${k.son === "olum" ? "!border-red-600" : "!border-neon"}`}>
+          <h2 className="spray text-3xl">{k.son === "olum" ? "Öldürüldün" : "Zirvedesin"}</h2>
+          <p>{sonSonuc}</p>
+          <p>{k.ad}: {k.hafta} hafta, {k.parcalar?.length ?? 0} parça, {kisa(k.metrikler.dinleyici)} dinleyici, respect {k.metrikler.respect}.</p>
+          {k.son === "feat" && <button className="btn w-full" onClick={() => useOyun.setState({ karakter: { ...k, son: null } })}>Kariyere devam et</button>}
+          <button className="btn w-full" onClick={() => { sifirla(); setSekme("Hikâye"); }}>Yeni kariyer</button>
+        </section>
+      ) : (
         <>
           <dl className="sticky top-0 z-10 grid grid-cols-4 gap-1.5 bg-[#130d1f] py-2">
             {([["🎧 Dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v], i) => (
               <div key={ad} className="min-w-0 rounded-lg border-2 border-black bg-[#211834] p-1.5 text-center"><dt className="truncate text-[11px]">{ad}</dt><dd className="text-lg font-black text-neon">{kisa(v)}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
             ))}
           </dl>
+          <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "☠️ Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
+            <progress className="block h-2 w-full accent-red-500" max={100} value={k.husumet ?? 0} />
+          </label>
           {sonSonuc && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
 
           {sekme === "Hikâye" && (olay ? (

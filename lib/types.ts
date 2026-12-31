@@ -15,6 +15,7 @@ export interface Karakter {
   bayraklar: string[];      // "ihanet", "label_imzali" gibi kalıcı izler
   gecmis: string[];
   gorunum: Gorunum; hafta: number; enerji: number; olayHafta: number;
+  husumet?: number; son?: "olum" | "feat" | null; yapilan?: string[];
   parcalar?: { ad: string; skor: number; hafta: number }[];
 }
 
@@ -26,5 +27,6 @@ export interface Secenek {
   metin: string; sonuc: string; etki: Partial<Metrikler>;
   turEtkisi?: Partial<Record<TurId, Partial<Metrikler>>>; // aynı karar, türe göre farklı sonuç
   ekipKatil?: string; rutbeArtisi?: number; bayrakEkle?: string;
+  husumet?: number; olum?: number; olumSonuc?: string; bitis?: "feat";
 }
 export interface Olay { id: string; baslik: string; metin: string; kosul?: Kosul; secenekler: Secenek[]; }

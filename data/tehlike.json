@@ -1,0 +1,78 @@
+[
+ {
+  "id": "th_araba",
+  "baslik": "Arkadaki araba",
+  "metin": "Üç sokaktır aynı araba peşinde. Camları filmli.",
+  "secenekler": [
+   {
+    "metin": "Ara sokaktan izini kaybettir",
+    "sonuc": "Bu gece atlattın.",
+    "etki": {
+     "network": -3
+    },
+    "husumet": -10
+   },
+   {
+    "metin": "Dur ve yüzleş (ölüm riski %30)",
+    "sonuc": "Geri adım atmadın. Mahalle bunu konuşuyor.",
+    "etki": {
+     "respect": 20
+    },
+    "husumet": 10,
+    "olum": 0.3,
+    "olumSonuc": "Araç durdu. Geri dönemedin."
+   }
+  ]
+ },
+ {
+  "id": "th_kulis",
+  "baslik": "Kulis kapısı",
+  "metin": "Konser çıkışı karşı taraf kapıda bekliyor.",
+  "secenekler": [
+   {
+    "metin": "Güvenlik tut (20.000 ₺)",
+    "sonuc": "Korumalarla çıktın.",
+    "etki": {
+     "para": -20000
+    },
+    "husumet": -15
+   },
+   {
+    "metin": "Tek başına çık (ölüm riski %35)",
+    "sonuc": "Yüzlerine baktın, yol verdiler.",
+    "etki": {
+     "respect": 25
+    },
+    "husumet": 5,
+    "olum": 0.35,
+    "olumSonuc": "Kulis kapısında silah sesi. Sahne ışıkları son kez yandı."
+   }
+  ]
+ },
+ {
+  "id": "th_masa",
+  "baslik": "Son uyarı",
+  "metin": "Bir aracı haber getirdi: ya özür ya savaş.",
+  "secenekler": [
+   {
+    "metin": "Özür parçası çıkar",
+    "sonuc": "Gurur kırıldı ama ortalık duruldu.",
+    "etki": {
+     "respect": -20
+    },
+    "husumet": -40
+   },
+   {
+    "metin": "Savaş parçası çıkar (ölüm riski %25)",
+    "sonuc": "Parça patladı. Düşmanın da büyüdü.",
+    "etki": {
+     "dinleyici": 60000,
+     "respect": 15
+    },
+    "husumet": 15,
+    "olum": 0.25,
+    "olumSonuc": "Parça listelerdeyken mahallende pusuya düştün."
+   }
+  ]
+ }
+]

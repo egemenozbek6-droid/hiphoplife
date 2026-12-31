@@ -15,6 +15,7 @@ export default function Kariyer() {
   const k = useOyun((s) => s.karakter);
   const sifirla = useOyun((s) => s.sifirla);
   const [ad, setAd] = useState("");
+  const [crewIsim, setCrewIsim] = useState("");
   const [bitti, setBitti] = useState(false);
   if (!k) return null;
   const m = k.metrikler;
@@ -62,8 +63,8 @@ export default function Kariyer() {
       {!crewAdi ? (
         <div className="kart space-y-2">
           <p className="text-sm">Kurmak için 50.000 dinleyici ve 100.000 ₺ gerekiyor.</p>
-          <input className="input" aria-label="Crew adı" placeholder="Crew adı" value={ad} onChange={(e) => setAd(e.target.value)} />
-          <button className="btn w-full" disabled={!ad.trim() || m.dinleyici < 50000 || m.para < 100000} onClick={() => { al(100000, `crew|${ad.trim().replaceAll("|", " ")}`, "Crew kuruldu.", { respect: 10 }); setAd(""); }}>Crew'u kur</button>
+          <input className="input" aria-label="Crew adı" placeholder="Crew adı" value={crewIsim} onChange={(e) => setCrewIsim(e.target.value)} />
+          <button className="btn w-full" disabled={!crewIsim.trim() || m.dinleyici < 50000 || m.para < 100000} onClick={() => { al(100000, `crew|${crewIsim.trim().replaceAll("|", " ")}`, "Crew kuruldu.", { respect: 10 }); setCrewIsim(""); }}>Crew'u kur</button>
         </div>
       ) : CREW.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} ekibe katıldı.`)}>{isim}: {k.bayraklar.includes(b) ? "ekipte" : `${n(u)} ₺`}</button>)}
       <h2 className="spray text-2xl">Ödül gecesi</h2>
