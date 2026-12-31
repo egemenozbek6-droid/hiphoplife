@@ -1058,5 +1058,258 @@
     "bayrakEkle": "kardes3"
    }
   ]
+ },
+ {
+  "id": "turne_h1",
+  "baslik": "Yol hikâyesi (1/3)",
+  "metin": "Turne otobüsü gece yarısı bozuldu. Konsere altı saat var.",
+  "kosul": {
+   "min": {
+    "dinleyici": 50000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Otostop çek",
+    "sonuc": "Kamyon kasasında sahneye yetiştin.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 5000
+    },
+    "bayrakEkle": "turne_h1"
+   },
+   {
+    "metin": "Araç kirala (15.000 ₺)",
+    "sonuc": "Rahat ve vaktinde.",
+    "etki": {
+     "para": -15000,
+     "network": 4
+    },
+    "bayrakEkle": "turne_h1"
+   }
+  ]
+ },
+ {
+  "id": "turne_h2",
+  "baslik": "Boş salon (2/3)",
+  "metin": "Bu şehirde bilet satılmamış, salonda otuz kişi var.",
+  "kosul": {
+   "bayrak": "turne_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Arena gibi çık",
+    "sonuc": "O otuz kişi herkese anlattı.",
+    "etki": {
+     "respect": 12
+    },
+    "bayrakEkle": "turne_h2"
+   },
+   {
+    "metin": "İptal et",
+    "sonuc": "Dinlendin ama laf oldu.",
+    "etki": {
+     "respect": -10,
+     "para": 5000
+    },
+    "bayrakEkle": "turne_h2"
+   }
+  ]
+ },
+ {
+  "id": "turne_h3",
+  "baslik": "Son durak (3/3)",
+  "metin": "Turne memlekette bitiyor, ailen ön sırada.",
+  "kosul": {
+   "bayrak": "turne_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Onlara bir parça adayın",
+    "sonuc": "Salon sustu, sonra patladı.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 25000
+    },
+    "bayrakEkle": "turne_h3"
+   },
+   {
+    "metin": "Seti bozma",
+    "sonuc": "Kusursuz bir şov.",
+    "etki": {
+     "para": 50000
+    },
+    "bayrakEkle": "turne_h3"
+   }
+  ]
+ },
+ {
+  "id": "leak_h1",
+  "baslik": "Sızıntı (1/3)",
+  "metin": "Yayınlanmamış parçan internete düşmüş.",
+  "kosul": {
+   "min": {
+    "dinleyici": 150000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Hemen resmi çıkar",
+    "sonuc": "Zararı kâra çevirdin.",
+    "etki": {
+     "dinleyici": 40000,
+     "respect": -3
+    },
+    "bayrakEkle": "leak_h1"
+   },
+   {
+    "metin": "Kaldırttır",
+    "sonuc": "Parça kayboldu, merak büyüdü.",
+    "etki": {
+     "para": -20000,
+     "network": 5
+    },
+    "bayrakEkle": "leak_h1"
+   }
+  ]
+ },
+ {
+  "id": "leak_h2",
+  "baslik": "İçeriden biri (2/3)",
+  "metin": "Dosyayı ekibinden biri yollamış.",
+  "kosul": {
+   "bayrak": "leak_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Affet",
+    "sonuc": "Mahcup oldu, canla başla çalışıyor.",
+    "etki": {
+     "respect": 6,
+     "network": 4
+    },
+    "bayrakEkle": "leak_h2"
+   },
+   {
+    "metin": "Kapının önüne koy",
+    "sonuc": "Mesaj net.",
+    "etki": {
+     "respect": 8,
+     "network": -8
+    },
+    "bayrakEkle": "leak_h2"
+   }
+  ]
+ },
+ {
+  "id": "leak_h3",
+  "baslik": "Ders (3/3)",
+  "metin": "Artık her şeye daha dikkatlisin. Yeni parçayı nasıl duyuracaksın?",
+  "kosul": {
+   "bayrak": "leak_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Sürpriz yayın",
+    "sonuc": "Gece yarısı bombası tuttu.",
+    "etki": {
+     "dinleyici": 60000,
+     "respect": 6
+    },
+    "bayrakEkle": "leak_h3"
+   },
+   {
+    "metin": "Uzun kampanya",
+    "sonuc": "Listelere planlı girdin.",
+    "etki": {
+     "dinleyici": 45000,
+     "para": 30000
+    },
+    "bayrakEkle": "leak_h3"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h1",
+  "baslik": "Tepedeki yalnızlık (1/3)",
+  "metin": "Telefon susmuyor ama arayanların çoğu bir şey istiyor.",
+  "kosul": {
+   "min": {
+    "dinleyici": 400000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Bir süre kaybol",
+    "sonuc": "Kafan açıldı.",
+    "etki": {
+     "dinleyici": -30000,
+     "respect": 10
+    },
+    "bayrakEkle": "zirve_h1"
+   },
+   {
+    "metin": "Gaza devam",
+    "sonuc": "Takvim dolu, uyku yok.",
+    "etki": {
+     "para": 120000,
+     "respect": -5
+    },
+    "bayrakEkle": "zirve_h1"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h2",
+  "baslik": "Genç yetenek (2/3)",
+  "metin": "Kapında eski halin gibi aç bir çocuk var.",
+  "kosul": {
+   "bayrak": "zirve_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Elinden tut",
+    "sonuc": "Adın \"abi\" diye anılıyor.",
+    "etki": {
+     "respect": 18,
+     "network": 6
+    },
+    "bayrakEkle": "zirve_h2"
+   },
+   {
+    "metin": "Demosunu dinle, geç",
+    "sonuc": "Zaman yoktu.",
+    "etki": {
+     "respect": -4
+    },
+    "bayrakEkle": "zirve_h2"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h3",
+  "baslik": "Miras (3/3)",
+  "metin": "Belgesel ekibi soruyor: nasıl hatırlanmak istersin?",
+  "kosul": {
+   "bayrak": "zirve_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Sokağın sesi",
+    "sonuc": "Cümlen duvarlara yazıldı.",
+    "etki": {
+     "respect": 20
+    },
+    "bayrakEkle": "zirve_h3"
+   },
+   {
+    "metin": "En çok dinlenen",
+    "sonuc": "Rakamlar senden yana.",
+    "etki": {
+     "dinleyici": 150000
+    },
+    "bayrakEkle": "zirve_h3"
+   }
+  ]
  }
 ]

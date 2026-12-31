@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 import Hamleler from "./Hamleler";
 import IZLER from "@/data/izler.json";
+import Kariyer from "./Kariyer";
 import Liste from "./Liste";
 import { EKIPLER, SEHIRLER, TURLER, donem, uygunOlay } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
@@ -88,6 +89,8 @@ export default function Sayfa() {
 
           {sekme === "Hamleler" && <Hamleler />}
 
+          {sekme === "Kariyer" && <Kariyer />}
+
           {sekme === "Sahne" && (
             <section className="space-y-3">
               <h2 className="font-black">İzlerin (her hafta etkiler)</h2>
@@ -100,7 +103,7 @@ export default function Sayfa() {
 
           <button className="btn fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-1/2 z-10 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 !bg-neon !text-center text-black" onClick={() => { haftaBitir(); setSekme("Hikâye"); }}>Haftayı bitir</button>
           <nav className="fixed inset-x-0 bottom-0 flex border-t-2 border-black bg-[#211834] pb-[env(safe-area-inset-bottom)]">
-            {["Hikâye", "Hamleler", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
+            {["Hikâye", "Hamleler", "Kariyer", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
           </nav>
         </>
       )}
