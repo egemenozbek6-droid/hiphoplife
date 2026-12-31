@@ -802,5 +802,261 @@
     }
    }
   ]
+ },
+ {
+  "id": "menajer1",
+  "baslik": "Kartvizit (1/3)",
+  "metin": "Konser çıkışı biri kart uzattı: \"Seni büyütürüm, yüzde otuz.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 3000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Deneyelim",
+    "sonuc": "El sıkıştınız.",
+    "etki": {
+     "network": 8
+    },
+    "bayrakEkle": "menajer1"
+   },
+   {
+    "metin": "Yüzde yirmi olursa",
+    "sonuc": "Pazarlık tuttu.",
+    "etki": {
+     "network": 4,
+     "respect": 3
+    },
+    "bayrakEkle": "menajer1"
+   }
+  ]
+ },
+ {
+  "id": "menajer2",
+  "baslik": "Hesap tutmuyor (2/3)",
+  "metin": "Konser paraları eksik yatıyor.",
+  "kosul": {
+   "bayrak": "menajer1"
+  },
+  "secenekler": [
+   {
+    "metin": "Yüzleş",
+    "sonuc": "Kızardı bozardı, farkı ödedi.",
+    "etki": {
+     "para": 8000,
+     "respect": 4
+    },
+    "bayrakEkle": "menajer2"
+   },
+   {
+    "metin": "Sus, işler yürüsün",
+    "sonuc": "Kapılar açılıyor, cep deliniyor.",
+    "etki": {
+     "para": -6000,
+     "network": 8
+    },
+    "bayrakEkle": "menajer2"
+   }
+  ]
+ },
+ {
+  "id": "menajer3",
+  "baslik": "Son konuşma (3/3)",
+  "metin": "Menajer uzun vadeli sözleşme koydu önüne.",
+  "kosul": {
+   "bayrak": "menajer2"
+  },
+  "secenekler": [
+   {
+    "metin": "Yolları ayır",
+    "sonuc": "Kendi işinin patronusun.",
+    "etki": {
+     "respect": 10,
+     "network": -5
+    },
+    "bayrakEkle": "menajer3"
+   },
+   {
+    "metin": "İmzala",
+    "sonuc": "Büyük sahneler ajandada.",
+    "etki": {
+     "dinleyici": 25000,
+     "para": -10000,
+     "network": 12
+    },
+    "bayrakEkle": "menajer3"
+   }
+  ]
+ },
+ {
+  "id": "album1",
+  "baslik": "İlk albüm fikri (1/3)",
+  "metin": "Defterde on iki taslak var. Albümün ruhu ne olacak?",
+  "kosul": {
+   "min": {
+    "dinleyici": 30000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Mahallemin hikâyesi",
+    "sonuc": "Yazdıkça eski günler aktı.",
+    "etki": {
+     "respect": 8
+    },
+    "bayrakEkle": "album1"
+   },
+   {
+    "metin": "Listeleri hedefle",
+    "sonuc": "Her nakarat çengel gibi.",
+    "etki": {
+     "dinleyici": 8000,
+     "respect": -3
+    },
+    "bayrakEkle": "album1"
+   }
+  ]
+ },
+ {
+  "id": "album2",
+  "baslik": "Kayıt krizi (2/3)",
+  "metin": "Teslime iki hafta, sesin kısıldı.",
+  "kosul": {
+   "bayrak": "album1"
+  },
+  "secenekler": [
+   {
+    "metin": "Ertele",
+    "sonuc": "Dinleyici sabırsız ama kayıt temiz.",
+    "etki": {
+     "dinleyici": -3000,
+     "respect": 5
+    },
+    "bayrakEkle": "album2"
+   },
+   {
+    "metin": "Kısık sesle oku",
+    "sonuc": "Ham ve gerçek oldu.",
+    "etki": {
+     "respect": 8,
+     "network": -2
+    },
+    "bayrakEkle": "album2"
+   }
+  ]
+ },
+ {
+  "id": "album3",
+  "baslik": "Çıkış gecesi (3/3)",
+  "metin": "Saat 00.00. Albüm yayında.",
+  "kosul": {
+   "bayrak": "album2"
+  },
+  "secenekler": [
+   {
+    "metin": "Mahallede dinleti yap",
+    "sonuc": "Herkes sözleri ezberledi.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 15000
+    },
+    "bayrakEkle": "album3"
+   },
+   {
+    "metin": "Büyük lansman (40.000 ₺)",
+    "sonuc": "Her yerde sen varsın.",
+    "etki": {
+     "para": -40000,
+     "dinleyici": 60000,
+     "network": 10
+    },
+    "bayrakEkle": "album3"
+   }
+  ]
+ },
+ {
+  "id": "kardes1",
+  "baslik": "Eski dost (1/3)",
+  "metin": "Çocukluk arkadaşın iş istiyor, başı da dertte.",
+  "kosul": {
+   "min": {
+    "dinleyici": 100000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Ekibe al",
+    "sonuc": "Gözleri doldu.",
+    "etki": {
+     "respect": 6,
+     "para": -10000
+    },
+    "bayrakEkle": "kardes1"
+   },
+   {
+    "metin": "Para verip uzak tut",
+    "sonuc": "Aldı ama kırıldı.",
+    "etki": {
+     "para": -20000
+    },
+    "bayrakEkle": "kardes1"
+   }
+  ]
+ },
+ {
+  "id": "kardes2",
+  "baslik": "Kulis olayı (2/3)",
+  "metin": "Arkadaşın kuliste kavga çıkardı, video dolaşıyor.",
+  "kosul": {
+   "bayrak": "kardes1"
+  },
+  "secenekler": [
+   {
+    "metin": "Arkasında dur",
+    "sonuc": "Sokak sevdi, markalar kaçtı.",
+    "etki": {
+     "respect": 12,
+     "network": -10
+    },
+    "bayrakEkle": "kardes2"
+   },
+   {
+    "metin": "Açıklama yayınla",
+    "sonuc": "Kriz söndü, o sana soğudu.",
+    "etki": {
+     "network": 6,
+     "respect": -8
+    },
+    "bayrakEkle": "kardes2"
+   }
+  ]
+ },
+ {
+  "id": "kardes3",
+  "baslik": "Gece telefonu (3/3)",
+  "metin": "Arkadaşın arıyor: \"Her şeyi düzeltmek istiyorum.\"",
+  "kosul": {
+   "bayrak": "kardes2"
+  },
+  "secenekler": [
+   {
+    "metin": "Kapıyı aç",
+    "sonuc": "Birlikte yazdığınız parça herkesi vurdu.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 40000
+    },
+    "bayrakEkle": "kardes3"
+   },
+   {
+    "metin": "Yolun açık olsun",
+    "sonuc": "Ağır ama net bir veda.",
+    "etki": {
+     "network": 5
+    },
+    "bayrakEkle": "kardes3"
+   }
+  ]
  }
 ]

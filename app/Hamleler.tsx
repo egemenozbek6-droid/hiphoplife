@@ -10,6 +10,15 @@ const BEATCI = [
   { ad: "Usta prodüktör + mix/master", ucret: 15000, kalite: 3, net: 25 },
 ];
 type H = [ad: string, ucret: number, etki: Partial<Metrikler>, sonuc: string, dinleyiciSarti?: number];
+const PRODUKTORLER = [
+  { ad: "Da Poet", yol: "Cypher çevresinden ulaş", alan: "respect", sart: 20 },
+  { ad: "Farazi", yol: "Underground stüdyoları gez", alan: "respect", sart: 40 },
+  { ad: "Artz", yol: "After party'de tanış", alan: "network", sart: 25 },
+  { ad: "Bugy", yol: "Ortak tanıdıktan numara al", alan: "network", sart: 50 },
+  { ad: "AKDO", yol: "Demonu gönder", alan: "dinleyici", sart: 20000 },
+  { ad: "Pango", yol: "Festival kulisine gir", alan: "dinleyici", sart: 80000 },
+  { ad: "Astral", yol: "Stüdyo kampına davet et", alan: "para", sart: 100000 },
+] as const;
 const GRUPLAR: Record<string, H[]> = {
   Konser: [
     ["Semt barı", 0, { para: 2500, dinleyici: 300 }, "Kırk kişi, kırkı da bağırdı."],
@@ -35,7 +44,12 @@ export default function Hamleler() {
   const [konu, setKonu] = useState("Sokak");
   const [b, setB] = useState(0);
   if (!k) return null;
-  const m = k.metrikler, secili = BEATCI[b];
+  const m = k.metrikler;
+  const tanidik = PRODUKTORLER.filter((p) => k.bayraklar.includes(`prod:${p.ad}`));
+  const secenekler = [...BEATCI, ...tanidik.map((p) => ({ ad: p.ad, ucret: 25000, kalite: 4, net: 0 }))];
+  const secili = secenekler[b] ?? BEATCI[0];
+  const tanis = (ad: string) => useOyun.setState({ sonSonuc: `${ad} ile tanıştın. Artık stüdyoda seçebilirsin.`,
+    karakter: { ...k, enerji: k.enerji - 1, bayraklar: [...k.bayraklar, `prod:${ad}`] } });
   return (
     <section className="space-y-4">
       <p>Kalan enerji: {"⚡".repeat(k.enerji) || "yok, haftayı bitir"}</p>
@@ -46,10 +60,21 @@ export default function Hamleler() {
           {["Sokak", "Aşk", "Para", "Protest"].map((x) => <option key={x}>{x}</option>)}
         </select>
         <select className="input" aria-label="Prodüktör" value={b} onChange={(e) => setB(Number(e.target.value))}>
-          {BEATCI.map((x, i) => <option key={x.ad} value={i} disabled={m.network < x.net}>{x.ad} ({x.ucret.toLocaleString("tr-TR")} ₺{x.net ? `, network ${x.net}` : ""})</option>)}
+          {secenekler.map((x, i) => <option key={x.ad} value={i} disabled={m.network < x.net}>{x.ad} ({x.ucret.toLocaleString("tr-TR")} ₺{x.net ? `, network ${x.net}` : ""})</option>)}
         </select>
         <p className="text-sm">Tarzına en uygun konu: {UYUM[k.tur]}</p>
         <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret} onClick={() => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite }); setAd(""); }}>Parçayı yayınla</button>
+      </div>
+      <div className="space-y-3">
+        <h2 className="spray text-2xl">Prodüktör ağı</h2>
+        {PRODUKTORLER.map((p) => {
+          const var_ = k.bayraklar.includes(`prod:${p.ad}`);
+          return (
+            <button key={p.ad} className="btn block w-full" disabled={var_ || !k.enerji || m[p.alan] < p.sart} onClick={() => tanis(p.ad)}>
+              {p.ad}<span className="block text-sm font-normal">{var_ ? "Tanışıyorsunuz" : `${p.yol}. Gereken ${p.alan}: ${p.sart.toLocaleString("tr-TR")}`}</span>
+            </button>
+          );
+        })}
       </div>
       {Object.entries(GRUPLAR).map(([grup, liste]) => (
         <div key={grup} className="space-y-3">

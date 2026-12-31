@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Avatar from "./Avatar";
 import Hamleler from "./Hamleler";
 import IZLER from "@/data/izler.json";
-import sahne from "@/data/sahne.json";
+import Liste from "./Liste";
 import { EKIPLER, SEHIRLER, TURLER, donem, uygunOlay } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
 import type { Gorunum, Metrikler, TurId } from "@/lib/types";
@@ -11,9 +11,11 @@ import type { Gorunum, Metrikler, TurId } from "@/lib/types";
 const DONEM = { yeralti: "Yeraltı", yukselis: "Yükseliş", zirve: "Zirve" };
 const TEN = ["#f1c7a3", "#d69c72", "#a86b45", "#6e422b"];
 const UST = ["#1c1c24", "#d7263d", "#5b3fd1", "#1f8a5b", "#eeeeee"];
+const kisa = (n: number) => n.toLocaleString("tr-TR", { notation: "compact", maximumFractionDigits: 1 });
+
 function Fark({ v, eski }: { v: number; eski?: number }) {
   const d = eski === undefined ? 0 : v - eski;
-  return d ? <dd className={`text-sm font-bold ${d > 0 ? "text-green-400" : "text-red-400"}`}>{d > 0 ? "▲ +" : "▼ "}{d.toLocaleString("tr-TR")}</dd> : null;
+  return d ? <dd className={`text-[11px] font-bold ${d > 0 ? "text-green-400" : "text-red-400"}`}>{d > 0 ? "▲ +" : "▼ "}{kisa(d)}</dd> : null;
 }
 
 export default function Sayfa() {
@@ -35,7 +37,7 @@ export default function Sayfa() {
   const giy = (p: Partial<Gorunum>) => setF({ ...f, gorunum: { ...f.gorunum, ...p } });
 
   return (
-    <main className="mx-auto max-w-md space-y-4 px-4 pb-28 pt-4">
+    <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-40 pt-3 md:max-w-xl">
       <h1 className="spray text-3xl">Yeraltından Zirveye</h1>
       <div className="sahne kart !p-0">
         <div className="duman" />
@@ -69,9 +71,9 @@ export default function Sayfa() {
         </div>
       ) : (
         <>
-          <dl className="grid grid-cols-2 gap-3">
-            {([["🎧 Aylık dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para (₺)", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v], i) => (
-              <div key={ad} className="kart !p-3"><dt className="text-sm">{ad}</dt><dd className="text-2xl font-black text-neon">{v.toLocaleString("tr-TR")}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
+          <dl className="sticky top-0 z-10 grid grid-cols-4 gap-1.5 bg-[#130d1f] py-2">
+            {([["🎧 Dinleyici", k.metrikler.dinleyici], ["🔥 Respect", k.metrikler.respect], ["💸 Para", k.metrikler.para], ["🤝 Network", k.metrikler.network]] as const).map(([ad, v], i) => (
+              <div key={ad} className="min-w-0 rounded-lg border-2 border-black bg-[#211834] p-1.5 text-center"><dt className="truncate text-[11px]">{ad}</dt><dd className="text-lg font-black text-neon">{kisa(v)}</dd><Fark v={v} eski={onceki?.[(["dinleyici", "respect", "para", "network"] as const)[i]]} /></div>
             ))}
           </dl>
           {sonSonuc && <p role="status" className="kart border-l-8 !border-l-neon">{sonSonuc}</p>}
@@ -91,12 +93,12 @@ export default function Sayfa() {
               <h2 className="font-black">İzlerin (her hafta etkiler)</h2>
               {IZLER.filter((i) => k.bayraklar.includes(i.bayrak)).map((i) => <p key={i.bayrak} className="kart !p-3">{i.ad}</p>)}
               <p>Ekibin: {EKIPLER.find((e) => e.id === k.ekip)?.ad ?? "yok"}. Dönem: {DONEM[donem(k)]}.</p>
-              {sahne.map(([ad, tarz, not]) => <div key={ad} className="kart !p-3"><b>{ad}</b><p className="text-sm">{tarz}. {not}</p></div>)}
+              <Liste />
               <button className="underline" onClick={sifirla}>Kariyeri sıfırla</button>
             </section>
           )}
 
-          <button className="btn w-full !text-center" onClick={() => { haftaBitir(); setSekme("Hikâye"); }}>Haftayı bitir</button>
+          <button className="btn fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-1/2 z-10 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 !bg-neon !text-center text-black" onClick={() => { haftaBitir(); setSekme("Hikâye"); }}>Haftayı bitir</button>
           <nav className="fixed inset-x-0 bottom-0 flex border-t-2 border-black bg-[#211834] pb-[env(safe-area-inset-bottom)]">
             {["Hikâye", "Hamleler", "Sahne"].map((s) => <button key={s} aria-current={sekme === s} onClick={() => setSekme(s)} className="flex-1 py-4 font-bold aria-[current=true]:bg-neon aria-[current=true]:text-black">{s}</button>)}
           </nav>
