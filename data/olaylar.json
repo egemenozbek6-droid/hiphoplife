@@ -598,5 +598,209 @@
     }
    }
   ]
+ },
+ {
+  "id": "r_tufek",
+  "baslik": "Mahalleden sataşma",
+  "metin": "Mahallenin MC'si story atmış: \"Bu çocuk rap'i ödev sanıyor.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 1000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Battle'a çağır",
+    "sonuc": "Herkesin önünde sus pus ettin.",
+    "etki": {
+     "respect": 14,
+     "dinleyici": 900
+    }
+   },
+   {
+    "metin": "Çay ısmarla, barış",
+    "sonuc": "Adam artık senin tarafında.",
+    "etki": {
+     "network": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_tolga_kin",
+  "baslik": "Eski hasım geri döndü",
+  "metin": "Battle'da ezdiğin MC aylarca çalışmış, diss parçasıyla dönmüş.",
+  "kosul": {
+   "bayrak": "r_tufek:0",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Daha sertiyle cevap ver",
+    "sonuc": "İkinci raunt da senin.",
+    "etki": {
+     "respect": 12,
+     "dinleyici": 8000
+    }
+   },
+   {
+    "metin": "Takma",
+    "sonuc": "\"Kaçtı\" dediler.",
+    "etki": {
+     "respect": -10
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_tolga_feat",
+  "baslik": "Eski dosttan feat",
+  "metin": "Barıştığın MC büyümüş, ortak parça istiyor.",
+  "kosul": {
+   "bayrak": "r_tufek:1",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Gir parçaya",
+    "sonuc": "Eski dostluk listelere girdi.",
+    "etki": {
+     "dinleyici": 14000,
+     "network": 8
+    }
+   },
+   {
+    "metin": "Şimdi olmaz",
+    "sonuc": "Kırıldı ama belli etmedi.",
+    "etki": {
+     "network": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_neon",
+  "baslik": "Yükselen isimden diss",
+  "metin": "Şehrin yükselen ismi parça çıkarmış: \"Algoritma çocuğu, sahnede sesin yok.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 25000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Diss ile cevap ver",
+    "sonuc": "İki parça da patladı, gündem sizsiniz.",
+    "etki": {
+     "dinleyici": 20000,
+     "respect": 8,
+     "network": -6
+    }
+   },
+   {
+    "metin": "Canlı performansla sustur",
+    "sonuc": "Playback'siz söyledin, laf havada kaldı.",
+    "etki": {
+     "respect": 15
+    }
+   },
+   {
+    "metin": "Yok say",
+    "sonuc": "Yorumlarda \"tırstı\" yazıyor.",
+    "etki": {
+     "respect": -10,
+     "network": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_reis",
+  "baslik": "Ekip lideri masada",
+  "metin": "Büyük bir ekibin lideri: \"Ya bizdensin ya karşımızda.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 100000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Masaya otur",
+    "sonuc": "Kapılar açıldı, özgürlük azaldı.",
+    "etki": {
+     "network": 20,
+     "respect": -5,
+     "para": 40000
+    }
+   },
+   {
+    "metin": "Reddet",
+    "sonuc": "Savaş ilan edildi, sokak seni tuttu.",
+    "etki": {
+     "respect": 20,
+     "network": -15
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_reis",
+  "baslik": "Ekibin baskını",
+  "metin": "Ekibi aynı gece sana dört parça birden diss attı.",
+  "kosul": {
+   "bayrak": "r_reis:1"
+  },
+  "secenekler": [
+   {
+    "metin": "Tek parçada dördünü göm",
+    "sonuc": "Efsane gece. Herkes ezberledi.",
+    "etki": {
+     "respect": 25,
+     "dinleyici": 80000
+    }
+   },
+   {
+    "metin": "Avukata git",
+    "sonuc": "İş çözüldü, sokak burun kıvırdı.",
+    "etki": {
+     "para": -30000,
+     "respect": -15
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_kral",
+  "baslik": "Taht kavgası",
+  "metin": "Zirvedeki isim röportajda seni \"bir yazlık isim\" diye geçti.",
+  "kosul": {
+   "min": {
+    "dinleyici": 500000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Albümle cevap ver (50.000 ₺)",
+    "sonuc": "Albüm yazı da kışı da aldı.",
+    "etki": {
+     "para": -50000,
+     "dinleyici": 300000,
+     "respect": 15
+    }
+   },
+   {
+    "metin": "Ortak parça teklif et",
+    "sonuc": "İki taht yan yana. Ülke durdu.",
+    "etki": {
+     "dinleyici": 200000,
+     "network": 15,
+     "respect": -4
+    }
+   }
+  ]
  }
 ]

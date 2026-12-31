@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import sahne from "@/data/sahne.json";
 import { UYUM, useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
 
@@ -54,7 +55,11 @@ export default function Hamleler() {
         <div key={grup} className="space-y-3">
           <h2 className="spray text-2xl">{grup}</h2>
           {liste.map(([isim, ucret, etki, sonuc, sart = 0]) => (
-            <button key={isim} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || m.para < ucret || m.dinleyici < sart} onClick={() => hamle({ etki: { ...etki, para: (etki.para ?? 0) - ucret }, sonuc })}>
+            <button key={isim} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || m.para < ucret || m.dinleyici < sart} onClick={() => {
+              const isimler = (sahne as [string, string[]][])[0][1];
+              const afis = sart >= 80000 ? ` Aynı gece afişte ${isimler[k.hafta % isimler.length]} de vardı.` : "";
+              hamle({ etki: { ...etki, para: (etki.para ?? 0) - ucret }, sonuc: sonuc + afis });
+            }}>
               <span>{isim}</span><span className="text-sm font-normal">{m.dinleyici < sart ? `${sart.toLocaleString("tr-TR")} dinleyici` : ucret ? `${ucret.toLocaleString("tr-TR")} ₺` : "bedava"}</span>
             </button>
           ))}
