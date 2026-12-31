@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { SEHIRLER, TURLER, sec, uygula, husumetEkle } from "./engine";
 import { HUSUMET } from "./tehlike";
+import veri from "@/data/dinleyici.json";
 import IZLER from "@/data/izler.json";
 import type { Gorunum, Karakter, Metrikler, Secenek, TurId } from "./types";
 
@@ -39,8 +40,28 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     const yandi = !!k.meydan && k.hafta >= k.meydan.son;
     const acik = izler.reduce((t, i) => t + (i.etki.para ?? 0), k.metrikler.para + gelir) < 0;
     const pasif = izler.reduce((m, i) => uygula(m, i.etki), uygula(k.metrikler, { para: gelir, dinleyici }));
-    return { karakter: { ...k, hafta: k.hafta + 1, enerji: 5, yapilan: [], sevgili: k.sevgili && k.sevgili.bag > 10 ? { ...k.sevgili, bag: k.sevgili.bag - 8 } : null, meydan: yandi ? null : k.meydan, husumet: husumetEkle(k, -3), metrikler: uygula(pasif, { respect: (acik ? -8 : 0) + (yandi ? -5 : 0) }) },
-      sonSonuc: `Hafta bitti. Dinlemelerden ${gelir.toLocaleString("tr-TR")} ₺ yattı.${acik ? " Maaşları ödeyemedin, adın çıktı." : ""}` };
+    const h = k.hafta + 1;
+    let son = uygula(pasif, { respect: (acik ? -8 : 0) + (yandi ? -5 : 0) });
+    const haber: string[] = [];
+    const yuzde = (d: number, r: number, p: number) => { son = uygula({ ...son, dinleyici: Math.round(son.dinleyici * (1 + d / 100)), para: Math.round(son.para * (1 + p / 100)) }, { respect: r }); };
+    for (const [t, metin, d, r, p] of k.bekleyen ?? []) if (t <= h) { yuzde(d, r, p); haber.push(metin); }
+    let hedef = k.hedef ?? Math.max(5000, Math.round(k.metrikler.dinleyici * 1.25));
+    if (h % 13 === 0) {
+      const tuttu = son.dinleyici >= hedef;
+      yuzde(tuttu ? 10 : -15, tuttu ? 8 : -10, tuttu ? 20 : 0);
+      haber.push(tuttu ? "Sezon hedefi tuttu!" : "Sezon hedefi kaçtı, gözden düştün.");
+      hedef = Math.round(son.dinleyici * 1.3);
+    }
+    let kapisma = k.kapisma;
+    if (kapisma && h > kapisma.son) { yuzde(-8, -8, 0); haber.push(`${kapisma.isim} kapışmasına parça yetiştiremedin.`); kapisma = null; }
+    if (!kapisma && h % 7 === 0) {
+      const isim = Object.keys(veri.aylik)[(h / 7) % Object.keys(veri.aylik).length];
+      kapisma = { isim, skor: 50 + Math.round(Math.random() * 35), son: h + 2 };
+      haber.push(`Liste kapışması: ${isim}. ${kapisma.son}. haftaya kadar ${kapisma.skor}+ skorlu parça çıkar.`);
+    }
+    if (k.bayraklar.includes("label")) son = { ...son, para: son.para + k.bayraklar.filter((b) => b.startsWith("imza:")).length * 60000 };
+    return { karakter: { ...k, hedef, kapisma, bekleyen: (k.bekleyen ?? []).filter((x) => x[0] > h), hafta: h, enerji: 5, yapilan: [], sevgili: k.sevgili && k.sevgili.bag > 10 ? { ...k.sevgili, bag: k.sevgili.bag - 8 } : null, meydan: yandi ? null : k.meydan, husumet: husumetEkle(k, -3), metrikler: son },
+      sonSonuc: `Hafta bitti. Dinlemelerden ${gelir.toLocaleString("tr-TR")} ₺ yattı.${acik ? " Maaşları ödeyemedin, adın çıktı." : ""} ${haber.join(" ")}` };
   }),
   parcaCikar: (p) => set((st) => {
     const k = st.karakter;
@@ -64,10 +85,13 @@ export const useOyun = create<Oyun>()(persist((set) => ({
       respect: (diss ? (tuttu ? 8 : -12) : p.mod === "Kulüp hiti" ? -2 : skor < 40 ? -4 : 2) + (kazandi ? 8 : 0),
       network: diss ? -6 : 0,
     }, TURLER.find((t) => t.id === k.tur));
+    const kp = k.kapisma;
+    const yendi = !!kp && skor >= kp.skor;
+    if (kp && yendi) { metrikler.dinleyici = Math.round(metrikler.dinleyici * 1.15); metrikler.respect = Math.min(100, metrikler.respect + 10); }
     return {
-      karakter: { ...k, metrikler, enerji: k.enerji - 1, meydan: kazandi ? null : m, husumet: husumetEkle(k, diss ? 25 : 0),
+      karakter: { ...k, metrikler, kapisma: yendi ? null : kp, enerji: k.enerji - 1, meydan: kazandi ? null : m, husumet: husumetEkle(k, diss ? 25 : 0),
         parcalar: [{ ad: p.ad, skor, hafta: k.hafta, konu: p.konu }, ...gecmisP] },
-      sonSonuc: `"${p.ad}" yayında: ${skor}/100 (prodüksiyon ${p.kalite * 10}, konu ${uyum ? 10 : 0}, deneyim ${deneyim}, ilham ${ilham}${tekrar ? `, tekrar -${tekrar}` : ""}).${diss ? ` ${p.hedef} hedefte, ortalık ${tuttu ? "senden yana" : "seninle dalga geçiyor"}.` : ""}${kazandi ? ` Meydan okuma tamam: ${m!.isim} ile feat geldi!` : ""}`,
+      sonSonuc: `"${p.ad}" yayında: ${skor}/100 (prodüksiyon ${p.kalite * 10}, konu ${uyum ? 10 : 0}, deneyim ${deneyim}, ilham ${ilham}${tekrar ? `, tekrar -${tekrar}` : ""}).${diss ? ` ${p.hedef} hedefte, ortalık ${tuttu ? "senden yana" : "seninle dalga geçiyor"}.` : ""}${kazandi ? ` Meydan okuma tamam: ${m!.isim} ile feat geldi!` : ""}${yendi ? ` ${kp!.isim} kapışmasını aldın!` : ""}`,
     };
   }),
   karar: (id, s) => set((st) => st.karakter ? (() => { const karakter = sec(st.karakter, id, s); return { karakter, sonSonuc: karakter.son === "olum" ? s.olumSonuc! : s.sonuc }; })() : st),

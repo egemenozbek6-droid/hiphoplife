@@ -2,6 +2,7 @@ import sehirler from "@/data/sehirler.json";
 import turler from "@/data/turler.json";
 import ekipler from "@/data/ekipler.json";
 import olaylar from "@/data/olaylar.json";
+import ikilem from "@/data/ikilem.json";
 import mafya from "@/data/mafya.json";
 import tehlike from "@/data/tehlike.json";
 import { HUSUMET, SINIR } from "./tehlike";
@@ -10,7 +11,7 @@ import type { Donem, Ekip, Karakter, Metrik, Metrikler, MuzikTuru, Olay, Secenek
 export const SEHIRLER = sehirler as Sehir[];
 export const TURLER = turler as MuzikTuru[];
 export const EKIPLER = ekipler as Ekip[];
-export const OLAYLAR = [...olaylar, ...tehlike, ...mafya] as unknown as Olay[];
+export const OLAYLAR = [...olaylar, ...tehlike, ...mafya, ...ikilem] as unknown as Olay[];
 export const husumetEkle = (k: Karakter, v = 0) => Math.max(0, Math.min(100, (k.husumet ?? 0) + v));
 
 export const donem = (k: Karakter): Donem =>
@@ -24,7 +25,7 @@ export function uygunOlay(k: Karakter): Olay | undefined {
   }
   const havuz = OLAYLAR.filter((o) => {
     const c = o.kosul ?? {};
-    return !o.id.startsWith("th_") && !o.id.startsWith("mf_") && !k.gecmis.includes(o.id)
+    return !o.id.startsWith("th_") && !o.id.startsWith("mf_") && !o.id.startsWith("ik_") && !k.gecmis.includes(o.id)
       && (!c.donem || c.donem.includes(donem(k)))
       && (!c.sehir || c.sehir.includes(k.sehir))
       && (!c.tur || c.tur.includes(k.tur))
@@ -34,6 +35,10 @@ export function uygunOlay(k: Karakter): Olay | undefined {
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
   const oncelik = (o: Olay) => (o.kosul?.bayrak ? 2 : o.id.startsWith("r_") ? 1 : 0);
+  if (k.olayHafta !== k.hafta && (k.hafta % 2 === 0 || !havuz.length)) {
+    const sayi = k.gecmis.filter((x) => x.startsWith("ik_")).length;
+    return OLAYLAR.find((o) => o.id === `ik_${sayi % ikilem.length}`);
+  }
   havuz.sort((a, b) => oncelik(b) - oncelik(a));
   if (havuz[0] && oncelik(havuz[0]) && k.olayHafta !== k.hafta) return havuz[0];
   if (havuz[0]?.kosul?.bayrak && k.olayHafta !== k.hafta) return havuz[0];
@@ -56,12 +61,16 @@ export function uygula(m: Metrikler, etki: Partial<Metrikler>, tur?: MuzikTuru):
 
 export function sec(k: Karakter, olayId: string, s: Secenek): Karakter {
   const tur = TURLER.find((t) => t.id === k.tur);
-  let metrikler = uygula(k.metrikler, s.etki, tur);
+  const e = s.etki;
+  let metrikler = s.yuzde
+    ? uygula({ ...k.metrikler, dinleyici: Math.round(k.metrikler.dinleyici * (1 + (e.dinleyici ?? 0) / 100)), para: Math.round(k.metrikler.para * (1 + (e.para ?? 0) / 100)) }, { respect: e.respect, network: e.network })
+    : uygula(k.metrikler, e, tur);
   metrikler = uygula(metrikler, s.turEtkisi?.[k.tur] ?? {});
   const anahtar = `${olayId}:${OLAYLAR.find((o) => o.id === olayId)?.secenekler.findIndex((x) => x.metin === s.metin)}`;
   const oldu = Math.random() < (s.olum ?? 0);
   return {
     ...k, metrikler,
+    bekleyen: s.sonra ? [...(k.bekleyen ?? []), [k.hafta + s.sonra[0], s.sonra[1], s.sonra[2], s.sonra[3], s.sonra[4]]] : k.bekleyen,
     husumet: husumetEkle(k, (HUSUMET[anahtar] ?? 0) + (s.husumet ?? 0)),
     son: oldu ? "olum" : s.bitis ?? k.son,
     ekip: s.ekipKatil ?? k.ekip,

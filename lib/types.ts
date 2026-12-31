@@ -17,6 +17,9 @@ export interface Karakter {
   gorunum: Gorunum; hafta: number; enerji: number; olayHafta: number;
   husumet?: number; son?: "olum" | "feat" | null; yapilan?: string[];
   meydan?: { isim: string; skor: number; son: number; odul: number } | null;
+  bekleyen?: [number, string, number, number, number][];
+  yakinlik?: Record<string, number>; kapisma?: { isim: string; skor: number; son: number } | null;
+  hedef?: number;
   sevgili?: { ad: string; bag: number } | null;
   parcalar?: { ad: string; skor: number; hafta: number; konu?: string }[];
 }
@@ -26,6 +29,7 @@ export interface Kosul {
   ekipVar?: boolean; min?: Partial<Metrikler>; bayrak?: string;
 }
 export interface Secenek {
+  yuzde?: boolean; sonra?: [number, string, number, number, number];
   metin: string; sonuc: string; etki: Partial<Metrikler>;
   turEtkisi?: Partial<Record<TurId, Partial<Metrikler>>>; // aynı karar, türe göre farklı sonuç
   ekipKatil?: string; rutbeArtisi?: number; bayrakEkle?: string;

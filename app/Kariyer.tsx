@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
+import { ARABALAR, Araba } from "./Garaj";
 import { uygula } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
 
 const DUKKAN = [
-  ["al:ev", "Kendi evin", 750000], ["al:studyo", "Ev stüdyosu", 200000], ["al:araba", "Lüks araba", 1500000],
-  ["al:spor", "Spor araba", 6000000], ["al:villa", "Boğaz villası", 15000000],
+  ["al:ev", "Kendi evin", 750000], ["al:studyo", "Ev stüdyosu", 200000], 
+  ["al:villa", "Boğaz villası", 15000000],
 ] as const;
 const KIYAFET = [["Altın sarısı hoodie", "#d4a017", 25000], ["Neon mor mont", "#9b30ff", 60000]] as const;
 const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Menajer İbrahim Tilaver (albüm +5)", 80000]] as const;
@@ -76,6 +77,8 @@ export default function Kariyer() {
       <h2 className="spray text-2xl">Alışveriş</h2>
       {DUKKAN.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} artık senin.`)}>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</button>)}
       {KIYAFET.map(([isim, renk, u]) => <button key={isim} className="btn block w-full" disabled={k.gorunum.ust === renk || m.para < u} onClick={() => al(u, `giysi:${renk}`, `${isim} üstünde.`, { respect: 2 }, renk)}>{isim}: {n(u)} ₺</button>)}
+      <h2 className="spray text-2xl">Galeri</h2>
+      {ARABALAR.map(([b, isim, u, renk]) => <button key={b} className="btn flex w-full items-center gap-3" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} garajında.`, { respect: 2 })}><span className="w-24"><Araba renk={renk} /></span><span>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</span></button>)}
       <h2 className="spray text-2xl">{crewAdi ?? "Crew"}</h2>
       {!crewAdi ? (
         <div className="kart space-y-2">

@@ -23,6 +23,8 @@ export default function Ask() {
           <p>{s.ad} ile berabersin. Bağ: {s.bag}/100. İlgilenmezsen her hafta azalır.</p>
           <progress className="h-2 w-full" max={100} value={s.bag} />
           <button className="btn w-full" disabled={!k.enerji || k.metrikler.para < kisi.hediye} onClick={() => yap(`${s.ad} ile güzel bir akşam.`, { ...s, bag: Math.min(100, s.bag + 25) }, -kisi.hediye)}>Buluş ({kisi.hediye.toLocaleString("tr-TR")} ₺)</button>
+          <p>İlişki durumu: {s.bag >= 90 ? "Nişanlı" : s.bag >= 65 ? "İlişki" : "Flört"}</p>
+          {([["Çiçek", 1500, 8], ["Saat", 75000, 18], ["Tatil", 400000, 40]] as const).map(([h, u, b]) => <button key={h} className="btn block w-full" disabled={k.metrikler.para < u || k.yapilan?.includes(h)} onClick={() => useOyun.setState({ sonSonuc: `${h} hediyen çok sevildi.`, karakter: { ...k, yapilan: [...(k.yapilan ?? []), h], sevgili: { ...s, bag: Math.min(100, s.bag + b) }, metrikler: uygula(k.metrikler, { para: -u }) } })}>Hediye: {h} ({u.toLocaleString("tr-TR")} ₺)</button>)}
           <button className="underline" onClick={() => useOyun.setState({ sonSonuc: "Yollar ayrıldı.", karakter: { ...k, sevgili: null } })}>Ayrıl</button>
         </div>
       ) : KISILER.map((x) => (
