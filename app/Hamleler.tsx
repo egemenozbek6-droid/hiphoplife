@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Feat from "./Feat";
 import Ritim from "./Ritim";
 import Studyo from "./Studyo";
 import sahne from "@/data/sahne.json";
@@ -58,6 +59,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
       <p>Kalan enerji: {"⚡".repeat(k.enerji) || "yok, haftayı bitir"}</p>
       {yer === "Stüdyo" && <>
       <Studyo />
+      <Feat />
       {kayit && <Ritim bitti={(ritim) => { parcaCikar({ ad: ad.trim(), konu, ucret: secili.ucret, kalite: secili.kalite, mod, pr, hedef: kime, ritim }); setAd(""); setKayit(false); }} />}
       <div className="kart space-y-3">
         <h2 className="spray text-2xl">Yeni parça</h2>

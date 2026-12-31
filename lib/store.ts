@@ -13,7 +13,7 @@ const havuz = (dinleyici: number) => (sahne as [string, string[]][])
   .filter(([g]) => (dinleyici < 150000 ? ["Yeni nesil"] : dinleyici < 1000000 ? ["Orta kuşak", "Kadın rapçiler"] : ["Eski okul", "Ana akım"]).includes(g))
   .flatMap(([, x]) => x);
 
-export const STUDYOLAR: [string, number][] = [["Yatak odası", 0], ["Kiralık oda", 25000], ["Kendi stüdyon", 300000], ["Label stüdyosu", 2500000]];
+export const STUDYOLAR: [string, number][] = [["Yatak odası", 0], ["Semt stüdyosu", 25000], ["Kendi stüdyon", 300000], ["Label stüdyosu", 2500000]];
 export const studyoSeviye = (b: string[]) => [3, 2, 1].find((i) => b.includes(`st:${i}`)) ?? 0;
 
 export const UYUM: Record<TurId, string> = { trap: "Para", drill: "Sokak", boombap: "Sokak", arabesk: "Aşk", poprap: "Aşk", melodik: "Aşk", deneysel: "Protest", conscious: "Protest" };

@@ -5,6 +5,7 @@ import { ARABALAR, Araba } from "./Garaj";
 import Ask from "./Ask";
 import Avatar from "./Avatar";
 import Giris from "./Giris";
+import SkorKarti from "./SkorKarti";
 import Hamleler from "./Hamleler";
 import Konser from "./Konser";
 import Harita from "./Harita";
@@ -47,6 +48,7 @@ export default function Sayfa() {
 
   return (
     <main className="mx-auto w-full max-w-md space-y-3 px-3 pb-28 pt-3 md:max-w-xl">
+      <SkorKarti />
       <h1 className="spray text-3xl">Yeraltından Zirveye</h1>
       {k && (k.son || sekme === "Ev") && (
       <div className="sahne foto kart !p-0" style={{ backgroundImage: `url(/bg/bg-${k.bayraklar.includes("al:villa") || k.metrikler.dinleyici >= 500000 ? 4 : k.metrikler.dinleyici >= 150000 ? 3 : k.metrikler.dinleyici >= 20000 ? 2 : 1}.webp)` }}>
