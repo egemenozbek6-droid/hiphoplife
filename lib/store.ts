@@ -15,7 +15,8 @@ const havuz = (dinleyici: number) => (sahne as [string, string[]][])
   .flatMap(([, x]) => x);
 
 export const STUDYOLAR: [string, number][] = [["Yatak odası", 0], ["Semt stüdyosu", 25000], ["Kendi stüdyon", 300000], ["Label stüdyosu", 2500000]];
-export const studyoSeviye = (b: string[]) => [3, 2, 1].find((i) => b.includes(`st:${i}`)) ?? 0;
+// al:studyo eski kayıtlardaki "ev stüdyosu": 1. seviye sayılır
+export const studyoSeviye = (b: string[]) => [3, 2, 1].find((i) => b.includes(`st:${i}`)) ?? (b.includes("al:studyo") ? 1 : 0);
 
 export const UYUM: Record<TurId, string> = { trap: "Para", drill: "Sokak", boombap: "Sokak", arabesk: "Aşk", poprap: "Aşk", melodik: "Aşk", deneysel: "Protest", conscious: "Protest" };
 

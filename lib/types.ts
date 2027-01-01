@@ -26,7 +26,7 @@ export interface Karakter {
 
 export interface Kosul {
   donem?: Donem[]; sehir?: string[]; tur?: TurId[];
-  ekipVar?: boolean; once?: string; min?: Partial<Metrikler>; bayrak?: string;
+  ekipVar?: boolean; once?: string; hafta?: number; min?: Partial<Metrikler>; bayrak?: string;
 }
 export interface Secenek {
   yuzde?: boolean; bag?: number; sonra?: [number, string, number, number, number];

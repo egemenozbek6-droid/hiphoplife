@@ -32,6 +32,7 @@ export function uygunOlay(k: Karakter): Olay | undefined {
       && (c.ekipVar === undefined || c.ekipVar === !!k.ekip)
       && (!c.bayrak || k.bayraklar.includes(c.bayrak))
       && (!c.once || k.gecmis.includes(c.once))
+      && (!c.hafta || k.hafta >= c.hafta)
       && Object.entries(c.min ?? {}).every(([m, v]) => k.metrikler[m as Metrik] >= v!);
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.

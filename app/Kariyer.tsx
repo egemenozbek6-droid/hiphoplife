@@ -1,16 +1,17 @@
 "use client";
 import { useState } from "react";
+import Eksik, { skorRengi } from "./Eksik";
 import { ARABALAR, Araba } from "./Garaj";
 import { uygula } from "@/lib/engine";
 import { useOyun } from "@/lib/store";
 import type { Metrikler } from "@/lib/types";
 
 const DUKKAN = [
-  ["al:ev", "Kendi evin", 750000], ["al:studyo", "Ev stüdyosu", 200000], 
+  ["al:ev", "Kendi evin", 750000], 
   ["al:villa", "Boğaz villası", 15000000],
 ] as const;
 const KIYAFET = [["Altın sarısı hoodie", "#d4a017", 25000], ["Neon mor mont", "#9b30ff", 60000]] as const;
-const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Menajer İbrahim Tilaver (albüm +5)", 80000]] as const;
+const CREW = [["uye:beat", "Beatmaker", 20000], ["uye:mc", "Genç MC", 15000], ["uye:menajer", "Selin ile profesyonel sözleşme (albüm +5)", 80000]] as const;
 const n = (x: number) => x.toLocaleString("tr-TR");
 
 export default function Kariyer({ yer }: { yer: "Stüdyo" | "Çarşı" | "Ekip" | "Ödüller" }) {
@@ -25,7 +26,8 @@ export default function Kariyer({ yer }: { yer: "Stüdyo" | "Çarşı" | "Ekip" 
   if (!k) return null;
   const m = k.metrikler;
   const al = (ucret: number, bayrak: string, sonuc: string, etki: Partial<Metrikler> = {}, ust?: string) =>
-    useOyun.setState({ sonSonuc: sonuc, karakter: { ...k, bayraklar: [...k.bayraklar, bayrak],
+    useOyun.setState({ sonSonuc: sonuc, karakter: { ...k, bayraklar: [...k.bayraklar, bayrak, ...(bayrak === "uye:menajer" ? ["selin1:0"] : [])],
+      gecmis: bayrak === "uye:menajer" && !k.gecmis.includes("selin1") ? [...k.gecmis, "selin1"] : k.gecmis,
       gorunum: ust ? { ...k.gorunum, ust } : k.gorunum, metrikler: uygula(m, { ...etki, para: (etki.para ?? 0) - ucret }) } });
 
   const albumler = k.bayraklar.filter((b) => b.startsWith("album|")).map((b) => { const [, isim, skor, hafta] = b.split("|"); return { isim, skor: Number(skor), hafta: Number(hafta) || 0 }; });
@@ -72,14 +74,14 @@ export default function Kariyer({ yer }: { yer: "Stüdyo" | "Çarşı" | "Ekip" 
         {lansman && ([["Sahne arkadaşlarını çağır", 50000, 20000], ["Ünlülerle dolu gece: BLOK3, Motive, UZI davetli", 500000, 200000]] as const).map(([isim, u, d]) => (
           <button key={isim} className="btn block w-full" disabled={m.para < u} onClick={() => al(u, `lansman:${k.hafta}`, "Lansman olay oldu, albümün her yerde.", { dinleyici: d * (son.skor / 50), network: 10 })}>Lansman: {isim} ({n(u)} ₺)</button>
         ))}
-        {albumler.map((a, i) => <p key={i}>{a.isim}: {a.skor}/100</p>)}
+        {albumler.map((a, i) => <p key={i}>{a.isim}: <b className={skorRengi(a.skor)}>{a.skor}/100</b></p>)}
       </div>}
       {yer === "Çarşı" && <>
       <h2 className="spray text-2xl">Alışveriş</h2>
-      {DUKKAN.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} artık senin.`)}>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</button>)}
-      {KIYAFET.map(([isim, renk, u]) => <button key={isim} className="btn block w-full" disabled={k.gorunum.ust === renk || m.para < u} onClick={() => al(u, `giysi:${renk}`, `${isim} üstünde.`, { respect: 2 }, renk)}>{isim}: {n(u)} ₺</button>)}
+      {DUKKAN.map(([b, isim, u]) => <button key={b} className="btn block w-full" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} artık senin.`)}>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}{!k.bayraklar.includes(b) && <Eksik para={m.para} ucret={u} />}</button>)}
+      {KIYAFET.map(([isim, renk, u]) => <button key={isim} className="btn block w-full" disabled={k.gorunum.ust === renk || m.para < u} onClick={() => al(u, `giysi:${renk}`, `${isim} üstünde.`, { respect: 2 }, renk)}>{isim}: {n(u)} ₺{k.gorunum.ust !== renk && <Eksik para={m.para} ucret={u} />}</button>)}
       <h2 className="spray text-2xl">Galeri</h2>
-      {ARABALAR.map(([b, isim, u, renk]) => <button key={b} className="btn flex w-full items-center gap-3" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} garajında.`, { respect: 2 })}><span className="w-24"><Araba renk={renk} /></span><span>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}</span></button>)}
+      {ARABALAR.map(([b, isim, u, renk]) => <button key={b} className="btn flex w-full items-center gap-3" disabled={k.bayraklar.includes(b) || m.para < u} onClick={() => al(u, b, `${isim} garajında.`, { respect: 2 })}><span className="w-24"><Araba renk={renk} /></span><span>{isim}: {k.bayraklar.includes(b) ? "senin" : `${n(u)} ₺`}{!k.bayraklar.includes(b) && <Eksik para={m.para} ucret={u} />}</span></button>)}
       </>}
       {yer === "Ekip" && <>
       <h2 className="spray text-2xl">{crewAdi ?? "Crew"}</h2>

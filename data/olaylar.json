@@ -1514,5 +1514,207 @@
     }
    }
   ]
+ },
+ {
+  "id": "p2_label",
+  "kim": "selin",
+  "baslik": "2. Perde: Kendi tabelan",
+  "metin": "Selin masaya dosya koydu: “Artık başkasının çatısında büyüyemezsin. Label hazırlığına başlayalım.”",
+  "kosul": {
+   "hafta": 52
+  },
+  "secenekler": [
+   {
+    "metin": "Hazırlığa başla",
+    "sonuc": "Görüşmeler başladı. Label’ı Ekip’ten kurabilirsin.",
+    "etki": {
+     "network": 10,
+     "para": -20000
+    }
+   },
+   {
+    "metin": "Önce müzik",
+    "sonuc": "Selin iç çekti, sokak alkışladı.",
+    "etki": {
+     "respect": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "p2_emre0",
+  "kim": "emre",
+  "baslik": "Emre’nin teklifi",
+  "metin": "Emre: “Label’da gençlere ben bakayım. İlk günden beri mutfağı biliyorum.”",
+  "kosul": {
+   "hafta": 54,
+   "once": "p2_label",
+   "bayrak": "emre1:0"
+  },
+  "secenekler": [
+   {
+    "metin": "Sana emanet",
+    "sonuc": "Emre ilk demoları toplamaya başladı.",
+    "etki": {
+     "network": 8,
+     "respect": 5
+    }
+   },
+   {
+    "metin": "Bu iş profesyonel ister",
+    "sonuc": "Emre kırıldı ama belli etmedi.",
+    "etki": {
+     "respect": -6,
+     "network": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "p2_emre1",
+  "kim": "emre",
+  "baslik": "Emre geri dönüyor",
+  "metin": "Emre gece aradı: “Tuna beni harcadı. Söyleyeceklerim var.”",
+  "kosul": {
+   "hafta": 54,
+   "once": "p2_label",
+   "bayrak": "emre1:1"
+  },
+  "secenekler": [
+   {
+    "metin": "Gel konuşalım",
+    "sonuc": "Tuna’nın planını anlattı. Bu sefer hazırlıklısın.",
+    "etki": {
+     "network": 10,
+     "respect": 5
+    }
+   },
+   {
+    "metin": "Geç kaldın",
+    "sonuc": "Telefon sessizce kapandı.",
+    "etki": {
+     "respect": -4
+    },
+    "husumet": 10
+   }
+  ]
+ },
+ {
+  "id": "p2_savas",
+  "kim": "tuna",
+  "baslik": "Label savaşı",
+  "metin": "Tuna kendi label’ını açtı ve gözüne kestirdiğin çaylağın peşinde: “Bakalım kimi seçecek.”",
+  "kosul": {
+   "hafta": 60,
+   "once": "p2_label"
+  },
+  "secenekler": [
+   {
+    "metin": "Sahnede meydan oku",
+    "sonuc": "Salon ikiye bölündü.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 20000
+    },
+    "husumet": 30
+   },
+   {
+    "metin": "Sessizce daha iyi teklif ver",
+    "sonuc": "Çaylak seni seçti, fatura kabarık.",
+    "etki": {
+     "para": -50000,
+     "network": 10
+    },
+    "husumet": 10
+   }
+  ]
+ },
+ {
+  "id": "p2_zirve",
+  "kim": "tuna",
+  "baslik": "Gerilim tavan",
+  "metin": "Konser çıkışı otoparkta kalabalık bir grup bekliyor. Tuna en önde.",
+  "kosul": {
+   "hafta": 72,
+   "once": "p2_savas"
+  },
+  "secenekler": [
+   {
+    "metin": "Güvenlikle ayrıl",
+    "sonuc": "Kimseye bir şey olmadı. Güvenlik faturası geldi.",
+    "etki": {
+     "para": -40000,
+     "respect": -3
+    },
+    "husumet": -25
+   },
+   {
+    "metin": "Tek başına yürü",
+    "sonuc": "Göz göze geldiniz, Tuna geri çekildi.",
+    "etki": {
+     "respect": 18
+    },
+    "husumet": 25,
+    "olum": 0.1,
+    "olumSonuc": "O gece hikâyen yarım kaldı."
+   }
+  ]
+ },
+ {
+  "id": "p2_baris",
+  "kim": "selin",
+  "baslik": "Masa kuruluyor",
+  "metin": "Selin: “Bu kavga markayı yiyor. Tuna ile ortak bir gece ayarlayabilirim.”",
+  "kosul": {
+   "hafta": 84,
+   "once": "p2_zirve"
+  },
+  "secenekler": [
+   {
+    "metin": "Masaya otur",
+    "sonuc": "Tuna ilk kez elini uzattı.",
+    "etki": {
+     "network": 15,
+     "dinleyici": 30000
+    },
+    "husumet": -40
+   },
+   {
+    "metin": "Asla",
+    "sonuc": "Selin: “O zaman bedelini de biliyorsun.”",
+    "etki": {
+     "respect": 8
+    },
+    "husumet": 15
+   }
+  ]
+ },
+ {
+  "id": "p2_odul",
+  "kim": "selin",
+  "baslik": "Yılın gecesi",
+  "metin": "Ödül töreninde adın okunmak üzere. Selin kulağına eğildi: “Kürsüde kimi anacaksın?”",
+  "kosul": {
+   "hafta": 100,
+   "once": "p2_label"
+  },
+  "secenekler": [
+   {
+    "metin": "Mahalleyi ve Emre’yi",
+    "sonuc": "Salon ayağa kalktı. 2. perde kapandı.",
+    "etki": {
+     "respect": 20,
+     "dinleyici": 40000
+    }
+   },
+   {
+    "metin": "Ekibi ve markayı",
+    "sonuc": "Sponsorlar sıraya girdi. 2. perde kapandı.",
+    "etki": {
+     "network": 20,
+     "para": 150000
+    }
+   }
+  ]
  }
 ]

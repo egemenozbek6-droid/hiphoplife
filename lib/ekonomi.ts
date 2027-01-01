@@ -6,4 +6,5 @@ const KADEME = [
   { sinir: 20000, ad: "Yükselen", carpan: 2, gider: 800 },
   { sinir: 0, ad: "Yeraltı", carpan: 1, gider: 0 },
 ];
+export const yumusak = (dinleyici: number) => 1 + (kademe(dinleyici).carpan - 1) / 2;
 export const kademe = (dinleyici: number) => KADEME.find((k) => dinleyici >= k.sinir) ?? KADEME[4];

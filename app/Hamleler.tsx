@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { kademe } from "@/lib/ekonomi";
+import { skorRengi } from "./Eksik";
+import { kademe, yumusak } from "@/lib/ekonomi";
 import Feat from "./Feat";
 import Ritim from "./Ritim";
 import Studyo from "./Studyo";
@@ -26,7 +27,7 @@ const PRODUKTORLER = [
 const GRUPLAR: Record<string, H[]> = {
   "Sokak ve çevre": [
     ["Freestyle battle", 0, { respect: 6, dinleyici: 250 }, "Cypher'dan alnının akıyla çıktın."],
-    ["Mahallede ücretsiz konser", 1500, { respect: 9, dinleyici: 500 }, "Mahalle arkanda."],
+    ["Açık mikrofon / Sokak performansı", 0, { respect: 5, dinleyici: 300 }, "Mahalleden birkaç yeni yüz seni takibe aldı."],
     ["After party'de tanış", 2000, { network: 8 }, "Telefon rehberin kabardı."],
     ["Araya büyük sokup barış", 10000, {}, "Büyükler konuştu, ortalık yumuşadı."],
   ],
@@ -47,7 +48,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
   const kime = hedef || kp?.isim || "MC Kezzap";
   const tanidik = PRODUKTORLER.filter((p) => k.bayraklar.includes(`prod:${p.ad}`));
   const { carpan } = kademe(k.metrikler.dinleyici);
-  const secenekler = [...BEATCI.map((b) => ({ ...b, ucret: b.ucret * carpan })), ...tanidik.map((p) => ({ ad: p.ad, ucret: p.ucret, kalite: 4, net: 0 }))];
+  const secenekler = [...BEATCI.map((b) => ({ ...b, ucret: b.ucret * carpan })), ...tanidik.map((p) => ({ ad: p.ad, ucret: Math.round(p.ucret * yumusak(k.metrikler.dinleyici)), kalite: 4, net: 0 }))];
   const secili = secenekler[b] ?? BEATCI[0];
   const tanis = (ad: string) => useOyun.setState({ sonSonuc: `${ad} ile tanıştın. Artık stüdyoda seçebilirsin.`,
     karakter: { ...k, enerji: k.enerji - 1, bayraklar: [...k.bayraklar, `prod:${ad}`] } });
@@ -107,7 +108,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
           ); })}
         </div>
       ))}
-      {yer === "Stüdyo" && !!k.parcalar?.length && <div className="kart"><h2 className="font-black">Diskografin</h2>{k.parcalar.map((p, i) => <p key={i}>{p.ad}: {p.skor}/100</p>)}</div>}
+      {yer === "Stüdyo" && !!k.parcalar?.length && <div className="kart"><h2 className="font-black">Diskografin</h2>{k.parcalar.map((p, i) => <p key={i} className="flex justify-between"><span>{p.ad}</span><b className={skorRengi(p.skor)}>{p.skor}{p.skor >= 85 ? " HİT" : ""}</b></p>)}</div>}
     </section>
   );
 }

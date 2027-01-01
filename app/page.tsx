@@ -98,9 +98,12 @@ export default function Sayfa() {
             <div className="telefon">
               {([["Konser", "🎤"], ["Sosyal", "📱"], ["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"], ["Ekip", "👥"], ["Ödüller", "🥇"]] as const).map(([ad, i]) => <button key={ad} disabled={!!kilit[ad]} className="disabled:opacity-35" onClick={() => setSekme(ad)}><span aria-hidden="true">{kilit[ad] ? "🔒" : i}</span>{ad}<small>{kilit[ad]}</small></button>)}
             </div>
-            <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
-              <progress className="block h-2 w-full" max={100} value={k.husumet ?? 0} />
-            </label>
+            <div className="text-sm font-bold">
+              <p className={(k.husumet ?? 0) >= SINIR ? "text-red-400 motion-safe:animate-pulse" : ""}>{(k.husumet ?? 0) >= SINIR ? "Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)</p>
+              <div role="progressbar" aria-label="Husumet" aria-valuenow={k.husumet ?? 0} aria-valuemin={0} aria-valuemax={100} className={`h-3 overflow-hidden rounded-full bg-black/60 ${(k.husumet ?? 0) >= SINIR ? "shadow-[0_0_10px_#ef4444]" : ""}`}>
+                <div className="h-full" style={{ width: `${k.husumet ?? 0}%`, background: "linear-gradient(90deg,#facc15,#f97316,#ef4444)", backgroundSize: `${10000 / Math.max(1, k.husumet ?? 0)}% 100%` }} />
+              </div>
+            </div>
           </>}
           {sekme === "Konser" && <Konser />}
           {sekme === "Sosyal" && <Sosyal />}
