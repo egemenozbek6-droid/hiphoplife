@@ -31,11 +31,12 @@ export function uygunOlay(k: Karakter): Olay | undefined {
       && (!c.tur || c.tur.includes(k.tur))
       && (c.ekipVar === undefined || c.ekipVar === !!k.ekip)
       && (!c.bayrak || k.bayraklar.includes(c.bayrak))
+      && (!c.once || k.gecmis.includes(c.once))
       && Object.entries(c.min ?? {}).every(([m, v]) => k.metrikler[m as Metrik] >= v!);
   });
   // Koşullar sağlandığı sürece sıra rastgele değil, geçmişe göre değişir: yenilemede aynı olay kalır.
   const oncelik = (o: Olay) => (o.kosul?.bayrak ? 2 : o.id.startsWith("r_") ? 1 : 0);
-  const devam = havuz.find((o) => o.kosul?.bayrak);
+  const devam = havuz.find((o) => o.kim) ?? havuz.find((o) => o.kosul?.bayrak);
   if (devam && k.olayHafta !== k.hafta) return devam;
   if (k.olayHafta !== k.hafta && (k.hafta % 2 === 0 || !havuz.length)) {
     const kac = (id: string) => k.gecmis.filter((x) => x === id).length;

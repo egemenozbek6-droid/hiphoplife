@@ -26,7 +26,7 @@ export interface Karakter {
 
 export interface Kosul {
   donem?: Donem[]; sehir?: string[]; tur?: TurId[];
-  ekipVar?: boolean; min?: Partial<Metrikler>; bayrak?: string;
+  ekipVar?: boolean; once?: string; min?: Partial<Metrikler>; bayrak?: string;
 }
 export interface Secenek {
   yuzde?: boolean; bag?: number; sonra?: [number, string, number, number, number];
@@ -35,4 +35,4 @@ export interface Secenek {
   ekipKatil?: string; rutbeArtisi?: number; bayrakEkle?: string;
   husumet?: number; olum?: number; olumSonuc?: string; bitis?: "feat";
 }
-export interface Olay { id: string; baslik: string; metin: string; kosul?: Kosul; secenekler: Secenek[]; }
+export interface Olay { kim?: "emre" | "selin" | "tuna"; id: string; baslik: string; metin: string; kosul?: Kosul; secenekler: Secenek[]; }

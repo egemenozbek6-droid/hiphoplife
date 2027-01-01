@@ -1338,5 +1338,181 @@
     }
    }
   ]
+ },
+ {
+  "id": "emre1",
+  "kim": "emre",
+  "baslik": "Emre kapıda",
+  "metin": "Çocukluk arkadaşın Emre: “Kanka, sahnede arkanda ben olayım. Para istemiyorum, beraber çıkalım yeter.”",
+  "kosul": {},
+  "secenekler": [
+   {
+    "metin": "Gel, beraber yürüyoruz",
+    "sonuc": "Emre gözleri parlayarak sarıldı. Artık iki kişisiniz.",
+    "etki": {
+     "network": 5,
+     "respect": 4
+    }
+   },
+   {
+    "metin": "Bu yolu tek yürüyeceğim",
+    "sonuc": "Emre “sen bilirsin” dedi. Sesi kırıktı.",
+    "etki": {
+     "respect": -2,
+     "dinleyici": 100
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna1",
+  "kim": "tuna",
+  "baslik": "Karşı mahalleden Tuna",
+  "metin": "Tuna cypher’da önünü kesti: “Demonu dinledim. Annenden başka dinleyen var mı?”",
+  "kosul": {
+   "once": "emre1",
+   "min": {
+    "dinleyici": 800
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Orada freestyle ile cevap ver",
+    "sonuc": "Kalabalık seni tuttu. Tuna bunu unutmayacak.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 600
+    }
+   },
+   {
+    "metin": "Gülüp geç",
+    "sonuc": "Sakin kaldın ama bazıları korktuğunu sandı.",
+    "etki": {
+     "respect": -4,
+     "network": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "selin1",
+  "kim": "selin",
+  "baslik": "Menajer Selin",
+  "metin": "Selin kartını uzattı: “Yeteneğin var, planın yok. Yüzde yirmi alırım, kapıları açarım.”",
+  "kosul": {
+   "once": "tuna1",
+   "min": {
+    "dinleyici": 3000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Anlaştık",
+    "sonuc": "Selin ilk hafta üç telefon açtırdı.",
+    "etki": {
+     "network": 15,
+     "para": -1000
+    }
+   },
+   {
+    "metin": "Şimdilik kendim hallederim",
+    "sonuc": "“Fikrin değişirse geç olabilir,” dedi.",
+    "etki": {
+     "respect": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "emre2",
+  "kim": "emre",
+  "baslik": "Emre’nin payı",
+  "metin": "Emre: “İlk günden yanındayım. Şimdi salon doluyor, ben hâlâ otobüsle dönüyorum.”",
+  "kosul": {
+   "bayrak": "emre1:0",
+   "once": "selin1",
+   "min": {
+    "dinleyici": 8000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Hakkını ver",
+    "sonuc": "Emre: “Biliyordum be kanka.”",
+    "etki": {
+     "para": -5000,
+     "respect": 8
+    }
+   },
+   {
+    "metin": "Sabret biraz",
+    "sonuc": "Emre sustu ve erken çıktı.",
+    "etki": {
+     "respect": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "emre3",
+  "kim": "emre",
+  "baslik": "Emre karşı tarafta",
+  "metin": "Afişte Emre’nin adını gördün: Tuna’nın ekibinde sahneye çıkıyor. Mesaj atmış: “Sen beni istemedin.”",
+  "kosul": {
+   "bayrak": "emre1:1",
+   "once": "selin1",
+   "min": {
+    "dinleyici": 8000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Ara, özür dile",
+    "sonuc": "Uzun konuştunuz. Kapı aralandı.",
+    "etki": {
+     "network": 6,
+     "respect": 5
+    }
+   },
+   {
+    "metin": "Yoluna bak",
+    "sonuc": "Mahallede bu konuşuldu.",
+    "etki": {
+     "respect": -5,
+     "dinleyici": 800
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna2",
+  "kim": "tuna",
+  "baslik": "Hesaplaşma gecesi",
+  "metin": "Tuna herkesin önünde: “Büyüdün diyorlar. Bu gece aynı sahnede görelim.”",
+  "kosul": {
+   "once": "selin1",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Sahneye çık",
+    "sonuc": "Gece senin adınla bitti. 1. perde kapandı: mahalle artık sana dar.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 6000
+    }
+   },
+   {
+    "metin": "Bu oyuna gelme",
+    "sonuc": "Selin onayladı, sokak mırıldandı. 1. perde kapandı.",
+    "etki": {
+     "respect": -8,
+     "network": 10,
+     "para": 5000
+    }
+   }
+  ]
  }
 ]

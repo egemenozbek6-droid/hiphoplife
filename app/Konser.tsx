@@ -6,6 +6,7 @@ import { useOyun } from "@/lib/store";
 
 // [mekân, kapasite, gereken dinleyici, kira]
 const MEKAN = [["Bodrum bar", 80, 0, 500], ["Kulüp", 600, 5000, 8000], ["Açıkhava", 4000, 50000, 60000], ["Arena", 15000, 400000, 400000], ["Stadyum", 50000, 2000000, 3000000]] as const;
+const SAHNE = ["bar", "bar", "acikhava", "stadyum", "stadyum"];
 const BILET = [100, 300, 750];
 type Durak = { sehir: string; gelen: number; kap: number; kar: number; sarki: { ad: string; co: number }[] };
 const n = (x: number) => Math.round(x).toLocaleString("tr-TR");
@@ -63,7 +64,7 @@ export default function Konser() {
     const co = sarki?.co ?? durak.sarki.reduce((t, s) => t + s.co, 0) / durak.sarki.length;
     const kisi = Math.max(3, Math.round(90 * durak.gelen / durak.kap));
     return (
-      <div className="gosteri" role="dialog" aria-label="Konser">
+      <div className="gosteri" role="dialog" aria-label="Konser" style={{ backgroundImage: `linear-gradient(#0006, #000c), url(/sahne/${SAHNE[mekan]}.webp)` }}>
         <div className="isik" /><div className="isik iki" />
         <p className="text-sm">{SEHIRLER.find((s) => s.id === durak.sehir)?.ad}: {n(durak.gelen)} / {n(durak.kap)} kişi</p>
         <h2 className="spray text-4xl" aria-live="polite">{sarki ? sarki.ad : co >= 60 ? "Salon yıkıldı" : "Sönük gece"}</h2>
@@ -79,6 +80,7 @@ export default function Konser() {
       <button className="btn w-full" disabled={k.metrikler.dinleyici < 50000} onClick={() => setTurne(!turne)}>{k.metrikler.dinleyici < 50000 ? "Turne 50.000 dinleyicide açılır" : turne ? "Tek konsere dön" : "Turneye çık (3 şehir)"}</button>
       {turne && <div className="grid grid-cols-2 gap-2">{SEHIRLER.map((s) => <button key={s.id} className={`btn ${sehirler.includes(s.id) ? "ana" : ""}`} onClick={() => setSehirler(sehirler.includes(s.id) ? sehirler.filter((x) => x !== s.id) : [...sehirler, s.id].slice(-3))}>{s.ad}<small className="block">{n(fan[s.id] ?? 0)} hayran</small></button>)}</div>}
       <select className="input" aria-label="Mekân" value={mekan} onChange={(e) => setMekan(Number(e.target.value))}>{MEKAN.map(([ad, c, sart, u], i) => <option key={ad} value={i} disabled={k.metrikler.dinleyici < sart}>{ad}: {n(c)} kişi, kira {n(u)} ₺</option>)}</select>
+      <img src={`/sahne/${SAHNE[mekan]}.webp`} alt={MEKAN[mekan][0]} className="w-full rounded-md" />
       <div className="grid grid-cols-3 gap-2">{BILET.map((b, i) => <button key={b} className={`btn ${fiyat === i ? "ana" : ""}`} onClick={() => setFiyat(i)}>{b} ₺</button>)}</div>
       <p className="text-sm">Bilet gelirinin %45’i organizatöre ve ekibe gider.</p>
       <p className="font-bold">Setlist (sırayla dokun, en iyisini sona koy)</p>

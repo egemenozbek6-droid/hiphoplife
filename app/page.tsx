@@ -85,6 +85,7 @@ export default function Sayfa() {
 
           {olay ? (
             <div role="dialog" aria-modal="true" className="fixed inset-0 z-30 flex items-center overflow-y-auto bg-black/80 p-4"><section className="kart m-auto w-full max-w-md space-y-4">
+              {olay.kim && <img src={`/assets/${olay.kim}.webp`} alt="" className="mx-auto h-44" />}
               <h2 className="spray text-2xl">{olay.baslik}</h2>
               {neden && <p className="text-sm text-neon">Eski seçimin geri döndü: “{neden}”</p>}
               <p>{olay.metin}</p>
@@ -114,6 +115,9 @@ export default function Sayfa() {
 
           {sekme === "Arena" && <section className="space-y-3">
               {k.kapisma && <p className="kart">Kapışma: {k.kapisma.isim}, {k.kapisma.skor}+ skor, son hafta {k.kapisma.son}. Cevabını Stüdyo’da kaydet.</p>}
+              <div className="relative h-56 overflow-hidden rounded-lg bg-cover bg-center" style={{ backgroundImage: "url(/sahne/arena.webp)" }}>
+                <img src="/assets/tuna.webp" alt="Ezeli rakibin Tuna" className="absolute bottom-0 right-6 h-48" />
+              </div>
               <Liste />
             </section>}
 
