@@ -1,0 +1,1518 @@
+[
+ {
+  "id": "ilk_kayit",
+  "baslik": "İlk kayıt",
+  "metin": "Cebinde demo, aklında tek soru: bu parça nerede kaydedilecek?",
+  "kosul": {
+   "donem": [
+    "yeralti"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Stüdyoya para bas (1.500 ₺)",
+    "sonuc": "Mix tertemiz, kanka. İnsanlar tekrar tekrar açıyor.",
+    "etki": {
+     "para": -1500,
+     "dinleyici": 2500,
+     "network": 8
+    }
+   },
+   {
+    "metin": "Evde yorganın altında kaydet",
+    "sonuc": "Cızırtılı ama gerçek. Sokak bunu sevdi.",
+    "etki": {
+     "dinleyici": 600,
+     "respect": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "ekip_teklifi",
+  "baslik": "Ekip teklifi",
+  "metin": "Bodrum Kat seni masaya çağırdı. Katılırsan Çatı Katı seni de düşman yazacak.",
+  "kosul": {
+   "ekipVar": false
+  },
+  "secenekler": [
+   {
+    "metin": "Ekibe katıl",
+    "sonuc": "Artık yalnız değilsin. Düşmanın da hazır.",
+    "etki": {
+     "network": 15,
+     "respect": 5
+    },
+    "ekipKatil": "bodrum_kat"
+   },
+   {
+    "metin": "Solo takıl",
+    "sonuc": "Kimseye borcun yok. Saygı.",
+    "etki": {
+     "respect": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "laf_atma",
+  "baslik": "Story'de laf",
+  "metin": "Mahalleden bir MC seni story'sinde tiye aldı.",
+  "secenekler": [
+   {
+    "metin": "Diss parçası patlat",
+    "sonuc": "Ortalık yandı. Herkes iki parçayı konuşuyor.",
+    "etki": {
+     "dinleyici": 4000,
+     "respect": 5
+    },
+    "turEtkisi": {
+     "trap": {
+      "respect": 10
+     },
+     "arabesk": {
+      "respect": -8
+     }
+    }
+   },
+   {
+    "metin": "Görmezden gel",
+    "sonuc": "Kimisi olgunluk dedi, kimisi tırstı dedi.",
+    "etki": {
+     "respect": -4,
+     "network": 4
+    }
+   },
+   {
+    "metin": "Freestyle battle'a çağır",
+    "sonuc": "Cypher'da herkesin önünde ezdin geçtin.",
+    "etki": {
+     "respect": 14,
+     "dinleyici": 1500
+    }
+   }
+  ]
+ },
+ {
+  "id": "leak",
+  "baslik": "Telefonundaki dosya",
+  "metin": "Rakip ekip, sizinkilerin çıkmamış parçasına iyi para teklif ediyor.",
+  "kosul": {
+   "ekipVar": true
+  },
+  "secenekler": [
+   {
+    "metin": "Sat",
+    "sonuc": "Cebin doldu ama fısıltılar başladı.",
+    "etki": {
+     "para": 8000,
+     "respect": -25
+    },
+    "bayrakEkle": "ihanet"
+   },
+   {
+    "metin": "Ekibe haber ver",
+    "sonuc": "Sadakatin not edildi. Rütben yükseldi.",
+    "etki": {
+     "respect": 10,
+     "network": 6
+    },
+    "rutbeArtisi": 1
+   }
+  ]
+ },
+ {
+  "id": "ihanet_patladi",
+  "baslik": "Fatura geldi",
+  "metin": "Leak'in senden çıktığı konuşuluyor.",
+  "kosul": {
+   "bayrak": "ihanet"
+  },
+  "secenekler": [
+   {
+    "metin": "İtiraf edip özür dile",
+    "sonuc": "Zor oldu ama yüzüne tükürmeyen kaldı.",
+    "etki": {
+     "respect": 8,
+     "para": -3000
+    }
+   },
+   {
+    "metin": "Her şeyi inkâr et",
+    "sonuc": "İnanan az. Kapılar bir bir kapanıyor.",
+    "etki": {
+     "network": -15,
+     "respect": -10
+    }
+   }
+  ]
+ },
+ {
+  "id": "label",
+  "baslik": "Label masada",
+  "metin": "Bir şirket avans veriyor ama üç albümlük imza istiyor.",
+  "kosul": {
+   "donem": [
+    "yukselis"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "İmzala",
+    "sonuc": "Avans yattı, özgürlük biraz kısıldı.",
+    "etki": {
+     "para": 50000,
+     "dinleyici": 60000,
+     "network": 20,
+     "respect": -6
+    },
+    "bayrakEkle": "label_imzali"
+   },
+   {
+    "metin": "Bağımsız kal",
+    "sonuc": "Yol uzun ama tapu sende.",
+    "etki": {
+     "respect": 18,
+     "dinleyici": 8000
+    }
+   }
+  ]
+ },
+ {
+  "id": "anne",
+  "baslik": "Mutfak masası",
+  "metin": "Annen soruyor: \"Bu rap işi karın doyuracak mı?\"",
+  "kosul": {
+   "donem": [
+    "yeralti"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Söz ver, part-time işe gir",
+    "sonuc": "Gündüz kurye, gece kayıt. Yoruldun ama cebin doldu.",
+    "etki": {
+     "para": 6000,
+     "network": -2
+    }
+   },
+   {
+    "metin": "Her şeyi müziğe yatır",
+    "sonuc": "Evde hava gergin, defter dolu.",
+    "etki": {
+     "dinleyici": 1200,
+     "respect": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "cypher",
+  "baslik": "Park cypher'ı",
+  "metin": "Otuz kişi, bir hoparlör, sıra sende.",
+  "kosul": {
+   "donem": [
+    "yeralti"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Doğaçlama gir",
+    "sonuc": "İkinci dörtlükte park ayağa kalktı.",
+    "etki": {
+     "respect": 12,
+     "dinleyici": 800
+    }
+   },
+   {
+    "metin": "Ezberden oku",
+    "sonuc": "Temizdi ama kimse şaşırmadı.",
+    "etki": {
+     "respect": 2,
+     "network": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "viral",
+  "baslik": "15 saniye",
+  "metin": "Nakaratın bir videoda patladı.",
+  "kosul": {},
+  "secenekler": [
+   {
+    "metin": "Hemen klip çek (3.000 ₺)",
+    "sonuc": "Dalgayı yakaladın.",
+    "etki": {
+     "para": -3000,
+     "dinleyici": 18000
+    }
+   },
+   {
+    "metin": "Parçayı uzatıp remix yap",
+    "sonuc": "Remix listelere sızdı.",
+    "etki": {
+     "dinleyici": 9000,
+     "network": 6
+    }
+   },
+   {
+    "metin": "Umursama",
+    "sonuc": "Dalga geçti gitti, ama duruşun konuşuldu.",
+    "etki": {
+     "respect": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "sahne",
+  "baslik": "İlk büyük sahne",
+  "metin": "Festivalde açılış teklifi geldi, ücret yok.",
+  "kosul": {
+   "min": {
+    "dinleyici": 5000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Çık",
+    "sonuc": "Seni bilmeyenler de ezberledi.",
+    "etki": {
+     "dinleyici": 7000,
+     "network": 10
+    }
+   },
+   {
+    "metin": "Parasız çıkmam",
+    "sonuc": "Organizatör bozuldu, sokak beğendi.",
+    "etki": {
+     "respect": 7,
+     "network": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "reklam",
+  "baslik": "Reklam teklifi",
+  "metin": "Bir içecek markası jingle istiyor.",
+  "kosul": {
+   "donem": [
+    "yukselis"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Al parayı",
+    "sonuc": "Kasa güldü, yorumlar ağlıyor.",
+    "etki": {
+     "para": 80000,
+     "respect": -15
+    }
+   },
+   {
+    "metin": "Reddet",
+    "sonuc": "\"Satılık değil\" lafı yayıldı.",
+    "etki": {
+     "respect": 15
+    }
+   }
+  ]
+ },
+ {
+  "id": "roportaj",
+  "baslik": "Canlı röportaj",
+  "metin": "Sunucu sahneyi soruyor: kim sahte?",
+  "kosul": {
+   "donem": [
+    "yukselis"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "İsim vermeden gömül",
+    "sonuc": "Herkes üstüne alındı.",
+    "etki": {
+     "dinleyici": 15000,
+     "respect": 6,
+     "network": -8
+    }
+   },
+   {
+    "metin": "Herkese saygı",
+    "sonuc": "Kapılar açık kaldı.",
+    "etki": {
+     "network": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "tikanma",
+  "baslik": "Boş defter",
+  "metin": "Üç haftadır tek satır yazamıyorsun.",
+  "kosul": {
+   "donem": [
+    "yukselis"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Mahalleye dön",
+    "sonuc": "Eski bakkal sana yeni albümü yazdırdı.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 5000
+    }
+   },
+   {
+    "metin": "Kamp kur (10.000 ₺)",
+    "sonuc": "Ekip toplandı, beat'ler aktı.",
+    "etki": {
+     "para": -10000,
+     "dinleyici": 25000,
+     "network": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "turne",
+  "baslik": "Türkiye turnesi",
+  "metin": "Sekiz şehir, on iki gece.",
+  "kosul": {
+   "donem": [
+    "yukselis",
+    "zirve"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Hepsine git",
+    "sonuc": "Ses gitti, kasa doldu.",
+    "etki": {
+     "para": 150000,
+     "dinleyici": 30000,
+     "respect": 5
+    }
+   },
+   {
+    "metin": "Sadece üç büyük şehir",
+    "sonuc": "Az ama öz.",
+    "etki": {
+     "para": 60000,
+     "network": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "crew",
+  "baslik": "Kendi crew'un",
+  "metin": "Gençler senin adının altında toplanmak istiyor.",
+  "kosul": {
+   "min": {
+    "dinleyici": 100000,
+    "network": 30
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Label kur (100.000 ₺)",
+    "sonuc": "Artık sen imza attırıyorsun.",
+    "etki": {
+     "para": -100000,
+     "respect": 20,
+     "network": 20
+    }
+   },
+   {
+    "metin": "Henüz değil",
+    "sonuc": "Kafan rahat.",
+    "etki": {
+     "respect": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "stadyum",
+  "baslik": "Stadyum gecesi",
+  "metin": "Biletler bir saatte bitti.",
+  "kosul": {
+   "donem": [
+    "zirve"
+   ]
+  },
+  "secenekler": [
+   {
+    "metin": "Eski mahalleden MC'leri sahneye al",
+    "sonuc": "Sokak seni unutmadı, sen de onu.",
+    "etki": {
+     "respect": 30,
+     "para": 500000
+    }
+   },
+   {
+    "metin": "Dev prodüksiyon yap",
+    "sonuc": "Ülke bu geceyi konuşuyor.",
+    "etki": {
+     "dinleyici": 400000,
+     "para": 200000
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_kurye",
+  "baslik": "Vardiya çakıştı",
+  "metin": "Part-time işin tam konser gecesine vardiya yazdı.",
+  "kosul": {
+   "bayrak": "anne:0"
+  },
+  "secenekler": [
+   {
+    "metin": "İşi bırak",
+    "sonuc": "Gemileri yaktın.",
+    "etki": {
+     "respect": 8,
+     "para": -2000
+    }
+   },
+   {
+    "metin": "Vardiyaya git",
+    "sonuc": "Para geldi, sahneyi başkası kaptı.",
+    "etki": {
+     "para": 4000,
+     "dinleyici": -800,
+     "respect": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_ev",
+  "baslik": "Kira günü",
+  "metin": "Her şeyi müziğe yatırmıştın. Kira kapıda.",
+  "kosul": {
+   "bayrak": "anne:1"
+  },
+  "secenekler": [
+   {
+    "metin": "Ekipmanı sat",
+    "sonuc": "Ev rahatladı, sound zayıfladı.",
+    "etki": {
+     "para": 5000,
+     "respect": -4
+    }
+   },
+   {
+    "metin": "Düğünde sahne al",
+    "sonuc": "Utandın ama ödedin.",
+    "etki": {
+     "para": 7000,
+     "respect": -8,
+     "network": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_diss",
+  "baslik": "Cevap geldi",
+  "metin": "Diss attığın MC üç dakikalık cevapla döndü.",
+  "kosul": {
+   "bayrak": "laf_atma:0"
+  },
+  "secenekler": [
+   {
+    "metin": "İkinci raundu aç",
+    "sonuc": "Bu sefer noktayı sen koydun.",
+    "etki": {
+     "respect": 18,
+     "dinleyici": 9000,
+     "network": -6
+    }
+   },
+   {
+    "metin": "Bırak havlasın",
+    "sonuc": "Gündem onda kaldı.",
+    "etki": {
+     "respect": -12
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_reklam",
+  "baslik": "\"Satıldın\" yorumları",
+  "metin": "Reklamdan sonra eski dinleyiciler ayaklandı.",
+  "kosul": {
+   "bayrak": "reklam:0"
+  },
+  "secenekler": [
+   {
+    "metin": "Sert bir underground parça bırak",
+    "sonuc": "Bir kısmını geri aldın.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 4000
+    }
+   },
+   {
+    "metin": "Yorumları kapat",
+    "sonuc": "Sessizlik de bir cevap, kötü bir cevap.",
+    "etki": {
+     "respect": -10,
+     "dinleyici": -6000
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_label",
+  "baslik": "Sözleşmenin küçük yazısı",
+  "metin": "Label yeni parçanı \"fazla sert\" buldu.",
+  "kosul": {
+   "bayrak": "label_imzali"
+  },
+  "secenekler": [
+   {
+    "metin": "Yumuşat",
+    "sonuc": "Radyo sevdi, sokak sevmedi.",
+    "etki": {
+     "dinleyici": 40000,
+     "respect": -12
+    }
+   },
+   {
+    "metin": "Restini çek",
+    "sonuc": "Parça çıktı, label küstü.",
+    "etki": {
+     "respect": 15,
+     "network": -12
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_tufek",
+  "baslik": "Mahalleden sataşma",
+  "metin": "Mahallenin MC'si story atmış: \"Bu çocuk rap'i ödev sanıyor.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 1000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Battle'a çağır",
+    "sonuc": "Herkesin önünde sus pus ettin.",
+    "etki": {
+     "respect": 14,
+     "dinleyici": 900
+    }
+   },
+   {
+    "metin": "Çay ısmarla, barış",
+    "sonuc": "Adam artık senin tarafında.",
+    "etki": {
+     "network": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_tolga_kin",
+  "baslik": "Eski hasım geri döndü",
+  "metin": "Battle'da ezdiğin MC aylarca çalışmış, diss parçasıyla dönmüş.",
+  "kosul": {
+   "bayrak": "r_tufek:0",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Daha sertiyle cevap ver",
+    "sonuc": "İkinci raunt da senin.",
+    "etki": {
+     "respect": 12,
+     "dinleyici": 8000
+    }
+   },
+   {
+    "metin": "Takma",
+    "sonuc": "\"Kaçtı\" dediler.",
+    "etki": {
+     "respect": -10
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_tolga_feat",
+  "baslik": "Eski dosttan feat",
+  "metin": "Barıştığın MC büyümüş, ortak parça istiyor.",
+  "kosul": {
+   "bayrak": "r_tufek:1",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Gir parçaya",
+    "sonuc": "Eski dostluk listelere girdi.",
+    "etki": {
+     "dinleyici": 14000,
+     "network": 8
+    }
+   },
+   {
+    "metin": "Şimdi olmaz",
+    "sonuc": "Kırıldı ama belli etmedi.",
+    "etki": {
+     "network": -5
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_neon",
+  "baslik": "Yükselen isimden diss",
+  "metin": "Şehrin yükselen ismi parça çıkarmış: \"Algoritma çocuğu, sahnede sesin yok.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 25000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Diss ile cevap ver",
+    "sonuc": "İki parça da patladı, gündem sizsiniz.",
+    "etki": {
+     "dinleyici": 20000,
+     "respect": 8,
+     "network": -6
+    }
+   },
+   {
+    "metin": "Canlı performansla sustur",
+    "sonuc": "Playback'siz söyledin, laf havada kaldı.",
+    "etki": {
+     "respect": 15
+    }
+   },
+   {
+    "metin": "Yok say",
+    "sonuc": "Yorumlarda \"tırstı\" yazıyor.",
+    "etki": {
+     "respect": -10,
+     "network": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_reis",
+  "baslik": "Ekip lideri masada",
+  "metin": "Büyük bir ekibin lideri: \"Ya bizdensin ya karşımızda.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 100000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Masaya otur",
+    "sonuc": "Kapılar açıldı, özgürlük azaldı.",
+    "etki": {
+     "network": 20,
+     "respect": -5,
+     "para": 40000
+    }
+   },
+   {
+    "metin": "Reddet",
+    "sonuc": "Savaş ilan edildi, sokak seni tuttu.",
+    "etki": {
+     "respect": 20,
+     "network": -15
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_reis",
+  "baslik": "Ekibin baskını",
+  "metin": "Ekibi aynı gece sana dört parça birden diss attı.",
+  "kosul": {
+   "bayrak": "r_reis:1"
+  },
+  "secenekler": [
+   {
+    "metin": "Tek parçada dördünü göm",
+    "sonuc": "Efsane gece. Herkes ezberledi.",
+    "etki": {
+     "respect": 25,
+     "dinleyici": 80000
+    }
+   },
+   {
+    "metin": "Avukata git",
+    "sonuc": "İş çözüldü, sokak burun kıvırdı.",
+    "etki": {
+     "para": -30000,
+     "respect": -15
+    }
+   }
+  ]
+ },
+ {
+  "id": "r_kral",
+  "baslik": "Taht kavgası",
+  "metin": "Zirvedeki isim röportajda seni \"bir yazlık isim\" diye geçti.",
+  "kosul": {
+   "min": {
+    "dinleyici": 500000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Albümle cevap ver (50.000 ₺)",
+    "sonuc": "Albüm yazı da kışı da aldı.",
+    "etki": {
+     "para": -50000,
+     "dinleyici": 300000,
+     "respect": 15
+    }
+   },
+   {
+    "metin": "Ortak parça teklif et",
+    "sonuc": "İki taht yan yana. Ülke durdu.",
+    "etki": {
+     "dinleyici": 200000,
+     "network": 15,
+     "respect": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "menajer1",
+  "baslik": "Kartvizit (1/3)",
+  "metin": "Konser çıkışı biri kart uzattı: \"Seni büyütürüm, yüzde otuz.\"",
+  "kosul": {
+   "min": {
+    "dinleyici": 3000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Deneyelim",
+    "sonuc": "El sıkıştınız.",
+    "etki": {
+     "network": 8
+    },
+    "bayrakEkle": "menajer1"
+   },
+   {
+    "metin": "Yüzde yirmi olursa",
+    "sonuc": "Pazarlık tuttu.",
+    "etki": {
+     "network": 4,
+     "respect": 3
+    },
+    "bayrakEkle": "menajer1"
+   }
+  ]
+ },
+ {
+  "id": "menajer2",
+  "baslik": "Hesap tutmuyor (2/3)",
+  "metin": "Konser paraları eksik yatıyor.",
+  "kosul": {
+   "bayrak": "menajer1"
+  },
+  "secenekler": [
+   {
+    "metin": "Yüzleş",
+    "sonuc": "Kızardı bozardı, farkı ödedi.",
+    "etki": {
+     "para": 8000,
+     "respect": 4
+    },
+    "bayrakEkle": "menajer2"
+   },
+   {
+    "metin": "Sus, işler yürüsün",
+    "sonuc": "Kapılar açılıyor, cep deliniyor.",
+    "etki": {
+     "para": -6000,
+     "network": 8
+    },
+    "bayrakEkle": "menajer2"
+   }
+  ]
+ },
+ {
+  "id": "menajer3",
+  "baslik": "Son konuşma (3/3)",
+  "metin": "Menajer uzun vadeli sözleşme koydu önüne.",
+  "kosul": {
+   "bayrak": "menajer2"
+  },
+  "secenekler": [
+   {
+    "metin": "Yolları ayır",
+    "sonuc": "Kendi işinin patronusun.",
+    "etki": {
+     "respect": 10,
+     "network": -5
+    },
+    "bayrakEkle": "menajer3"
+   },
+   {
+    "metin": "İmzala",
+    "sonuc": "Büyük sahneler ajandada.",
+    "etki": {
+     "dinleyici": 25000,
+     "para": -10000,
+     "network": 12
+    },
+    "bayrakEkle": "menajer3"
+   }
+  ]
+ },
+ {
+  "id": "album1",
+  "baslik": "İlk albüm fikri (1/3)",
+  "metin": "Defterde on iki taslak var. Albümün ruhu ne olacak?",
+  "kosul": {
+   "min": {
+    "dinleyici": 30000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Mahallemin hikâyesi",
+    "sonuc": "Yazdıkça eski günler aktı.",
+    "etki": {
+     "respect": 8
+    },
+    "bayrakEkle": "album1"
+   },
+   {
+    "metin": "Listeleri hedefle",
+    "sonuc": "Her nakarat çengel gibi.",
+    "etki": {
+     "dinleyici": 8000,
+     "respect": -3
+    },
+    "bayrakEkle": "album1"
+   }
+  ]
+ },
+ {
+  "id": "album2",
+  "baslik": "Kayıt krizi (2/3)",
+  "metin": "Teslime iki hafta, sesin kısıldı.",
+  "kosul": {
+   "bayrak": "album1"
+  },
+  "secenekler": [
+   {
+    "metin": "Ertele",
+    "sonuc": "Dinleyici sabırsız ama kayıt temiz.",
+    "etki": {
+     "dinleyici": -3000,
+     "respect": 5
+    },
+    "bayrakEkle": "album2"
+   },
+   {
+    "metin": "Kısık sesle oku",
+    "sonuc": "Ham ve gerçek oldu.",
+    "etki": {
+     "respect": 8,
+     "network": -2
+    },
+    "bayrakEkle": "album2"
+   }
+  ]
+ },
+ {
+  "id": "album3",
+  "baslik": "Çıkış gecesi (3/3)",
+  "metin": "Saat 00.00. Albüm yayında.",
+  "kosul": {
+   "bayrak": "album2"
+  },
+  "secenekler": [
+   {
+    "metin": "Mahallede dinleti yap",
+    "sonuc": "Herkes sözleri ezberledi.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 15000
+    },
+    "bayrakEkle": "album3"
+   },
+   {
+    "metin": "Büyük lansman (40.000 ₺)",
+    "sonuc": "Her yerde sen varsın.",
+    "etki": {
+     "para": -40000,
+     "dinleyici": 60000,
+     "network": 10
+    },
+    "bayrakEkle": "album3"
+   }
+  ]
+ },
+ {
+  "id": "kardes1",
+  "baslik": "Eski dost (1/3)",
+  "metin": "Çocukluk arkadaşın iş istiyor, başı da dertte.",
+  "kosul": {
+   "min": {
+    "dinleyici": 100000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Ekibe al",
+    "sonuc": "Gözleri doldu.",
+    "etki": {
+     "respect": 6,
+     "para": -10000
+    },
+    "bayrakEkle": "kardes1"
+   },
+   {
+    "metin": "Para verip uzak tut",
+    "sonuc": "Aldı ama kırıldı.",
+    "etki": {
+     "para": -20000
+    },
+    "bayrakEkle": "kardes1"
+   }
+  ]
+ },
+ {
+  "id": "kardes2",
+  "baslik": "Kulis olayı (2/3)",
+  "metin": "Arkadaşın kuliste kavga çıkardı, video dolaşıyor.",
+  "kosul": {
+   "bayrak": "kardes1"
+  },
+  "secenekler": [
+   {
+    "metin": "Arkasında dur",
+    "sonuc": "Sokak sevdi, markalar kaçtı.",
+    "etki": {
+     "respect": 12,
+     "network": -10
+    },
+    "bayrakEkle": "kardes2"
+   },
+   {
+    "metin": "Açıklama yayınla",
+    "sonuc": "Kriz söndü, o sana soğudu.",
+    "etki": {
+     "network": 6,
+     "respect": -8
+    },
+    "bayrakEkle": "kardes2"
+   }
+  ]
+ },
+ {
+  "id": "kardes3",
+  "baslik": "Gece telefonu (3/3)",
+  "metin": "Arkadaşın arıyor: \"Her şeyi düzeltmek istiyorum.\"",
+  "kosul": {
+   "bayrak": "kardes2"
+  },
+  "secenekler": [
+   {
+    "metin": "Kapıyı aç",
+    "sonuc": "Birlikte yazdığınız parça herkesi vurdu.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 40000
+    },
+    "bayrakEkle": "kardes3"
+   },
+   {
+    "metin": "Yolun açık olsun",
+    "sonuc": "Ağır ama net bir veda.",
+    "etki": {
+     "network": 5
+    },
+    "bayrakEkle": "kardes3"
+   }
+  ]
+ },
+ {
+  "id": "turne_h1",
+  "baslik": "Yol hikâyesi (1/3)",
+  "metin": "Turne otobüsü gece yarısı bozuldu. Konsere altı saat var.",
+  "kosul": {
+   "min": {
+    "dinleyici": 50000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Otostop çek",
+    "sonuc": "Kamyon kasasında sahneye yetiştin.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 5000
+    },
+    "bayrakEkle": "turne_h1"
+   },
+   {
+    "metin": "Araç kirala (15.000 ₺)",
+    "sonuc": "Rahat ve vaktinde.",
+    "etki": {
+     "para": -15000,
+     "network": 4
+    },
+    "bayrakEkle": "turne_h1"
+   }
+  ]
+ },
+ {
+  "id": "turne_h2",
+  "baslik": "Boş salon (2/3)",
+  "metin": "Bu şehirde bilet satılmamış, salonda otuz kişi var.",
+  "kosul": {
+   "bayrak": "turne_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Arena gibi çık",
+    "sonuc": "O otuz kişi herkese anlattı.",
+    "etki": {
+     "respect": 12
+    },
+    "bayrakEkle": "turne_h2"
+   },
+   {
+    "metin": "İptal et",
+    "sonuc": "Dinlendin ama laf oldu.",
+    "etki": {
+     "respect": -10,
+     "para": 5000
+    },
+    "bayrakEkle": "turne_h2"
+   }
+  ]
+ },
+ {
+  "id": "turne_h3",
+  "baslik": "Son durak (3/3)",
+  "metin": "Turne memlekette bitiyor, ailen ön sırada.",
+  "kosul": {
+   "bayrak": "turne_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Onlara bir parça adayın",
+    "sonuc": "Salon sustu, sonra patladı.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 25000
+    },
+    "bayrakEkle": "turne_h3"
+   },
+   {
+    "metin": "Seti bozma",
+    "sonuc": "Kusursuz bir şov.",
+    "etki": {
+     "para": 50000
+    },
+    "bayrakEkle": "turne_h3"
+   }
+  ]
+ },
+ {
+  "id": "leak_h1",
+  "baslik": "Sızıntı (1/3)",
+  "metin": "Yayınlanmamış parçan internete düşmüş.",
+  "kosul": {
+   "min": {
+    "dinleyici": 150000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Hemen resmi çıkar",
+    "sonuc": "Zararı kâra çevirdin.",
+    "etki": {
+     "dinleyici": 40000,
+     "respect": -3
+    },
+    "bayrakEkle": "leak_h1"
+   },
+   {
+    "metin": "Kaldırttır",
+    "sonuc": "Parça kayboldu, merak büyüdü.",
+    "etki": {
+     "para": -20000,
+     "network": 5
+    },
+    "bayrakEkle": "leak_h1"
+   }
+  ]
+ },
+ {
+  "id": "leak_h2",
+  "baslik": "İçeriden biri (2/3)",
+  "metin": "Dosyayı ekibinden biri yollamış.",
+  "kosul": {
+   "bayrak": "leak_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Affet",
+    "sonuc": "Mahcup oldu, canla başla çalışıyor.",
+    "etki": {
+     "respect": 6,
+     "network": 4
+    },
+    "bayrakEkle": "leak_h2"
+   },
+   {
+    "metin": "Kapının önüne koy",
+    "sonuc": "Mesaj net.",
+    "etki": {
+     "respect": 8,
+     "network": -8
+    },
+    "bayrakEkle": "leak_h2"
+   }
+  ]
+ },
+ {
+  "id": "leak_h3",
+  "baslik": "Ders (3/3)",
+  "metin": "Artık her şeye daha dikkatlisin. Yeni parçayı nasıl duyuracaksın?",
+  "kosul": {
+   "bayrak": "leak_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Sürpriz yayın",
+    "sonuc": "Gece yarısı bombası tuttu.",
+    "etki": {
+     "dinleyici": 60000,
+     "respect": 6
+    },
+    "bayrakEkle": "leak_h3"
+   },
+   {
+    "metin": "Uzun kampanya",
+    "sonuc": "Listelere planlı girdin.",
+    "etki": {
+     "dinleyici": 45000,
+     "para": 30000
+    },
+    "bayrakEkle": "leak_h3"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h1",
+  "baslik": "Tepedeki yalnızlık (1/3)",
+  "metin": "Telefon susmuyor ama arayanların çoğu bir şey istiyor.",
+  "kosul": {
+   "min": {
+    "dinleyici": 400000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Bir süre kaybol",
+    "sonuc": "Kafan açıldı.",
+    "etki": {
+     "dinleyici": -30000,
+     "respect": 10
+    },
+    "bayrakEkle": "zirve_h1"
+   },
+   {
+    "metin": "Gaza devam",
+    "sonuc": "Takvim dolu, uyku yok.",
+    "etki": {
+     "para": 120000,
+     "respect": -5
+    },
+    "bayrakEkle": "zirve_h1"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h2",
+  "baslik": "Genç yetenek (2/3)",
+  "metin": "Kapında eski halin gibi aç bir çocuk var.",
+  "kosul": {
+   "bayrak": "zirve_h1"
+  },
+  "secenekler": [
+   {
+    "metin": "Elinden tut",
+    "sonuc": "Adın \"abi\" diye anılıyor.",
+    "etki": {
+     "respect": 18,
+     "network": 6
+    },
+    "bayrakEkle": "zirve_h2"
+   },
+   {
+    "metin": "Demosunu dinle, geç",
+    "sonuc": "Zaman yoktu.",
+    "etki": {
+     "respect": -4
+    },
+    "bayrakEkle": "zirve_h2"
+   }
+  ]
+ },
+ {
+  "id": "zirve_h3",
+  "baslik": "Miras (3/3)",
+  "metin": "Belgesel ekibi soruyor: nasıl hatırlanmak istersin?",
+  "kosul": {
+   "bayrak": "zirve_h2"
+  },
+  "secenekler": [
+   {
+    "metin": "Sokağın sesi",
+    "sonuc": "Cümlen duvarlara yazıldı.",
+    "etki": {
+     "respect": 20
+    },
+    "bayrakEkle": "zirve_h3"
+   },
+   {
+    "metin": "En çok dinlenen",
+    "sonuc": "Rakamlar senden yana.",
+    "etki": {
+     "dinleyici": 150000
+    },
+    "bayrakEkle": "zirve_h3"
+   }
+  ]
+ },
+ {
+  "id": "r_feat",
+  "baslik": "Lvbel C5 ile feat",
+  "metin": "Telefonuna mesaj düştü: Lvbel C5 ortak parça için stüdyoda seni bekliyor.",
+  "kosul": {
+   "min": {
+    "dinleyici": 3000000,
+    "respect": 30
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Stüdyoya gir",
+    "sonuc": "Parça bir gecede ülkeyi sardı.",
+    "etki": {
+     "dinleyici": 750000,
+     "para": 500000,
+     "respect": 10
+    },
+    "bitis": "feat"
+   },
+   {
+    "metin": "Kendi yolumdan giderim",
+    "sonuc": "Teklifi kibarca geri çevirdin.",
+    "etki": {
+     "respect": 25
+    }
+   }
+  ]
+ },
+ {
+  "id": "emre1",
+  "kim": "emre",
+  "baslik": "Emre kapıda",
+  "metin": "Çocukluk arkadaşın Emre: “Kanka, sahnede arkanda ben olayım. Para istemiyorum, beraber çıkalım yeter.”",
+  "kosul": {},
+  "secenekler": [
+   {
+    "metin": "Gel, beraber yürüyoruz",
+    "sonuc": "Emre gözleri parlayarak sarıldı. Artık iki kişisiniz.",
+    "etki": {
+     "network": 5,
+     "respect": 4
+    }
+   },
+   {
+    "metin": "Bu yolu tek yürüyeceğim",
+    "sonuc": "Emre “sen bilirsin” dedi. Sesi kırıktı.",
+    "etki": {
+     "respect": -2,
+     "dinleyici": 100
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna1",
+  "kim": "tuna",
+  "baslik": "Karşı mahalleden Tuna",
+  "metin": "Tuna cypher’da önünü kesti: “Demonu dinledim. Annenden başka dinleyen var mı?”",
+  "kosul": {
+   "once": "emre1",
+   "min": {
+    "dinleyici": 800
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Orada freestyle ile cevap ver",
+    "sonuc": "Kalabalık seni tuttu. Tuna bunu unutmayacak.",
+    "etki": {
+     "respect": 10,
+     "dinleyici": 600
+    }
+   },
+   {
+    "metin": "Gülüp geç",
+    "sonuc": "Sakin kaldın ama bazıları korktuğunu sandı.",
+    "etki": {
+     "respect": -4,
+     "network": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "selin1",
+  "kim": "selin",
+  "baslik": "Menajer Selin",
+  "metin": "Selin kartını uzattı: “Yeteneğin var, planın yok. Yüzde yirmi alırım, kapıları açarım.”",
+  "kosul": {
+   "once": "tuna1",
+   "min": {
+    "dinleyici": 3000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Anlaştık",
+    "sonuc": "Selin ilk hafta üç telefon açtırdı.",
+    "etki": {
+     "network": 15,
+     "para": -1000
+    }
+   },
+   {
+    "metin": "Şimdilik kendim hallederim",
+    "sonuc": "“Fikrin değişirse geç olabilir,” dedi.",
+    "etki": {
+     "respect": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "emre2",
+  "kim": "emre",
+  "baslik": "Emre’nin payı",
+  "metin": "Emre: “İlk günden yanındayım. Şimdi salon doluyor, ben hâlâ otobüsle dönüyorum.”",
+  "kosul": {
+   "bayrak": "emre1:0",
+   "once": "selin1",
+   "min": {
+    "dinleyici": 8000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Hakkını ver",
+    "sonuc": "Emre: “Biliyordum be kanka.”",
+    "etki": {
+     "para": -5000,
+     "respect": 8
+    }
+   },
+   {
+    "metin": "Sabret biraz",
+    "sonuc": "Emre sustu ve erken çıktı.",
+    "etki": {
+     "respect": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "emre3",
+  "kim": "emre",
+  "baslik": "Emre karşı tarafta",
+  "metin": "Afişte Emre’nin adını gördün: Tuna’nın ekibinde sahneye çıkıyor. Mesaj atmış: “Sen beni istemedin.”",
+  "kosul": {
+   "bayrak": "emre1:1",
+   "once": "selin1",
+   "min": {
+    "dinleyici": 8000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Ara, özür dile",
+    "sonuc": "Uzun konuştunuz. Kapı aralandı.",
+    "etki": {
+     "network": 6,
+     "respect": 5
+    }
+   },
+   {
+    "metin": "Yoluna bak",
+    "sonuc": "Mahallede bu konuşuldu.",
+    "etki": {
+     "respect": -5,
+     "dinleyici": 800
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuna2",
+  "kim": "tuna",
+  "baslik": "Hesaplaşma gecesi",
+  "metin": "Tuna herkesin önünde: “Büyüdün diyorlar. Bu gece aynı sahnede görelim.”",
+  "kosul": {
+   "once": "selin1",
+   "min": {
+    "dinleyici": 15000
+   }
+  },
+  "secenekler": [
+   {
+    "metin": "Sahneye çık",
+    "sonuc": "Gece senin adınla bitti. 1. perde kapandı: mahalle artık sana dar.",
+    "etki": {
+     "respect": 15,
+     "dinleyici": 6000
+    }
+   },
+   {
+    "metin": "Bu oyuna gelme",
+    "sonuc": "Selin onayladı, sokak mırıldandı. 1. perde kapandı.",
+    "etki": {
+     "respect": -8,
+     "network": 10,
+     "para": 5000
+    }
+   }
+  ]
+ }
+]
