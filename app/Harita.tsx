@@ -1,7 +1,7 @@
 "use client";
 const YERLER = [
-  ["Konser", "Sahne ve turne", 38, 32], ["Stüdyo", "Kayıt ve ekipman", 8, 10], ["Sokak", "Battle ve çevre", 56, 22],
-  ["Arena", "Kapışma ve listeler", 16, 43], ["Buluşma", "Özel hayat", 60, 55], ["Çarşı", "Ev, kıyafet, araba", 22, 76], ["Ekip", "Crew ve label", 62, 8], ["Ödüller", "Yıllık tören", 64, 82],
+  ["Konser", "Sahne ve turne", 32, 19], ["Stüdyo", "Kayıt ve ekipman", 5, 5], ["Sokak", "Battle ve çevre", 62, 34],
+  ["Arena", "Kapışma ve listeler", 6, 40], ["Buluşma", "Özel hayat", 56, 53], ["Çarşı", "Ev, kıyafet, araba", 8, 68], ["Ekip", "Crew ve label", 60, 5], ["Ödüller", "Yıllık tören", 58, 80],
 ] as const;
 export default function Harita({ sehir, git }: { sehir: string; git: (y: string) => void }) {
   return (
