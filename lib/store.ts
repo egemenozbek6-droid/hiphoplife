@@ -4,6 +4,7 @@ import { SEHIRLER, TURLER, sec, uygula, husumetEkle } from "./engine";
 import { HUSUMET } from "./tehlike";
 import veri from "@/data/dinleyici.json";
 import IZLER from "@/data/izler.json";
+import { kademe } from "@/lib/ekonomi";
 import sahne from "@/data/sahne.json";
 import type { Gorunum, Karakter, Metrikler, Secenek, TurId } from "./types";
 
@@ -44,12 +45,13 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     const k = st.karakter;
     if (!k) return st;
     const gelir = Math.round(k.metrikler.dinleyici * 0.08);
+    const { gider } = kademe(k.metrikler.dinleyici);
     const akis = (k.parcalar ?? []).reduce((t, p) => t + (p.skor * 30) / (k.hafta - p.hafta + 1) ** 2, 0);
     const dinleyici = Math.round(akis - k.metrikler.dinleyici * 0.04);
     const izler = IZLER.filter((i) => k.bayraklar.includes(i.bayrak));
     const yandi = !!k.meydan && k.hafta >= k.meydan.son;
     const acik = izler.reduce((t, i) => t + (i.etki.para ?? 0), k.metrikler.para + gelir) < 0;
-    const pasif = izler.reduce((m, i) => uygula(m, i.etki), uygula(k.metrikler, { para: gelir, dinleyici }));
+    const pasif = izler.reduce((m, i) => uygula(m, i.etki), uygula(k.metrikler, { para: gelir - gider, dinleyici }));
     const h = k.hafta + 1;
     let son = uygula(pasif, { respect: (acik ? -8 : 0) + (yandi ? -5 : 0) });
     const haber: string[] = [];
@@ -73,7 +75,7 @@ export const useOyun = create<Oyun>()(persist((set) => ({
     }
     if (k.bayraklar.includes("label")) son = { ...son, para: son.para + k.bayraklar.filter((b) => b.startsWith("imza:")).length * 60000 };
     return { karakter: { ...k, hedef, kapisma, bekleyen: (k.bekleyen ?? []).filter((x) => x[0] > h), hafta: h, enerji: 5, yapilan: [], sevgili: k.sevgili && k.sevgili.bag > 10 ? { ...k.sevgili, bag: k.sevgili.bag - 8 } : null, meydan: yandi ? null : k.meydan, husumet: husumetEkle(k, -3), metrikler: son },
-      sonSonuc: `Hafta bitti. Dinlemelerden ${gelir.toLocaleString("tr-TR")} ₺ yattı.${acik ? " Maaşları ödeyemedin, adın çıktı." : ""} ${haber.join(" ")}` };
+      sonSonuc: `Hafta bitti. Dinlemelerden ${gelir.toLocaleString("tr-TR")} ₺ yattı, ${gider.toLocaleString("tr-TR")} ₺ ekip ve yaşam masrafı çıktı.${acik ? " Maaşları ödeyemedin, adın çıktı." : ""} ${haber.join(" ")}` };
   }),
   parcaCikar: (p) => set((st) => {
     const k = st.karakter;

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { kademe } from "@/lib/ekonomi";
 import Feat from "./Feat";
 import Ritim from "./Ritim";
 import Studyo from "./Studyo";
@@ -23,11 +24,6 @@ const PRODUKTORLER = [
   { ad: "Astral", yol: "Stüdyo kampına davet et", alan: "para", sart: 1000000, ucret: 500000, hafta: 54 },
 ] as const;
 const GRUPLAR: Record<string, H[]> = {
-  "Sosyal medya": [
-    ["TikTok akımı başlat", 1000, { dinleyici: 2500, respect: -2 }, "Akım tuttu, yaşlı kurtlar söylendi."],
-    ["X'te laf sok", 0, { dinleyici: 600, respect: 3, network: -4 }, "Ortalık gerildi."],
-    ["Instagram'da stüdyo günlüğü", 500, { dinleyici: 900, network: 2 }, "Takipçiler süreci sevdi."],
-  ],
   "Sokak ve çevre": [
     ["Freestyle battle", 0, { respect: 6, dinleyici: 250 }, "Cypher'dan alnının akıyla çıktın."],
     ["Mahallede ücretsiz konser", 1500, { respect: 9, dinleyici: 500 }, "Mahalle arkanda."],
@@ -50,7 +46,8 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
   const kp = k.kapisma;
   const kime = hedef || kp?.isim || "MC Kezzap";
   const tanidik = PRODUKTORLER.filter((p) => k.bayraklar.includes(`prod:${p.ad}`));
-  const secenekler = [...BEATCI, ...tanidik.map((p) => ({ ad: p.ad, ucret: p.ucret, kalite: 4, net: 0 }))];
+  const { carpan } = kademe(k.metrikler.dinleyici);
+  const secenekler = [...BEATCI.map((b) => ({ ...b, ucret: b.ucret * carpan })), ...tanidik.map((p) => ({ ad: p.ad, ucret: p.ucret, kalite: 4, net: 0 }))];
   const secili = secenekler[b] ?? BEATCI[0];
   const tanis = (ad: string) => useOyun.setState({ sonSonuc: `${ad} ile tanıştın. Artık stüdyoda seçebilirsin.`,
     karakter: { ...k, enerji: k.enerji - 1, bayraklar: [...k.bayraklar, `prod:${ad}`] } });
@@ -80,9 +77,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
         {mod === "Diss" && <select className="input" aria-label="Kime" value={kime} onChange={(e) => setHedef(e.target.value)}>
           {["MC Kezzap", "Kara Liste", "Genç Sultan", ...RAPCILER].map((x) => <option key={x}>{x}</option>)}
         </select>}
-        <select className="input" aria-label="PR" value={pr} onChange={(e) => setPr(Number(e.target.value))}>
-          <option value={0}>PR yok</option><option value={20000}>Sosyal medya PR (20.000 ₺)</option><option value={100000}>Klip + billboard (100.000 ₺)</option>
-        </select>
+        <p className="text-sm">Tanıtımı yayından sonra Sosyal uygulamasından yap.</p>
         <p className="text-sm">Haftada 1 parça. Tarzına en uygun konu: {UYUM[k.tur]}</p>
         <button className="btn w-full" disabled={!ad.trim() || !k.enerji || m.para < secili.ucret + pr || k.parcalar?.[0]?.hafta === k.hafta} onClick={() => setKayit(true)}>Kayda gir</button>
       </div>
@@ -101,7 +96,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
       {yer === "Sokak" && Object.entries(GRUPLAR).map(([grup, liste]) => (
         <div key={grup} className="space-y-3">
           <h2 className="spray text-2xl">{grup}</h2>
-          {liste.map(([isim, ucret, etki, sonuc, sart = 0]) => (
+          {liste.map(([isim, taban, etki, sonuc, sart = 0]) => { const ucret = taban * carpan; return (
             <button key={isim} className="btn flex w-full justify-between gap-2" disabled={!k.enerji || k.yapilan?.includes(isim) || m.para < ucret || m.dinleyici < sart} onClick={() => {
               const isimler = (sahne as [string, string[]][])[0][1];
               const afis = sart >= 80000 ? ` Aynı gece afişte ${isimler[k.hafta % isimler.length]} de vardı.` : "";
@@ -109,7 +104,7 @@ export default function Hamleler({ yer }: { yer: "Stüdyo" | "Sokak" }) {
             }}>
               <span>{isim}</span><span className="text-sm font-normal">{k.yapilan?.includes(isim) ? "bu hafta yapıldı" : m.dinleyici < sart ? `${sart.toLocaleString("tr-TR")} dinleyici` : ucret ? `${ucret.toLocaleString("tr-TR")} ₺` : "bedava"}</span>
             </button>
-          ))}
+          ); })}
         </div>
       ))}
       {yer === "Stüdyo" && !!k.parcalar?.length && <div className="kart"><h2 className="font-black">Diskografin</h2>{k.parcalar.map((p, i) => <p key={i}>{p.ad}: {p.skor}/100</p>)}</div>}

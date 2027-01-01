@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { SEHIRLER, uygula } from "@/lib/engine";
+import { kademe } from "@/lib/ekonomi";
 import { useOyun } from "@/lib/store";
 
 // [mekân, kapasite, gereken dinleyici, kira]
@@ -29,7 +30,8 @@ export default function Konser() {
   const [, kap, , kira] = MEKAN[mekan];
   const enerji = turne ? 4 : 2;
   const yerler = turne ? sehirler : [k.sehir];
-  const masraf = kira * yerler.length + (turne ? 30000 : 0);
+  const yol = turne ? 30000 * kademe(k.metrikler.dinleyici).carpan : 0;
+  const masraf = kira * yerler.length + yol;
   const engel = parcalar.length < 2 ? "Önce stüdyoda 2 parça çıkar" : liste.length < 2 ? "Setlist için en az 2 parça seç" : turne && sehirler.length !== 3 ? "Turne için 3 şehir seç"
     : k.enerji < enerji ? `${enerji} enerji lazım` : k.metrikler.para < masraf ? `${n(masraf)} ₺ lazım` : k.yapilan?.includes("konser") ? "Bu hafta sahneye çıktın" : "";
 
@@ -41,12 +43,12 @@ export default function Konser() {
       const gelen = Math.round(Math.min(kap, talep));
       const sarki = liste.map((i, sira) => ({ ad: parcalar[i].ad, co: Math.max(5, Math.min(100, Math.round(parcalar[i].skor + Math.random() * 20 - 10 + (sira === liste.length - 1 && parcalar[i].skor >= 60 ? 12 : 0) - sira * 2))) }));
       const ort = sarki.reduce((t, s) => t + s.co, 0) / sarki.length;
-      const kar = gelen * BILET[fiyat] - kira;
+      const kar = Math.round(gelen * BILET[fiyat] * 0.55) - kira;
       para += kar; dinleyici += gelen * ort / 50; co += ort / yerler.length;
       yeniFan[sehir] = Math.round((yeniFan[sehir] ?? 0) + gelen * ort / 200);
       return { sehir, gelen, kap, kar, sarki };
     });
-    if (turne) para -= 30000;
+    para -= yol;
     const m = uygula(k.metrikler, { respect: co >= 60 ? 6 : -4 });
     setAn(0); setDuraklar(sonuc);
     useOyun.setState({ sonSonuc: `${turne ? "Turne" : "Konser"} bitti: ${para >= 0 ? "+" : ""}${n(para)} ₺, +${n(dinleyici)} dinleyici.`,
@@ -78,6 +80,7 @@ export default function Konser() {
       {turne && <div className="grid grid-cols-2 gap-2">{SEHIRLER.map((s) => <button key={s.id} className={`btn ${sehirler.includes(s.id) ? "ana" : ""}`} onClick={() => setSehirler(sehirler.includes(s.id) ? sehirler.filter((x) => x !== s.id) : [...sehirler, s.id].slice(-3))}>{s.ad}<small className="block">{n(fan[s.id] ?? 0)} hayran</small></button>)}</div>}
       <select className="input" aria-label="Mekân" value={mekan} onChange={(e) => setMekan(Number(e.target.value))}>{MEKAN.map(([ad, c, sart, u], i) => <option key={ad} value={i} disabled={k.metrikler.dinleyici < sart}>{ad}: {n(c)} kişi, kira {n(u)} ₺</option>)}</select>
       <div className="grid grid-cols-3 gap-2">{BILET.map((b, i) => <button key={b} className={`btn ${fiyat === i ? "ana" : ""}`} onClick={() => setFiyat(i)}>{b} ₺</button>)}</div>
+      <p className="text-sm">Bilet gelirinin %45’i organizatöre ve ekibe gider.</p>
       <p className="font-bold">Setlist (sırayla dokun, en iyisini sona koy)</p>
       {parcalar.slice(0, 8).map((p, i) => <button key={i} className={`btn flex w-full justify-between ${liste.includes(i) ? "ana" : ""}`} onClick={() => setListe(liste.includes(i) ? liste.filter((x) => x !== i) : [...liste, i].slice(0, 5))}><span>{liste.includes(i) ? `${liste.indexOf(i) + 1}. ` : ""}{p.ad}</span><span>{p.skor}</span></button>)}
       <button className="btn ana w-full !py-5 text-xl" disabled={!!engel} onClick={cik}>{engel || "Sahneye çık"}</button>

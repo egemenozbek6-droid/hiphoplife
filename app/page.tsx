@@ -5,6 +5,7 @@ import { ARABALAR, Araba } from "./Garaj";
 import Ask from "./Ask";
 import Avatar from "./Avatar";
 import Giris from "./Giris";
+import Sosyal from "./Sosyal";
 import SkorKarti from "./SkorKarti";
 import Hamleler from "./Hamleler";
 import Konser from "./Konser";
@@ -94,13 +95,14 @@ export default function Sayfa() {
           {sekme === "Ev" && <>
             <button className="btn ana w-full !text-left" onClick={() => setSekme(nereye)}><small className="block">Sıradaki hedefin</small>{gorev}</button>
             <div className="telefon">
-              {([["Konser", "🎤"], ["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"], ["Ekip", "👥"], ["Ödüller", "🥇"]] as const).map(([ad, i]) => <button key={ad} disabled={!!kilit[ad]} className="disabled:opacity-35" onClick={() => setSekme(ad)}><span aria-hidden="true">{kilit[ad] ? "🔒" : i}</span>{ad}<small>{kilit[ad]}</small></button>)}
+              {([["Konser", "🎤"], ["Sosyal", "📱"], ["Harita", "🗺️"], ["Mesajlar", "💬"], ["Stüdyo", "🎙️"], ["Arena", "🏆"], ["Buluşma", "❤️"], ["Çarşı", "🛍️"], ["Ekip", "👥"], ["Ödüller", "🥇"]] as const).map(([ad, i]) => <button key={ad} disabled={!!kilit[ad]} className="disabled:opacity-35" onClick={() => setSekme(ad)}><span aria-hidden="true">{kilit[ad] ? "🔒" : i}</span>{ad}<small>{kilit[ad]}</small></button>)}
             </div>
             <label className="block text-sm font-bold">{(k.husumet ?? 0) >= SINIR ? "Husumet: peşindeler" : "Husumet"} ({k.husumet ?? 0}/100)
               <progress className="block h-2 w-full" max={100} value={k.husumet ?? 0} />
             </label>
           </>}
           {sekme === "Konser" && <Konser />}
+          {sekme === "Sosyal" && <Sosyal />}
           {sekme === "Harita" && <Harita sehir={sehir.ad} git={(y) => !kilit[y] && setSekme(y)} />}
           {sekme === "Mesajlar" && <Mesajlar />}
           {(sekme === "Stüdyo" || sekme === "Sokak") && <Hamleler key={sekme} yer={sekme} />}
